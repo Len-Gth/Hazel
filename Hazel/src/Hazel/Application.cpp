@@ -7,8 +7,8 @@
 
 namespace Hazel 
 {
-#define BIND_EVENT_FN(x) [this](auto&&... args) { \
-    return this->x(std::forward<decltype(args)>(args)...); \
+#define BIND_EVENT_FN(func) [this](auto& event) { \
+    return this->func(event); \
 }
 
 //#define BIND_EVENT_FN(x) std::bind(&Application::x, this, std::placeholders::_1)
@@ -36,7 +36,7 @@ namespace Hazel
 		dispatcher.Dispatch<WindowCloseEvent>(BIND_EVENT_FN(OnWindowClose));
 
 
-		HZ_CORE_TRACE("{0}", (&e)->ToString());
+		HZ_CORE_TRACE("{0}", e.ToString());
 	}
 
 	bool Application::OnWindowClose(WindowCloseEvent& e)
