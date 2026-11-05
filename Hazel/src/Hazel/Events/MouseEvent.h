@@ -4,7 +4,7 @@
 
 namespace Hazel {
 
-	class HAZEL_API MouseMovedEvent : Event {
+	class HAZEL_API MouseMovedEvent : public Event {
 	public:
 		MouseMovedEvent(float x, float y)
 			: m_MouseX(x), m_MouseY(y) { }
@@ -26,7 +26,7 @@ namespace Hazel {
 		float m_MouseY;
 	};
 
-	class HAZEL_API MouseScrolledEvent : Event {
+	class HAZEL_API MouseScrolledEvent : public Event {
 	public:
 		MouseScrolledEvent(float XOffset, float YOffset)
 			: m_XOffset(XOffset), m_YOffset(YOffset) { }
@@ -42,7 +42,7 @@ namespace Hazel {
 		float m_YOffset;
 	};
 
-	class HAZEL_API MouseButtonEvent : Event {
+	class HAZEL_API MouseButtonEvent : public Event {
 	public:
 		inline float GetButton() const { return m_Button; }
 
@@ -56,7 +56,7 @@ namespace Hazel {
 		int m_Button;
 	};
 
-	class HAZEL_API MouseButtonPressedEvent : MouseButtonEvent {
+	class HAZEL_API MouseButtonPressedEvent : public MouseButtonEvent {
 	public:
 		MouseButtonPressedEvent(int button)
 			: MouseButtonEvent(button) { }
@@ -70,7 +70,7 @@ namespace Hazel {
 		EVENT_CLASS_TYPE(MouseButtonPressed)
 	};
 
-	class HAZEL_API MouseButtonReleasedEvent : MouseButtonEvent {
+	class HAZEL_API MouseButtonReleasedEvent : public MouseButtonEvent {
 	public:
 		MouseButtonReleasedEvent(int button)
 			: MouseButtonEvent(button) {

@@ -3,9 +3,13 @@
 #include <hzpch.h>
 #include "Hazel/Core.h"
 
-namespace Hazel {
+#include <spdlog/fmt/ostr.h>
 
-	enum class EventType {
+namespace Hazel
+{
+
+	enum class EventType 
+	{
 		None = 0,
 		WindowClose, WindowResize, WindowFocus, WindowLostFocus, WindowMoved,
 		AppTick, AppUpdate, AppRender,
@@ -13,7 +17,8 @@ namespace Hazel {
 		MouseButtonPressed, MouseButtonReleased, MouseMoved, MouseScrolled
 	};
 
-	enum EventCategory {
+	enum EventCategory 
+	{
 		None = 0,
 		EventCategoryApplication = BIT(0),
 		EventCategoryInput = BIT(1),
@@ -28,7 +33,8 @@ namespace Hazel {
 
 #define EVENT_CLASS_CATEGORY(category) virtual int GetCategoryFlags() const override { return category; }
 
-	class HAZEL_API Event {
+	class HAZEL_API Event 
+	{
 		friend class EventDispatcher;
 
 	public:
@@ -45,7 +51,8 @@ namespace Hazel {
 		bool m_Handled = false;
 	};
 
-	class EventDispatcher {
+	class EventDispatcher 
+	{
 		template<typename T>
 		using EventFn = std::function<bool(T&)>;
 

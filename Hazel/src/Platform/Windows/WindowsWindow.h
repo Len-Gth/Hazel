@@ -16,7 +16,7 @@ namespace Hazel
 		inline int GetWidth() const override { return m_Data.Width; }
 		inline int GetHeight() const override { return m_Data.Height; }
 
-		inline void SetEventCallBack(const EventCallBackFn& callback) override { m_Data.EventCallBack = callback; }
+		inline void SetEventCallBack(const EventCallBackFn& callback) override { m_Data.EventCallback = callback; }
 		void SetVSync(bool enabled) override;
 		inline bool IsVSync() const override { return m_Data.VSync; }
 
@@ -34,7 +34,7 @@ namespace Hazel
 			int Height;
 			bool VSync;
 
-			EventCallBackFn EventCallBack;
+			EventCallBackFn EventCallback;
 		};
 
 		WindowData m_Data;
