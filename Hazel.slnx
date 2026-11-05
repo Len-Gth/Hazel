@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+  </Configurations>
+  <Project Path="SandBox/SandBox.vcxproj" Id="a9c5f89e-e938-4873-a6d2-94ca05454005" />
+  <Project Path="Hazel/Hazel.vcxproj" Id="606825d3-28fd-4bdb-9d2d-e08e2c527ca9" />
+</Solution>
