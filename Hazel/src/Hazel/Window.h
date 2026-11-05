@@ -10,12 +10,12 @@ namespace Hazel
 	struct WindowProps
 	{
 		std::string Title;
-		unsigned int Width;
-		unsigned int Height;
+		int Width;
+		int Height;
 
 		WindowProps(const std::string& title = "Hazel Engine",
-					unsigned int width = 1200,
-					unsigned int height = 720)
+					int width = 1200,
+					int height = 720)
 			: Title(title), Width(width), Height(height) 
 		{}
 	};
@@ -29,8 +29,8 @@ namespace Hazel
 
 		virtual void OnUpdate() = 0;
 
-		virtual unsigned int GetWidth() const = 0;
-		virtual unsigned int GetHeight() const = 0;
+		virtual int GetWidth() const = 0;
+		virtual int GetHeight() const = 0;
 
 		virtual void SetEventCallBack(const EventCallBackFn& callback) = 0;
 		virtual void SetVSync(bool enabled) = 0;

@@ -13,8 +13,8 @@ namespace Hazel
 		virtual ~WindowsWindow();
 
 		void OnUpdate() override;
-		inline unsigned int GetWidth() const override { return m_Data.Width; }
-		inline unsigned int GetHeight() const override { return m_Data.Height; }
+		inline int GetWidth() const override { return m_Data.Width; }
+		inline int GetHeight() const override { return m_Data.Height; }
 
 		inline void SetEventCallBack(const EventCallBackFn& callback) override { m_Data.EventCallBack = callback; }
 		void SetVSync(bool enabled) override;
@@ -30,8 +30,8 @@ namespace Hazel
 		struct WindowData
 		{
 			std::string Title;
-			unsigned int Width;
-			unsigned int Height;
+			int Width;
+			int Height;
 			bool VSync;
 
 			EventCallBackFn EventCallBack;
