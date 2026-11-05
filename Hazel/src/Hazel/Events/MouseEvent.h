@@ -22,7 +22,8 @@ namespace Hazel {
 		EVENT_CLASS_CATEGORY(EventCategoryMouse | EventCategoryInput)
 
 	private:
-		float m_MouseX, m_MouseY;
+		float m_MouseX;
+		float m_MouseY;
 	};
 
 	class HAZEL_API MouseScrolledEvent : Event {
@@ -37,7 +38,8 @@ namespace Hazel {
 		EVENT_CLASS_CATEGORY(EventCategoryMouse | EventCategoryInput)
 
 	private:
-		float m_XOffset, m_YOffset;
+		float m_XOffset;
+		float m_YOffset;
 	};
 
 	class HAZEL_API MouseButtonEvent : Event {
