@@ -71,17 +71,20 @@ project "Hazel"
 	filter "configurations:Debug"
 		defines "HZ_DEBUG"
 		symbols "On"
+		runtime "Debug"
+		staticruntime "Off"
 
 	filter "configurations:Release"
 		defines "HZ_RELEASE"
 		optimize "On"
+		runtime "Release"
+		staticruntime "Off"
 
 	filter "configurations:Dist"
 		defines "HZ_DIST"
 		optimize "On"
-
-	filter {"system:windows", "configurations:Release" }
-		buildoptions "/MT"
+		runtime "Release"
+		staticruntime "Off"
 
 project "Sandbox"
 	location "Sandbox"
@@ -122,14 +125,17 @@ project "Sandbox"
 	filter "configurations:Debug"
 		defines "HZ_DEBUG"
 		symbols "On"
+		runtime "Debug"
+		staticruntime "Off"
 
 	filter "configurations:Release"
 		defines "HZ_RELEASE"
 		optimize "On"
+		runtime "Release"
+		staticruntime "Off"
 
 	filter "configurations:Dist"
 		defines "HZ_DIST"
 		optimize "On"
-
-	filter {"system:windows", "configurations:Release" }
-		buildoptions "/MT"
+		runtime "Release"
+		staticruntime "Off"

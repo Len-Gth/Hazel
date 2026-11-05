@@ -19,7 +19,8 @@ namespace Hazel
 		m_Window->SetEventCallBack(BIND_EVENT_FN(OnEvent));
 	}
 
-	Application::~Application() {}
+	Application::~Application() 
+	{ }
 
 	void Application::Run() {
 		while (m_Running)
@@ -35,8 +36,25 @@ namespace Hazel
 		EventDispatcher dispatcher(e);
 		dispatcher.Dispatch<WindowCloseEvent>(BIND_EVENT_FN(OnWindowClose));
 
+		for (auto it = m_LayerStack.end(); it != m_LayerStack.begin(); )
+		{
+			--it;
+			(*it)->OnEvent(e);
+			if (e.Handled())
+				break;
+		}
 
 		HZ_CORE_TRACE("{0}", e.ToString());
+	}
+
+	void Application::PushLayer(Layer* layer)
+	{
+		m_LayerStack.PushLayer(layer);
+	}
+
+	void Application::PushOverlay(Layer* overlay)
+	{
+		m_LayerStack.PushOverlay(overlay);
 	}
 
 	bool Application::OnWindowClose(WindowCloseEvent& e)

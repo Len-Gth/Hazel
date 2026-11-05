@@ -7,7 +7,6 @@
 
 namespace Hazel
 {
-
 	enum class EventType 
 	{
 		None = 0,
@@ -43,9 +42,11 @@ namespace Hazel
 		virtual int GetCategoryFlags() const = 0;
 		virtual std::string ToString() const { return GetName(); }
 
-		inline bool IsInCategory(EventCategory category) {
+		inline bool IsInCategory(EventCategory category) 
+		{
 			return GetCategoryFlags() & category;
 		}
+		inline bool Handled() { return m_Handled; }
 
 	protected:
 		bool m_Handled = false;
@@ -60,7 +61,8 @@ namespace Hazel
 	{
 	public:
 		EventDispatcher(Event& event)
-			: m_Event(event) { }
+			: m_Event(event) 
+		{ }
 
 		template<typename T, typename F>
 		requires is_EventCallback<T, F>
@@ -73,7 +75,6 @@ namespace Hazel
 			}
 			return false;
 		}
-
 
 	private:
 		Event& m_Event;
