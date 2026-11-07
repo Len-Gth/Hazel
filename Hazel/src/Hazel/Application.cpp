@@ -7,10 +7,6 @@
 
 namespace Hazel 
 {
-#define BIND_EVENT_FN(func) [this](auto& event) { \
-    return this->func(event); \
-}
-
 	Application* Application::s_Instance = nullptr;
 
 	Application::Application() 

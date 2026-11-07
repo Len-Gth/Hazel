@@ -30,5 +30,8 @@
 	#define HZ_CORE_ASSERT(x, ...)
 #endif // HZ_ENABLE_ASSERT
 
+#define BIND_EVENT_FN(func) [this](auto& event) { \
+    return this->func(event); \
+}
 
 #define BIT(x) (1 << x)
