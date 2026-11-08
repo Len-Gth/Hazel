@@ -9,8 +9,9 @@ int main(int argc, char** argv)
 	Hazel::Log::Init();
 	HZ_CORE_WARN("Log initialized");
 
-	auto app = std::unique_ptr<Hazel::Application>(Hazel::CreateApplication());
+	auto* app = Hazel::CreateApplication();
 	app->Run();
+	delete app;
 }
 
 #endif // HZ_PLATFORM_WINDOWS

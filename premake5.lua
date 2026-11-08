@@ -17,15 +17,19 @@ IncludeDir["GLFW"] = "Hazel/vendor/GLFW/include"
 IncludeDir["Glad"] = "Hazel/vendor/Glad/include"
 IncludeDir["ImGui"] = "Hazel/vendor/ImGui"
 
-include "Hazel/vendor/GLFW"
-include "Hazel/vendor/Glad"
-include "Hazel/vendor/ImGui"
+group "Dependencies"
+	include "Hazel/vendor/GLFW"
+	include "Hazel/vendor/Glad"
+	include "Hazel/vendor/ImGui"
+
+group ""
 
 project "Hazel"
 	location "Hazel"
 	kind "SharedLib"
 	language "C++"
 	buildoptions "/utf-8"
+	staticruntime "Off"	
 
 	targetdir ("bin/" .. outputdir .. "/%{prj.name}")
 	objdir ("bin-int/" .. outputdir .. "/%{prj.name}")
@@ -74,32 +78,30 @@ project "Hazel"
 
 		postbuildcommands
 		{
-			("{COPY} %{cfg.buildtarget.relpath} ../bin/" .. outputdir .. "/Sandbox")
+			("{COPY} %{cfg.buildtarget.relpath} \"../bin/" .. outputdir .. "/Sandbox\"")
 		}
 
 	filter "configurations:Debug"
 		defines "HZ_DEBUG"
-		symbols "On"
 		runtime "Debug"
-		staticruntime "Off"
+		symbols "On"
 
 	filter "configurations:Release"
 		defines "HZ_RELEASE"
-		optimize "On"
 		runtime "Release"
-		staticruntime "Off"
+		optimize "On"
 
 	filter "configurations:Dist"
 		defines "HZ_DIST"
-		optimize "On"
 		runtime "Release"
-		staticruntime "Off"
+		optimize "On"
 
 project "Sandbox"
 	location "Sandbox"
 	kind "ConsoleApp"
 	language "C++"
 	buildoptions "/utf-8"
+	staticruntime "Off"
 
 	targetdir ("bin/" .. outputdir .. "/%{prj.name}")
 	objdir ("bin-int/" .. outputdir .. "/%{prj.name}")
@@ -133,18 +135,15 @@ project "Sandbox"
 
 	filter "configurations:Debug"
 		defines "HZ_DEBUG"
-		symbols "On"
 		runtime "Debug"
-		staticruntime "Off"
+		symbols "On"
 
 	filter "configurations:Release"
 		defines "HZ_RELEASE"
-		optimize "On"
 		runtime "Release"
-		staticruntime "Off"
+		optimize "On"
 
 	filter "configurations:Dist"
 		defines "HZ_DIST"
-		optimize "On"
 		runtime "Release"
-		staticruntime "Off"
+		optimize "On"

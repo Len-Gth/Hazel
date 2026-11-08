@@ -10,6 +10,11 @@
 	#error Hazel only supports Windows!
 #endif // HZ_PLATFORM_WINDOWS
 
+#ifdef HZ_DEBUG
+	#define HZ_ENABLE_ASSERT
+#endif // HZ_DEBUG
+
+
 #ifdef HZ_ENABLE_ASSERT
 	#define	HZ_ASSERT(x, ...) { \
 	if(!(x)) \
