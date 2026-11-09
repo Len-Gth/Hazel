@@ -4,6 +4,7 @@
 #include "Hazel/Events/ApplicationEvent.h"
 #include "Hazel/Events/MouseEvent.h"
 #include "Hazel/Events/KeyEvent.h"
+#include "Hazel/Adapters/GLFWKeyCodesAdapter.h"
 
 #include <glad/glad.h>
 
@@ -83,19 +84,19 @@ namespace Hazel
 				{
 					case GLFW_PRESS:
 					{
-						KeyPressedEvent event(key, 0);
+						KeyPressedEvent event(FromGLFWKeycode(key), 0);
 						data.EventCallback(event);
 						break;
 					}
 					case GLFW_RELEASE:
 					{
-						KeyReleasedEvent event(key);
+						KeyReleasedEvent event(FromGLFWKeycode(key));
 						data.EventCallback(event);
 						break;
 					}
 					case GLFW_REPEAT:
 					{
-						KeyPressedEvent event(key, 1);
+						KeyPressedEvent event(FromGLFWKeycode(key), 1);
 						data.EventCallback(event);
 						break;
 					}
@@ -107,7 +108,7 @@ namespace Hazel
 			{
 				WindowData& data = *static_cast<WindowData*>(glfwGetWindowUserPointer(window));
 
-				KeyTypedEvent event(static_cast<int>(keycode));
+				KeyTypedEvent event(FromGLFWKeycode(keycode));
 				data.EventCallback(event);
 			}
 		);
@@ -120,13 +121,13 @@ namespace Hazel
 				{
 					case GLFW_PRESS:
 					{
-						MouseButtonPressedEvent event(button);
+						MouseButtonPressedEvent event(FromGLFWMBCode(button));
 						data.EventCallback(event);
 						break;
 					}
 					case GLFW_RELEASE:
 					{
-						MouseButtonReleasedEvent event(button);
+						MouseButtonReleasedEvent event(FromGLFWMBCode(button));
 						data.EventCallback(event);
 						break;
 					}

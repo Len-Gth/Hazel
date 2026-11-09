@@ -32,9 +32,6 @@ namespace Hazel
 			for (Layer* layer : m_LayerStack)
 				layer->OnUpdate();
 
-			auto [x, y] = Input::GetMousePos();
-			HZ_CORE_TRACE("{0}, {1}", x, y);
-
 			m_Window->OnUpdate();
 		}
 	}
@@ -52,7 +49,7 @@ namespace Hazel
 				break;
 		}
 
-		HZ_CORE_TRACE("{0}", e.ToString());
+		//HZ_CORE_TRACE("{0}", e.ToString());
 	}
 
 	void Application::PushLayer(Layer* layer)

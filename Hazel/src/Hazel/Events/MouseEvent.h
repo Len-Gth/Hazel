@@ -2,6 +2,8 @@
 
 #include "Event.h"
 
+#include "Hazel/MouseButtonCodes.h"
+
 namespace Hazel {
 
 	class HAZEL_API MouseMovedEvent : public Event {
@@ -44,21 +46,21 @@ namespace Hazel {
 
 	class HAZEL_API MouseButtonEvent : public Event {
 	public:
-		inline int GetMouseButton() const { return m_Button; }
+		inline MouseButtonCodeType GetMouseButton() const { return m_Button; }
 
 		EVENT_CLASS_CATEGORY(EventCategoryMouse | EventCategoryInput)
 
 	protected:
-		MouseButtonEvent(int button)
+		MouseButtonEvent(MouseButtonCodeType button)
 			: m_Button(button) {
 		}
 
-		int m_Button;
+		MouseButtonCodeType m_Button;
 	};
 
 	class HAZEL_API MouseButtonPressedEvent : public MouseButtonEvent {
 	public:
-		MouseButtonPressedEvent(int button)
+		MouseButtonPressedEvent(MouseButtonCodeType button)
 			: MouseButtonEvent(button) { }
 
 		std::string ToString() const override {
@@ -72,7 +74,7 @@ namespace Hazel {
 
 	class HAZEL_API MouseButtonReleasedEvent : public MouseButtonEvent {
 	public:
-		MouseButtonReleasedEvent(int button)
+		MouseButtonReleasedEvent(MouseButtonCodeType button)
 			: MouseButtonEvent(button) {
 		}
 
