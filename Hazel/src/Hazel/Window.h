@@ -25,7 +25,8 @@ namespace Hazel
 	public:
 		using EventCallBackFn = std::function<void(Event&)>;
 
-		virtual ~Window() {}
+		inline Window() = default;
+		inline virtual ~Window() = default;
 
 		virtual void OnUpdate() = 0;
 

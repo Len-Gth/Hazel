@@ -68,22 +68,9 @@ project "Hazel"
 		"GLFW",
 		"Glad",
 		"ImGui",
-		"opengl32.lib",
-		"dwmapi.lib",
-		"user32.lib",
-		"gdi32.lib",
-		"shell32.lib"
+		"opengl32.lib"
 	}
-
-	-- Suppress warnings for specific third-party files
-	filter 
-	{
-	    "files:vendor/ImGui/backends/imgui_impl_opengl3.cpp",
-	    "files:vendor/ImGui/backends/imgui_impl_opengl3_loader.h"
-	}
-        disablewarnings { "6031" }
-    filter {}
-
+	
 	filter "system:windows"
 		systemversion "latest"
 
