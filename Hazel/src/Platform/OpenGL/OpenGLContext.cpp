@@ -18,6 +18,18 @@ namespace Hazel
 		glfwMakeContextCurrent(m_WindowHandle);
 		int status = gladLoadGLLoader(reinterpret_cast<GLADloadproc>(glfwGetProcAddress));
 		HZ_CORE_ASSERT(status, "Failed to initialize Glad!");
+
+		{
+			const auto* vendor = reinterpret_cast<const char*>(glGetString(GL_VENDOR));
+			const auto* renderer = reinterpret_cast<const char*>(glGetString(GL_RENDERER));
+			const auto* version = reinterpret_cast<const char*>(glGetString(GL_VERSION));
+
+			HZ_CORE_INFO("OpenGL Info:\n"
+				"\tVendor:   {0}\n"
+				"\tRenderer: {1}\n"
+				"\tVersion:  {2}",
+				vendor, renderer, version);
+		}
 	}
 
 	void OpenGLContext::SwapBuffers()

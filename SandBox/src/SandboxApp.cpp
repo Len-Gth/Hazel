@@ -1,5 +1,7 @@
 #include <Hazel.h>
 
+#include "imgui/imgui.h"
+
 class ExampleLayer : public Hazel::Layer
 {
 public:
@@ -12,6 +14,13 @@ public:
 		//HZ_INFO("ExampleLayer::Update()");
 		if (Hazel::Input::IsKeyPressed(Hazel::HZ_KEY_TAB))
 			HZ_TRACE("Tab key is pressed (poll)!");
+	}
+
+	void OnImGuiRender() override
+	{
+		ImGui::Begin("Text");
+		ImGui::Text("Hello World!");
+		ImGui::End();
 	}
 
 	void OnEvent(Hazel::Event& event) override
