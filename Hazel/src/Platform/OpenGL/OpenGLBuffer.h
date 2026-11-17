@@ -13,7 +13,11 @@ namespace Hazel
 		void Bind() const override;
 		void Unbind() const override;
 
+		inline const BufferLayout& GetLayout() const override { return m_Layout; }
+		inline void SetLayout(const BufferLayout& buffer) override { m_Layout = buffer; }
+
 	private:
+		BufferLayout m_Layout;
 		uint32_t m_RendererID;
 	};
 
