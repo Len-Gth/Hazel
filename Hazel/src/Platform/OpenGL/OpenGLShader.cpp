@@ -1,11 +1,11 @@
 #include "hzpch.h"
-#include "Shader.h"
+#include "OpenGLShader.h"
 
 #include <glad/glad.h>
 
 namespace Hazel
 {
-	Shader::Shader(const std::string& vertexSrc, const std::string& fragmentSrc)
+	OpenGLShader::OpenGLShader(const std::string& vertexSrc, const std::string& fragmentSrc)
 	{
 		// Create an empty vertex shader handle
 		GLuint vertexShader = glCreateShader(GL_VERTEX_SHADER);
@@ -33,7 +33,7 @@ namespace Hazel
 			glDeleteShader(vertexShader);
 
 			HZ_CORE_ERROR("Vertex shader compilation failure:\n"
-				"\t{0}", 
+				"\t{0}",
 				infoLog.data());
 			return;
 		}
@@ -45,7 +45,7 @@ namespace Hazel
 		// Note that std::string::c_str() is NULL character terminated
 		source = fragmentSrc.c_str();
 		glShaderSource(fragmentShader, 1, &source, 0);
-		
+
 		// Compile the fragment shader
 		glCompileShader(fragmentShader);
 
@@ -111,17 +111,17 @@ namespace Hazel
 		glDetachShader(m_RendererID, fragmentShader);
 	}
 
-	Shader::~Shader()
+	OpenGLShader::~OpenGLShader()
 	{
 		glDeleteProgram(m_RendererID);
 	}
 
-	void Shader::Bind() const
+	void OpenGLShader::Bind() const
 	{
 		glUseProgram(m_RendererID);
 	}
 
-	void Shader::Unbind() const
+	void OpenGLShader::Unbind() const
 	{
 		glUseProgram(0);
 	}

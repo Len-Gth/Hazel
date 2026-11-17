@@ -2,6 +2,7 @@
 #include "Application.h"
 
 #include "Log.h"
+#include "Renderer/Renderer.h"
 
 #include <glad/glad.h>
 
@@ -16,6 +17,8 @@ namespace Hazel
 		HZ_CORE_ASSERT(!s_Instance, "Application already exists!");
 		s_Instance = this;
 
+		Renderer::SetAPI(RendererAPI::OpenGL);
+
 		m_Window = std::unique_ptr<Window>(Window::Create());
 		m_Window->SetEventCallBack(BIND_EVENT_FN(OnEvent));
 
@@ -24,26 +27,19 @@ namespace Hazel
 
 		glGenVertexArrays(1, &m_VertexArray);
 		glBindVertexArray(m_VertexArray);
-
-		glGenBuffers(1, &m_VertexBuffer);
-		glBindBuffer(GL_ARRAY_BUFFER, m_VertexBuffer);
-
+		
 		float vertices[3 * 3] = {
 			-0.5f, -0.5f, 0.0f,
 			0.5f, -0.5f, 0.0f,
 			0.0f, 0.5f, 0.0f
 		};
-
-		glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_STATIC_DRAW);
+		m_VertexBuffer.reset(Renderer::CreateVertexBuffer(vertices, sizeof(vertices)));
 
 		glEnableVertexAttribArray(0);
 		glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), nullptr);
 
-		glGenBuffers(1, &m_IndexBuffer);
-		glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, m_IndexBuffer);
-
-		unsigned int indices[3] = { 0, 1, 2 };
-		glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(indices), indices, GL_STATIC_DRAW);
+		auto indices = std::to_array<uint32_t>({ 0, 1, 2 });
+		m_IndexBuffer.reset(Renderer::CreateIndexBuffer(indices.data(), static_cast<uint32_t>(indices.size())));
 
 		std::string vertexSrc = R"(
 		#version 330 core
@@ -72,7 +68,7 @@ namespace Hazel
 		}
 )";
 
-		m_Shader.reset(new Shader(vertexSrc, fragmentSrc));
+		m_Shader.reset(Renderer::CreateShader(vertexSrc, fragmentSrc));
 	}
 
 	Application::~Application() 
@@ -86,7 +82,7 @@ namespace Hazel
 
 			m_Shader->Bind();
 			glBindVertexArray(m_VertexArray);
-			glDrawElements(GL_TRIANGLES, 3, GL_UNSIGNED_INT, nullptr);
+			glDrawElements(GL_TRIANGLES, m_IndexBuffer->GetCount(), GL_UNSIGNED_INT, nullptr);
 
 			for (auto* layer : m_LayerStack)
 				layer->OnUpdate();
