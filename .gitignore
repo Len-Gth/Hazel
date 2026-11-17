@@ -5,3 +5,10 @@ bin-int/
 
 # Files
 *.user
+
+Hazel.slnx
+Hazel.vcxproj
+Hazel.vcxproj.filters
+
+SandBox.vcxproj
+SandBox.vcxproj.filters
