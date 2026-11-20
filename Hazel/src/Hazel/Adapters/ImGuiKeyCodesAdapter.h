@@ -6,7 +6,7 @@
 
 namespace Hazel
 {
-	inline constexpr ImGuiKey ToImGuiKey(KeyCodeType keycode)
+	inline static constexpr ImGuiKey ToImGuiKey(KeyCodeType keycode)
 	{
 		switch (keycode)
 		{
@@ -133,7 +133,7 @@ namespace Hazel
 		}
 	}
 
-	inline constexpr KeyCodeType FromImGuiKey(ImGuiKey keycode)
+	inline static constexpr KeyCodeType FromImGuiKey(ImGuiKey keycode)
 	{
 		switch (keycode)
 		{

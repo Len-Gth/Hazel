@@ -9,22 +9,22 @@ namespace Hazel
 {
 	using GLFWKey = int;
 
-	inline constexpr GLFWKey ToGLFWKeycode(KeyCodeType keycode)
+	inline static constexpr GLFWKey ToGLFWKeycode(KeyCodeType keycode)
 	{
 		return keycode;
 	}
 
-	inline constexpr KeyCodeType FromGLFWKeycode(GLFWKey keycode)
+	inline static constexpr KeyCodeType FromGLFWKeycode(GLFWKey keycode)
 	{
 		return static_cast<KeyCodeType>(keycode);
 	}
 
-	inline constexpr GLFWKey ToGLFWMBCode(MouseButtonCodeType button)
+	inline static constexpr GLFWKey ToGLFWMBCode(MouseButtonCodeType button)
 	{
 		return button;
 	}
 
-	inline constexpr MouseButtonCodeType FromGLFWMBCode(GLFWKey button)
+	inline static constexpr MouseButtonCodeType FromGLFWMBCode(GLFWKey button)
 	{
 		return static_cast<MouseButtonCodeType>(button);
 	}

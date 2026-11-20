@@ -7,7 +7,7 @@
 
 namespace Hazel
 {
-	static constexpr GLenum ToOpenGLBaseType(ShaderDataType type)
+	inline static constexpr GLenum ToOpenGLBaseType(ShaderDataType type)
 	{
 		switch (type) {
 		case ShaderDataType::Float:

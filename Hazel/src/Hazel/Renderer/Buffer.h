@@ -69,19 +69,19 @@ namespace Hazel
 
 	struct BufferElement
 	{
-		std::string Name;
+		std::string_view Name;
 		ShaderDataType Type;
 		uint32_t Size;
 		uint32_t Offset;
 		bool Normalized;
 
-		BufferElement() = default;
+		constexpr BufferElement() = default;
 
-		BufferElement(ShaderDataType type, const std::string& name, bool normalized = false)
+		constexpr BufferElement(ShaderDataType type, const std::string& name, bool normalized = false)
 			: Name(name), Type(type), Size(ShaderDataTypeSize(type)), Offset(0), Normalized(normalized)
 		{ }
 
-		inline uint32_t GetComponentCount() const { return ShaderDataTypeCount(Type); }
+		inline constexpr uint32_t GetComponentCount() const { return ShaderDataTypeCount(Type); }
 	};
 
 	class BufferLayout
@@ -120,8 +120,6 @@ namespace Hazel
 		std::vector<BufferElement> m_Elements;
 		uint32_t m_Stride = 0;
 	};
-
-
 
 	class VertexBuffer
 	{
