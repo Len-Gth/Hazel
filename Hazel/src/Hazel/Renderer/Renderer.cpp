@@ -38,4 +38,9 @@ namespace Hazel
 	{
 		return s_Instance->CreateShaderImpl(vertexSrc, fragmentSrc);
 	}
+
+	VertexArray* Renderer::CreateVertexArray()
+	{
+		return s_Instance->CreateVertexArrayImpl();
+	}
 }

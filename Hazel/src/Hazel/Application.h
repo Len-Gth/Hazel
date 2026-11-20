@@ -8,8 +8,9 @@
 
 #include "ImGui/ImGuiLayer.h"
 
-#include "Hazel/Renderer/Shader.h"
-#include "Hazel/Renderer/Buffer.h"
+#include "Renderer/Shader.h"
+#include "Renderer/Buffer.h"
+#include "Renderer/VertexArray.h"
 
 namespace Hazel 
 {
@@ -35,10 +36,10 @@ namespace Hazel
 		ImGuiLayer* m_ImGuiLayer;
 		bool m_Running = true;
 
-		unsigned int m_VertexArray;
-		std::unique_ptr<Shader> m_Shader;
-		std::unique_ptr<VertexBuffer> m_VertexBuffer;
-		std::unique_ptr<IndexBuffer> m_IndexBuffer;
+		std::unique_ptr<VertexArray> m_TriangleVertexArray;
+		std::unique_ptr<Shader> m_TriangleShader;
+		std::unique_ptr<VertexArray> m_SquareVertexArray;
+		std::unique_ptr<Shader> m_SquareShader;
 	private:
 		static Application* s_Instance;
 	};

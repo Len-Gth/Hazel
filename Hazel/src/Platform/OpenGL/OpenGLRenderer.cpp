@@ -3,6 +3,7 @@
 
 #include "OpenGLBuffer.h"
 #include "OpenGLShader.h"
+#include "OpenGLVertexArray.h"
 
 namespace Hazel
 {
@@ -19,5 +20,10 @@ namespace Hazel
 	Shader* OpenGLRenderer::CreateShaderImpl(const std::string& vertexSrc, const std::string& fragmentSrc)
 	{
 		return new OpenGLShader(vertexSrc, fragmentSrc);
+	}
+
+	VertexArray* OpenGLRenderer::CreateVertexArrayImpl()
+	{
+		return new OpenGLVertexArray();
 	}
 }

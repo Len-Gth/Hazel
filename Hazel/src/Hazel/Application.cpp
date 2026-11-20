@@ -25,78 +25,138 @@ namespace Hazel
 		m_ImGuiLayer = new ImGuiLayer();
 		PushOverlay(m_ImGuiLayer);
 
-		glGenVertexArrays(1, &m_VertexArray);
-		glBindVertexArray(m_VertexArray);
+		//////////////////////////
+		// TRIANGLE CREATION /////
+		//////////////////////////
 		
-		auto vertices = std::to_array<float>({
-			-0.5f, -0.5f, 0.0f, 0.8f, 0.2f, 0.8f, 1.0f,
-			 0.5f, -0.5f, 0.0f, 0.2f, 0.3f, 0.8f, 1.0f,
-			 0.0f,  0.5f, 0.0f, 0.8f, 0.8f, 0.2f, 1.0f
-			});
-		m_VertexBuffer.reset(Renderer::CreateVertexBuffer(vertices.data(), (uint32_t) sizeof(vertices)));
-
+		// Create Triangle VertexArray
+		m_TriangleVertexArray.reset(Renderer::CreateVertexArray());
+		
 		{
+			// Create Triangle VertexBuffer + BufferLayout
+			auto vertices = std::to_array<float>({
+				-0.5f, -0.5f, 0.0f, 0.8f, 0.2f, 0.8f, 1.0f,
+				 0.5f, -0.5f, 0.0f, 0.2f, 0.3f, 0.8f, 1.0f,
+				 0.0f,  0.5f, 0.0f, 0.8f, 0.8f, 0.2f, 1.0f
+				});
+			std::shared_ptr<VertexBuffer> TriangleVertexBuffer(Renderer::CreateVertexBuffer(vertices.data(), (uint32_t)sizeof(vertices)));
 			BufferLayout layout = {
 				{ ShaderDataType::Float3, "a_Position" },
 				{ ShaderDataType::Float4, "a_Color" }
 			};
+			TriangleVertexBuffer->SetLayout(layout);
 
-			m_VertexBuffer->SetLayout(layout);
+			// Link Triangle VertexBuffer to the VertexArray
+			m_TriangleVertexArray->AddVertexBuffer(TriangleVertexBuffer);
 		}
 
 		{
-			uint32_t index = 0;
-			const auto& layout = m_VertexBuffer->GetLayout();
-			for (const auto& element : layout)
-			{
-				glEnableVertexAttribArray(index);
-				glVertexAttribPointer(index,
-					element.GetComponentCount(),
-					ToOpenGLBaseType(element.Type),
-					element.Normalized ? GL_TRUE : GL_FALSE,
-					layout.GetStride(),
-					reinterpret_cast<const void*>(static_cast<uintptr_t>(element.Offset))
-				);
-				++index;
-			}
+			// Create Triangle IndexBuffer
+			auto indices = std::to_array<uint32_t>({ 0, 1, 2 });
+			std::shared_ptr<IndexBuffer> TriangleIndexBuffer(Renderer::CreateIndexBuffer(indices.data(), static_cast<uint32_t>(indices.size())));
+
+			// Link Triangle IndexBuffer to the VertexArray
+			m_TriangleVertexArray->SetIndexBuffer(TriangleIndexBuffer);
 		}
 
-		auto indices = std::to_array<uint32_t>({ 0, 1, 2 });
-		m_IndexBuffer.reset(Renderer::CreateIndexBuffer(indices.data(), static_cast<uint32_t>(indices.size())));
-
-		std::string vertexSrc = R"(
-		#version 330 core
-
-		layout(location = 0) in vec3 a_Position;
-		layout(location = 1) in vec4 a_Color;
-
-		out vec3 v_Position;
-		out vec4 v_Color;
-
-		void main()
 		{
-			v_Position = a_Position;
-			v_Color = a_Color;
-			gl_Position = vec4(a_Position, 1.0);
+			std::string TriangleVertexSrc = R"(
+				#version 330 core
+
+				layout(location = 0) in vec3 a_Position;
+				layout(location = 1) in vec4 a_Color;
+
+				out vec3 v_Position;
+				out vec4 v_Color;
+
+				void main()
+				{
+					v_Position = a_Position;
+					v_Color = a_Color;
+					gl_Position = vec4(a_Position, 1.0);
+				}
+			)";
+
+			std::string TriangleFragmentSrc = R"(
+				#version 330 core
+
+				layout(location = 0) out vec4 color;
+
+				in vec3 v_Position;
+				in vec4 v_Color;
+
+				void main()
+				{
+					color = vec4(v_Position * 0.5 + 0.5, 1.0);
+					color = v_Color;
+				}
+			)";
+
+			m_TriangleShader.reset(Renderer::CreateShader(TriangleVertexSrc, TriangleFragmentSrc));
 		}
-)";
 
-		std::string fragmentSrc = R"(
-		#version 330 core
+		//////////////////////////
+		// SQUARE CREATION ///////
+		//////////////////////////
 
-		layout(location = 0) out vec4 color;
+		// Create Square VertexArray
+		m_SquareVertexArray.reset(Renderer::CreateVertexArray());
 
-		in vec3 v_Position;
-		in vec4 v_Color;
-
-		void main()
 		{
-			color = vec4(v_Position * 0.5 + 0.5, 1.0);
-			color = v_Color;
-		}
-)";
+			// Create Square VertexBuffer + BufferLayout
+			auto vertices = std::to_array<float>({
+				-0.75f, -0.75f, 0.0f,
+				 0.75f, -0.75f, 0.0f,
+				 0.75f,  0.75f, 0.0f,
+				-0.75f,  0.75f, 0.0f
+				});
+			std::shared_ptr<VertexBuffer> SquareVertexBuffer(Renderer::CreateVertexBuffer(vertices.data(), (uint32_t)sizeof(vertices)));
+			BufferLayout layout = {
+				{ ShaderDataType::Float3, "a_Position" }
+			};
+			SquareVertexBuffer->SetLayout(layout);
 
-		m_Shader.reset(Renderer::CreateShader(vertexSrc, fragmentSrc));
+			// Link Square VertexBuffer to the VertexArray
+			m_SquareVertexArray->AddVertexBuffer(SquareVertexBuffer);
+		}
+
+		{
+			// Create Square IndexBuffer
+			auto indices = std::to_array<uint32_t>({ 
+				0, 1, 2,
+				2, 3, 0
+				});
+			std::shared_ptr<IndexBuffer> SquareIndexBuffer(Renderer::CreateIndexBuffer(indices.data(), static_cast<uint32_t>(indices.size())));
+
+			// Link Square IndexBuffer to the VertexArray
+			m_SquareVertexArray->SetIndexBuffer(SquareIndexBuffer);
+		}
+
+		{
+			std::string SquareVertexSrc = R"(
+				#version 330 core
+
+				layout(location = 0) in vec3 a_Position;
+
+				void main()
+				{
+					gl_Position = vec4(a_Position, 1.0);
+				}
+			)";
+
+			std::string SquareFragmentSrc = R"(
+				#version 330 core
+
+				layout(location = 0) out vec4 color;
+
+				void main()
+				{
+					color = vec4(0.3, 0.3, 0.3, 1.0);
+				}
+			)";
+
+			m_SquareShader.reset(Renderer::CreateShader(SquareVertexSrc, SquareFragmentSrc));
+		}
 	}
 
 	Application::~Application() 
@@ -108,9 +168,15 @@ namespace Hazel
 			glClearColor(.1f, .1f, .1f, 1);
 			glClear(GL_COLOR_BUFFER_BIT);
 
-			m_Shader->Bind();
-			glBindVertexArray(m_VertexArray);
-			glDrawElements(GL_TRIANGLES, m_IndexBuffer->GetCount(), GL_UNSIGNED_INT, nullptr);
+			// Draw Square
+			m_SquareShader->Bind();
+			m_SquareVertexArray->Bind();
+			glDrawElements(GL_TRIANGLES, m_SquareVertexArray->GetIndexBuffer()->GetCount(), GL_UNSIGNED_INT, nullptr);
+
+			//Draw Triangle
+			m_TriangleShader->Bind();
+			m_TriangleVertexArray->Bind();
+			glDrawElements(GL_TRIANGLES, m_TriangleVertexArray->GetIndexBuffer()->GetCount(), GL_UNSIGNED_INT, nullptr);
 
 			for (auto* layer : m_LayerStack)
 				layer->OnUpdate();
