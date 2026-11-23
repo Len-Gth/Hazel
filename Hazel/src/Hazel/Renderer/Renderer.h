@@ -4,9 +4,12 @@
 #include "Shader.h"
 #include "VertexArray.h"
 
+#include <memory>
+#include <glm/glm.hpp>
+
 namespace Hazel
 {
-	enum class RendererAPI
+	enum class API
 	{
 		None = 0, 
 		OpenGL = 1
@@ -17,21 +20,36 @@ namespace Hazel
 	public:
 		virtual ~Renderer() = default;
 
-		inline static RendererAPI GetAPI() { return s_RendererAPI; }
-		static void SetAPI(RendererAPI api);
+		inline static API GetAPI() { return s_API; }
+		static void SetAPI(API api);
 
-		static VertexBuffer* CreateVertexBuffer(float* vertices, uint32_t size);
-		static IndexBuffer* CreateIndexBuffer(uint32_t* indices, uint32_t count);
-		static Shader* CreateShader(const std::string& vertexSrc, const std::string& fragmentSrc);
-		static VertexArray* CreateVertexArray();
+		static void BeginScene();
+		static void EndScene();
+
+		// RenderCommand
+		static void SetClearColor(const glm::vec4& color);
+		static void Clear();
+		static void Submit(const std::shared_ptr<VertexArray>& vertexArray);
+
+		// ResourceFactory
+		[[nodiscard]] static VertexBuffer* CreateVertexBuffer(float* vertices, uint32_t size);
+		[[nodiscard]] static IndexBuffer* CreateIndexBuffer(uint32_t* indices, uint32_t count);
+		[[nodiscard]] static Shader* CreateShader(const std::string& vertexSrc, const std::string& fragmentSrc);
+		[[nodiscard]] static VertexArray* CreateVertexArray();
 
 	private:
+		// RenderCommand Implementation
+		virtual void SetClearColorImpl(const glm::vec4& color) = 0;
+		virtual void ClearImpl() = 0;
+		virtual void DrawIndexedImpl(const std::shared_ptr<VertexArray>& vertexArray) = 0;
+
+		// ResourceFactory Implementation
 		virtual VertexBuffer* CreateVertexBufferImpl(float* vertices, uint32_t size) = 0;
 		virtual IndexBuffer* CreateIndexBufferImpl(uint32_t* indices, uint32_t count) = 0;
 		virtual Shader* CreateShaderImpl(const std::string& vertexSrc, const std::string& fragmentSrc) = 0;
 		virtual VertexArray* CreateVertexArrayImpl() = 0;
-
+	private:
 		static std::unique_ptr<Renderer> s_Instance;
-		static RendererAPI s_RendererAPI;
+		static API s_API;
 	};
 }

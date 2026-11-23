@@ -4,9 +4,6 @@
 #include "Log.h"
 #include "Input.h"
 #include "Renderer/Renderer.h"
-#include "Adapters/GLShaderDataTypeAdapter.h"
-
-#include <glad/glad.h>
 
 namespace Hazel 
 {
@@ -17,7 +14,7 @@ namespace Hazel
 		HZ_CORE_ASSERT(!s_Instance, "Application already exists!");
 		s_Instance = this;
 
-		Renderer::SetAPI(RendererAPI::OpenGL);
+		Renderer::SetAPI(API::OpenGL);
 
 		m_Window = std::unique_ptr<Window>(Window::Create());
 		m_Window->SetEventCallBack(BIND_EVENT_FN(OnEvent));
@@ -165,18 +162,20 @@ namespace Hazel
 	void Application::Run() {
 		while (m_Running)
 		{
-			glClearColor(.1f, .1f, .1f, 1);
-			glClear(GL_COLOR_BUFFER_BIT);
+			Renderer::SetClearColor({ 0.1f, 0.1f, 0.1f, 1 });
+			Renderer::Clear();
+
+			Renderer::BeginScene();
 
 			// Draw Square
 			m_SquareShader->Bind();
-			m_SquareVertexArray->Bind();
-			glDrawElements(GL_TRIANGLES, m_SquareVertexArray->GetIndexBuffer()->GetCount(), GL_UNSIGNED_INT, nullptr);
+			Renderer::Submit(m_SquareVertexArray);
 
 			//Draw Triangle
 			m_TriangleShader->Bind();
-			m_TriangleVertexArray->Bind();
-			glDrawElements(GL_TRIANGLES, m_TriangleVertexArray->GetIndexBuffer()->GetCount(), GL_UNSIGNED_INT, nullptr);
+			Renderer::Submit(m_TriangleVertexArray);
+
+			Renderer::EndScene();
 
 			for (auto* layer : m_LayerStack)
 				layer->OnUpdate();

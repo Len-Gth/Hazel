@@ -36,10 +36,10 @@ namespace Hazel
 		ImGuiLayer* m_ImGuiLayer;
 		bool m_Running = true;
 
-		std::unique_ptr<VertexArray> m_TriangleVertexArray;
-		std::unique_ptr<Shader> m_TriangleShader;
-		std::unique_ptr<VertexArray> m_SquareVertexArray;
-		std::unique_ptr<Shader> m_SquareShader;
+		std::shared_ptr<VertexArray> m_TriangleVertexArray;
+		std::shared_ptr<Shader> m_TriangleShader;
+		std::shared_ptr<VertexArray> m_SquareVertexArray;
+		std::shared_ptr<Shader> m_SquareShader;
 	private:
 		static Application* s_Instance;
 	};

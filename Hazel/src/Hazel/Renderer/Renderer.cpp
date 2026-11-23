@@ -6,22 +6,49 @@
 namespace Hazel
 {
 	std::unique_ptr<Renderer> Renderer::s_Instance = nullptr;
-	RendererAPI Renderer::s_RendererAPI = RendererAPI::None;
+	API Renderer::s_API = API::None;
 
-	void Renderer::SetAPI(RendererAPI api)
+	void Renderer::SetAPI(API api)
 	{
-		s_RendererAPI = api;
+		s_API = api;
 
 		switch (Renderer::GetAPI())
 		{
-		case RendererAPI::None:
-			HZ_CORE_ASSERT(false, "RendererAPI::None is currently not supported!");
+		case API::None:
+			HZ_CORE_ASSERT(false, "Renderer::API::None is currently not supported!");
 			break;
-		case RendererAPI::OpenGL:
-			return s_Instance.reset(new OpenGLRenderer());
+		case API::OpenGL:
+			s_Instance.reset(new OpenGLRenderer());
+			break;
+		default:
+			HZ_CORE_ASSERT(false, "Unknown Renderer::API!");
 		}
+	}
 
-		HZ_CORE_ASSERT(false, "Unknown RendererAPI!");
+	void Renderer::BeginScene()
+	{
+
+	}
+
+	void Renderer::EndScene()
+	{
+
+	}
+
+	void Renderer::SetClearColor(const glm::vec4& color)
+	{
+		s_Instance->SetClearColorImpl(color);
+	}
+
+	void Renderer::Clear()
+	{
+		s_Instance->ClearImpl();
+	}
+
+	void Renderer::Submit(const std::shared_ptr<VertexArray>& vertexArray)
+	{
+		vertexArray->Bind();
+		s_Instance->DrawIndexedImpl(vertexArray);
 	}
 
 	VertexBuffer* Renderer::CreateVertexBuffer(float* vertices, uint32_t size)
