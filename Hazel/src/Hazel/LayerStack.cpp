@@ -3,8 +3,7 @@
 
 namespace Hazel
 {
-	LayerStack::LayerStack()
-	{ }
+	LayerStack::LayerStack() = default;
 
 	LayerStack::~LayerStack()
 	{
@@ -14,7 +13,7 @@ namespace Hazel
 
 	void LayerStack::PushLayer(Layer* layer)
 	{
-		m_Layers.emplace(begin() + m_LayerInsertIndex, layer);
+		m_Layers.emplace(m_Layers.begin() + m_LayerInsertIndex, layer);
 		m_LayerInsertIndex++;
 		layer->OnAttach();
 	}
@@ -27,22 +26,22 @@ namespace Hazel
 
 	void LayerStack::PopLayer(Layer* layer)
 	{
-		auto it = std::find(begin(), end(), layer);
-		if (it != end())
+		auto it = std::find(m_Layers.begin(), m_Layers.begin() + m_LayerInsertIndex, layer);
+		if (it != m_Layers.end())
 		{
+			layer->OnDetach();
 			m_Layers.erase(it);
 			m_LayerInsertIndex--;
-			layer->OnDetach();
 		}
 	}
 
 	void LayerStack::PopOverlay(Layer* overlay)
 	{
-		auto it = std::find(begin(), end(), overlay);
-		if (it != end())
+		auto it = std::find(m_Layers.begin() + m_LayerInsertIndex, m_Layers.end(), overlay);
+		if (it != m_Layers.end())
 		{
-			m_Layers.erase(it);
 			overlay->OnDetach();
+			m_Layers.erase(it);
 		}
 	}
 }
