@@ -11,6 +11,7 @@
 #include "Renderer/Shader.h"
 #include "Renderer/Buffer.h"
 #include "Renderer/VertexArray.h"
+#include "Renderer/OrtographicCamera.h"
 
 namespace Hazel 
 {
@@ -40,6 +41,8 @@ namespace Hazel
 		std::shared_ptr<Shader> m_TriangleShader;
 		std::shared_ptr<VertexArray> m_SquareVertexArray;
 		std::shared_ptr<Shader> m_SquareShader;
+
+		OrtographicCamera m_Camera;
 	private:
 		static Application* s_Instance;
 	};

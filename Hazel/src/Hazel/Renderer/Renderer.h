@@ -3,6 +3,7 @@
 #include "Buffer.h"
 #include "Shader.h"
 #include "VertexArray.h"
+#include "OrtographicCamera.h"
 
 #include <memory>
 #include <glm/glm.hpp>
@@ -23,13 +24,13 @@ namespace Hazel
 		inline static API GetAPI() { return s_API; }
 		static void SetAPI(API api);
 
-		static void BeginScene();
+		static void BeginScene(OrtographicCamera& camera);
 		static void EndScene();
 
 		// RenderCommand
 		static void SetClearColor(const glm::vec4& color);
 		static void Clear();
-		static void Submit(const std::shared_ptr<VertexArray>& vertexArray);
+		static void Submit(const std::shared_ptr<Shader>& shader, const std::shared_ptr<VertexArray>& vertexArray);
 
 		// ResourceFactory
 		[[nodiscard]] static VertexBuffer* CreateVertexBuffer(float* vertices, uint32_t size);
@@ -49,6 +50,12 @@ namespace Hazel
 		virtual Shader* CreateShaderImpl(const std::string& vertexSrc, const std::string& fragmentSrc) = 0;
 		virtual VertexArray* CreateVertexArrayImpl() = 0;
 	private:
+		struct SceneData
+		{
+			glm::mat4 ViewProjectionMatrix{};
+		};
+		
+		static SceneData* s_SceneData;
 		static std::unique_ptr<Renderer> s_Instance;
 		static API s_API;
 	};

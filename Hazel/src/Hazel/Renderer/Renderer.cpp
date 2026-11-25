@@ -7,6 +7,7 @@ namespace Hazel
 {
 	std::unique_ptr<Renderer> Renderer::s_Instance = nullptr;
 	API Renderer::s_API = API::None;
+	Renderer::SceneData* Renderer::s_SceneData = new Renderer::SceneData;
 
 	void Renderer::SetAPI(API api)
 	{
@@ -25,9 +26,9 @@ namespace Hazel
 		}
 	}
 
-	void Renderer::BeginScene()
+	void Renderer::BeginScene(OrtographicCamera& camera)
 	{
-
+		s_SceneData->ViewProjectionMatrix = camera.GetViewProjectionMatrix();
 	}
 
 	void Renderer::EndScene()
@@ -45,8 +46,11 @@ namespace Hazel
 		s_Instance->ClearImpl();
 	}
 
-	void Renderer::Submit(const std::shared_ptr<VertexArray>& vertexArray)
+	void Renderer::Submit(const std::shared_ptr<Shader>& shader, const std::shared_ptr<VertexArray>& vertexArray)
 	{
+		shader->Bind();
+		shader->UploadUniformMat4("u_ViewProjection", s_SceneData->ViewProjectionMatrix);
+
 		vertexArray->Bind();
 		s_Instance->DrawIndexedImpl(vertexArray);
 	}
