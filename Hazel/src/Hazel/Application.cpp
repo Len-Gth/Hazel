@@ -5,160 +5,24 @@
 #include "Input.h"
 #include "Renderer/Renderer.h"
 
+#include <glfw/glfw3.h>
+
+#include "Core/Timestep.h"
+
 namespace Hazel 
 {
 	Application* Application::s_Instance = nullptr;
 
 	Application::Application() 
-		: m_Camera(-1.6f, 1.6f, -0.9f, 0.9f)
 	{
 		HZ_CORE_ASSERT(!s_Instance, "Application already exists!");
 		s_Instance = this;
-
-		Renderer::SetAPI(API::OpenGL);
 
 		m_Window = std::unique_ptr<Window>(Window::Create());
 		m_Window->SetEventCallBack(BIND_EVENT_FN(OnEvent));
 
 		m_ImGuiLayer = new ImGuiLayer();
 		PushOverlay(m_ImGuiLayer);
-
-		//////////////////////////
-		// TRIANGLE CREATION /////
-		//////////////////////////
-		
-		// Create Triangle VertexArray
-		m_TriangleVertexArray.reset(Renderer::CreateVertexArray());
-		
-		{
-			// Create Triangle VertexBuffer + BufferLayout
-			auto vertices = std::to_array<float>({
-				-0.5f, -0.5f, 0.0f, 0.8f, 0.2f, 0.8f, 1.0f,
-				 0.5f, -0.5f, 0.0f, 0.2f, 0.3f, 0.8f, 1.0f,
-				 0.0f,  0.5f, 0.0f, 0.8f, 0.8f, 0.2f, 1.0f
-				});
-			std::shared_ptr<VertexBuffer> TriangleVertexBuffer(Renderer::CreateVertexBuffer(vertices.data(), (uint32_t)sizeof(vertices)));
-			BufferLayout layout = {
-				{ ShaderDataType::Float3, "a_Position" },
-				{ ShaderDataType::Float4, "a_Color" }
-			};
-			TriangleVertexBuffer->SetLayout(layout);
-
-			// Link Triangle VertexBuffer to the VertexArray
-			m_TriangleVertexArray->AddVertexBuffer(TriangleVertexBuffer);
-		}
-
-		{
-			// Create Triangle IndexBuffer
-			auto indices = std::to_array<uint32_t>({ 0, 1, 2 });
-			std::shared_ptr<IndexBuffer> TriangleIndexBuffer(Renderer::CreateIndexBuffer(indices.data(), static_cast<uint32_t>(indices.size())));
-
-			// Link Triangle IndexBuffer to the VertexArray
-			m_TriangleVertexArray->SetIndexBuffer(TriangleIndexBuffer);
-		}
-
-		{
-			std::string TriangleVertexSrc = R"(
-				#version 330 core
-
-				layout(location = 0) in vec3 a_Position;
-				layout(location = 1) in vec4 a_Color;
-
-				uniform mat4 u_ViewProjection;
-
-				out vec3 v_Position;
-				out vec4 v_Color;
-
-				void main()
-				{
-					v_Position = a_Position;
-					v_Color = a_Color;
-					gl_Position = u_ViewProjection * vec4(a_Position, 1.0);
-				}
-			)";
-
-			std::string TriangleFragmentSrc = R"(
-				#version 330 core
-
-				layout(location = 0) out vec4 color;
-
-				in vec3 v_Position;
-				in vec4 v_Color;
-
-				void main()
-				{
-					color = vec4(v_Position * 0.5 + 0.5, 1.0);
-					color = v_Color;
-				}
-			)";
-
-			m_TriangleShader.reset(Renderer::CreateShader(TriangleVertexSrc, TriangleFragmentSrc));
-		}
-
-		//////////////////////////
-		// SQUARE CREATION ///////
-		//////////////////////////
-
-		// Create Square VertexArray
-		m_SquareVertexArray.reset(Renderer::CreateVertexArray());
-
-		{
-			// Create Square VertexBuffer + BufferLayout
-			auto vertices = std::to_array<float>({
-				-0.75f, -0.75f, 0.0f,
-				 0.75f, -0.75f, 0.0f,
-				 0.75f,  0.75f, 0.0f,
-				-0.75f,  0.75f, 0.0f
-				});
-			std::shared_ptr<VertexBuffer> SquareVertexBuffer(Renderer::CreateVertexBuffer(vertices.data(), (uint32_t)sizeof(vertices)));
-			BufferLayout layout = {
-				{ ShaderDataType::Float3, "a_Position" }
-			};
-			SquareVertexBuffer->SetLayout(layout);
-
-			// Link Square VertexBuffer to the VertexArray
-			m_SquareVertexArray->AddVertexBuffer(SquareVertexBuffer);
-		}
-
-		{
-			// Create Square IndexBuffer
-			auto indices = std::to_array<uint32_t>({ 
-				0, 1, 2,
-				2, 3, 0
-				});
-			std::shared_ptr<IndexBuffer> SquareIndexBuffer(Renderer::CreateIndexBuffer(indices.data(), static_cast<uint32_t>(indices.size())));
-
-			// Link Square IndexBuffer to the VertexArray
-			m_SquareVertexArray->SetIndexBuffer(SquareIndexBuffer);
-		}
-
-		{
-			std::string SquareVertexSrc = R"(
-				#version 330 core
-
-				layout(location = 0) in vec3 a_Position;
-
-				uniform mat4 u_ViewProjection;
-
-				void main()
-				{
-					gl_Position = u_ViewProjection * vec4(a_Position, 1.0);
-				}
-			)";
-
-			std::string SquareFragmentSrc = R"(
-				#version 330 core
-
-				layout(location = 0) out vec4 color;
-
-				void main()
-				{
-					color = vec4(0.3, 0.3, 0.3, 1.0);
-				}
-			)";
-
-			m_SquareShader.reset(Renderer::CreateShader(SquareVertexSrc, SquareFragmentSrc));
-		}
 	}
 
 	Application::~Application() 
@@ -167,24 +31,12 @@ namespace Hazel
 	void Application::Run() {
 		while (m_Running)
 		{
-			Renderer::SetClearColor({ 0.1f, 0.1f, 0.1f, 1 });
-			Renderer::Clear();
-
-			m_Camera.SetPosition({ 0.5f, 0.5f, 0.0f });
-			m_Camera.SetRotation(45.0f);
-
-			Renderer::BeginScene(m_Camera);
-
-			// Draw Square
-			Renderer::Submit(m_SquareShader, m_SquareVertexArray);
-
-			//Draw Triangle
-			Renderer::Submit(m_TriangleShader, m_TriangleVertexArray);
-
-			Renderer::EndScene();
+			float time = static_cast<float>(glfwGetTime());
+			Timestep timestep = time - m_LastFrameTime;
+			m_LastFrameTime = time;
 
 			for (auto* layer : m_LayerStack)
-				layer->OnUpdate();
+				layer->OnUpdate(timestep);
 
 			m_ImGuiLayer->Begin();
 			for (auto* layer : m_LayerStack)

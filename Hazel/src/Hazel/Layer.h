@@ -2,6 +2,7 @@
 
 #include "Hazel/Core.h"
 #include "Hazel/Events/Event.h"
+#include "Hazel/Core/Timestep.h"
 
 namespace Hazel
 {
@@ -13,7 +14,7 @@ namespace Hazel
 
 		inline virtual void OnAttach() {}
 		inline virtual void OnDetach() {}
-		inline virtual void OnUpdate() {}
+		inline virtual void OnUpdate(Timestep timestep) {}
 		inline virtual void OnImGuiRender() {}
 		inline virtual void OnEvent(Event& e) {}
 

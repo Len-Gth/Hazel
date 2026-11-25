@@ -10,6 +10,12 @@
 
 #include "Hazel/ImGui/ImGuiLayer.h"
 
+#include "Hazel/Core/Timestep.h"
+
+// --- Renderer ------
+#include "Hazel/Renderer/Renderer.h"
+// -------------------
+
 // --- Entry point ---
 #include "Hazel/EntryPoint.h"
 // -------------------

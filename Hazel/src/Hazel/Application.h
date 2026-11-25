@@ -32,17 +32,13 @@ namespace Hazel
 	private:
 		bool OnWindowClose(WindowCloseEvent& e);
 
+	private:
 		LayerStack m_LayerStack;
 		std::unique_ptr<Window> m_Window;
 		ImGuiLayer* m_ImGuiLayer;
 		bool m_Running = true;
 
-		std::shared_ptr<VertexArray> m_TriangleVertexArray;
-		std::shared_ptr<Shader> m_TriangleShader;
-		std::shared_ptr<VertexArray> m_SquareVertexArray;
-		std::shared_ptr<Shader> m_SquareShader;
-
-		OrtographicCamera m_Camera;
+		float m_LastFrameTime = 0.0f;
 	private:
 		static Application* s_Instance;
 	};
