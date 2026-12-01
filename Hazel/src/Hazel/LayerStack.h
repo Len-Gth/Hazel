@@ -10,6 +10,11 @@ namespace Hazel
 	class HAZEL_API LayerStack
 	{
 	public:
+		using layers_type = std::vector<Layer*>;
+		using iterator = layers_type::iterator;
+		using const_iterator = layers_type::const_iterator;
+
+	public:
 		LayerStack();
 		~LayerStack();
 
@@ -18,14 +23,14 @@ namespace Hazel
 		void PopLayer(Layer* layer);
 		void PopOverlay(Layer* overlay);
 
-		inline std::vector<Layer*>::iterator begin() { return m_Layers.begin(); }
-		inline std::vector<Layer*>::iterator end() { return m_Layers.end(); }
-		inline std::vector<Layer*>::const_iterator begin() const { return m_Layers.begin(); }
-		inline std::vector<Layer*>::const_iterator end() const { return m_Layers.end(); }
+		inline iterator begin() { return m_Layers.begin(); }
+		inline iterator end() { return m_Layers.end(); }
+		inline const_iterator begin() const { return m_Layers.begin(); }
+		inline const_iterator end() const { return m_Layers.end(); }
 
 	private:
-		std::vector<Layer*> m_Layers;
-		int m_LayerInsertIndex = 0;
+		layers_type m_Layers{};
+		int32_t m_LayerInsertIndex = 0;
 	};
 }
 

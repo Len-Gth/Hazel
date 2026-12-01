@@ -1,8 +1,10 @@
 #pragma once
 
+#include "Core.h"
+
 namespace Hazel
 {
-	enum KeyCodeType : int
+	enum KeyCodeType : int32_t
 	{
 		HZ_KEY_NONE = -1,
 				/* Printable keys */

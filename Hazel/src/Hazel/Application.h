@@ -33,8 +33,8 @@ namespace Hazel
 		bool OnWindowClose(WindowCloseEvent& e);
 
 	private:
-		LayerStack m_LayerStack;
-		std::unique_ptr<Window> m_Window;
+		LayerStack m_LayerStack{};
+		std::unique_ptr<Window> m_Window{};
 		ImGuiLayer* m_ImGuiLayer;
 		bool m_Running = true;
 

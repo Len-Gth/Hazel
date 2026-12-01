@@ -117,6 +117,21 @@ namespace Hazel
 		glDeleteProgram(m_RendererID);
 	}
 
+	OpenGLShader::OpenGLShader(OpenGLShader&& other) noexcept
+	{
+		swap(*this, other);
+	}
+
+	OpenGLShader& OpenGLShader::operator=(OpenGLShader&& other) noexcept
+	{
+		if (this != &other)
+		{
+			OpenGLShader tmp(std::move(other));
+			swap(*this, tmp);
+		}
+		return *this;
+	}
+
 	void OpenGLShader::Bind() const
 	{
 		glUseProgram(m_RendererID);
@@ -131,5 +146,11 @@ namespace Hazel
 	{
 		GLint location = glGetUniformLocation(m_RendererID, name.c_str());
 		glUniformMatrix4fv(location, 1, GL_FALSE, glm::value_ptr(matrix));
+	}
+
+	void swap(OpenGLShader& a, OpenGLShader& b) noexcept
+	{
+		using std::swap;
+		swap(a.m_RendererID, b.m_RendererID);
 	}
 }

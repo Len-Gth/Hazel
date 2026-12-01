@@ -9,12 +9,12 @@
 
 namespace Hazel
 {
-	VertexBuffer* OpenGLRenderer::CreateVertexBufferImpl(float* vertices, uint32_t size)
+	VertexBuffer* OpenGLRenderer::CreateVertexBufferImpl(float* vertices, int32_t size)
 	{
 		return new OpenGLVertexBuffer(vertices, size);
 	}
 
-	IndexBuffer* OpenGLRenderer::CreateIndexBufferImpl(uint32_t* indices, uint32_t count)
+	IndexBuffer* OpenGLRenderer::CreateIndexBufferImpl(int32_t* indices, int32_t count)
 	{
 		return new OpenGLIndexBuffer(indices, count);
 	}

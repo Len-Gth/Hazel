@@ -27,7 +27,7 @@ public:
 				});
 			std::shared_ptr<Hazel::VertexBuffer> TriangleVertexBuffer(Hazel::Renderer::CreateVertexBuffer(
 				vertices.data(),
-				static_cast<uint32_t>(sizeof(vertices))
+				static_cast<int32_t>(sizeof(vertices))
 			));
 			Hazel::BufferLayout layout = {
 				{ Hazel::ShaderDataType::Float3, "a_Position" },
@@ -41,10 +41,10 @@ public:
 
 		{
 			// Create Triangle IndexBuffer
-			auto indices = std::to_array<uint32_t>({ 0, 1, 2 });
+			auto indices = std::to_array<int32_t>({ 0, 1, 2 });
 			std::shared_ptr<Hazel::IndexBuffer> TriangleIndexBuffer(Hazel::Renderer::CreateIndexBuffer(
 				indices.data(),
-				static_cast<uint32_t>(indices.size())
+				static_cast<int32_t>(indices.size())
 			));
 
 			// Link Triangle IndexBuffer to the VertexArray
@@ -109,7 +109,7 @@ public:
 				});
 			std::shared_ptr<Hazel::VertexBuffer> SquareVertexBuffer(Hazel::Renderer::CreateVertexBuffer(
 				vertices.data(),
-				static_cast<uint32_t>(sizeof(vertices))
+				static_cast<int32_t>(sizeof(vertices))
 			));
 			Hazel::BufferLayout layout = {
 				{ Hazel::ShaderDataType::Float3, "a_Position" }
@@ -122,13 +122,13 @@ public:
 
 		{
 			// Create Square IndexBuffer
-			auto indices = std::to_array<uint32_t>({
+			auto indices = std::to_array<int32_t>({
 				0, 1, 2,
 				2, 3, 0
 				});
 			std::shared_ptr<Hazel::IndexBuffer> SquareIndexBuffer(Hazel::Renderer::CreateIndexBuffer(
 				indices.data(),
-				static_cast<uint32_t>(indices.size())
+				static_cast<int32_t>(indices.size())
 			));
 
 			// Link Square IndexBuffer to the VertexArray

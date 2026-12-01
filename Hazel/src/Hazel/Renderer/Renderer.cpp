@@ -48,6 +48,7 @@ namespace Hazel
 
 	void Renderer::Submit(const std::shared_ptr<Shader>& shader, const std::shared_ptr<VertexArray>& vertexArray)
 	{
+		HZ_CORE_ASSERT(shader && vertexArray);
 		shader->Bind();
 		shader->UploadUniformMat4("u_ViewProjection", s_SceneData->ViewProjectionMatrix);
 
@@ -55,18 +56,27 @@ namespace Hazel
 		s_Instance->DrawIndexedImpl(vertexArray);
 	}
 
-	VertexBuffer* Renderer::CreateVertexBuffer(float* vertices, uint32_t size)
+	VertexBuffer* Renderer::CreateVertexBuffer(float* vertices, int32_t size)
 	{
+		HZ_CORE_ASSERT(size >= 0);
 		return s_Instance->CreateVertexBufferImpl(vertices, size); 
 	}
 
-	IndexBuffer* Renderer::CreateIndexBuffer(uint32_t* indices, uint32_t count)
+	IndexBuffer* Renderer::CreateIndexBuffer(int32_t* indices, int32_t count)
 	{
+		HZ_CORE_ASSERT(count >= 0 && [&]() -> bool
+			{
+				for (int i = 0; i < count; ++i)
+					if (indices[i] < 0)
+						return false;
+				return true;
+			}());
 		return s_Instance->CreateIndexBufferImpl(indices, count);
 	}
 
 	Shader* Renderer::CreateShader(const std::string& vertexSrc, const std::string& fragmentSrc)
 	{
+		HZ_CORE_ASSERT(vertexSrc.size() && fragmentSrc.size());
 		return s_Instance->CreateShaderImpl(vertexSrc, fragmentSrc);
 	}
 

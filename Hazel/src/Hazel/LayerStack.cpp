@@ -30,7 +30,8 @@ namespace Hazel
 		if (it != m_Layers.end())
 		{
 			layer->OnDetach();
-			m_Layers.erase(it);
+			delete *it; // Warning memory leak
+			m_Layers.erase(it); 
 			m_LayerInsertIndex--;
 		}
 	}
@@ -41,6 +42,7 @@ namespace Hazel
 		if (it != m_Layers.end())
 		{
 			overlay->OnDetach();
+			delete* it; // Warning memory leak
 			m_Layers.erase(it);
 		}
 	}

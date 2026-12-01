@@ -17,6 +17,21 @@ namespace Hazel
 		glDeleteVertexArrays(1, &m_RendererID);
 	}
 
+	OpenGLVertexArray::OpenGLVertexArray(OpenGLVertexArray&& other) noexcept
+	{
+		swap(*this, other);
+	}
+
+	OpenGLVertexArray& OpenGLVertexArray::operator=(OpenGLVertexArray&& other) noexcept
+	{
+		if (this != &other)
+		{
+			OpenGLVertexArray tmp(std::move(other));
+			swap(*this, other);
+		}
+		return *this;
+	}
+
 	void OpenGLVertexArray::Bind() const
 	{
 		glBindVertexArray(m_RendererID);
@@ -68,5 +83,13 @@ namespace Hazel
 	const std::shared_ptr<IndexBuffer>& OpenGLVertexArray::GetIndexBuffer() const
 	{
 		return m_IndexBuffer;
+	}
+
+	void swap(OpenGLVertexArray& a, OpenGLVertexArray& b) noexcept
+	{
+		using std::swap;
+		swap(a.m_IndexBuffer, b.m_IndexBuffer);
+		swap(a.m_RendererID, b.m_RendererID);
+		swap(a.m_VertexBuffers, b.m_VertexBuffers);
 	}
 }

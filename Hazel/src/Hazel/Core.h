@@ -24,18 +24,18 @@
 	do{\
 		if(!(x))\
 		{\
-			HZ_ERROR("Assertion failed: {0}", __VA_ARGS__); \
+			HZ_ERROR("Assertion failed: {0}" __VA_OPT__(,) __VA_ARGS__); \
 			__debugbreak(); \
 		}\
-	}while(0)
+	}while(false)
 	#define	HZ_CORE_ASSERT(x, ...) \
 	do{\
 		if(!(x))\
 		{\
-			HZ_CORE_ERROR("Assertion failed: {0}", __VA_ARGS__);\
+			HZ_CORE_ERROR("Assertion failed: {0}" __VA_OPT__(,) __VA_ARGS__);\
 			__debugbreak();\
 		}\
-	}while(0)
+	}while(false)
 #else
 	#define HZ_ASSERT(x, ...) 
 	#define HZ_CORE_ASSERT(x, ...)

@@ -29,9 +29,9 @@ project "Hazel"
 	location "Hazel"
 	kind "StaticLib"
 	language "C++"
-	cppdialect "C++20"
-	buildoptions "/utf-8"
+	cppdialect "C++20" 
 	staticruntime "on"
+	buildoptions { "/utf-8", "/Zc:preprocessor" }
 
 
 	targetdir ("bin/" .. outputdir .. "/%{prj.name}")
@@ -100,9 +100,9 @@ project "Sandbox"
 	location "Sandbox"
 	kind "ConsoleApp"
 	language "C++"
-	cppdialect "C++20"	
-	buildoptions "/utf-8"
+	cppdialect "C++20"
 	staticruntime "on"
+	buildoptions { "/utf-8", "/Zc:preprocessor" }
 
 	targetdir ("bin/" .. outputdir .. "/%{prj.name}")
 	objdir ("bin-int/" .. outputdir .. "/%{prj.name}")

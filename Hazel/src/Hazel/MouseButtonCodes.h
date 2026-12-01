@@ -1,8 +1,10 @@
 #pragma once
 
+#include "Core.h"
+
 namespace Hazel
 {
-	enum MouseButtonCodeType : int
+	enum MouseButtonCodeType : int32_t
 	{
 		HZ_MOUSE_BUTTON_1         = 0,
 		HZ_MOUSE_BUTTON_2         = 1,

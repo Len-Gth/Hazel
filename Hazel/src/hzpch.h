@@ -6,6 +6,7 @@
 #include <algorithm>
 #include <functional>
 #include <concepts>
+#include <cassert>
 
 #include <string>
 #include <sstream>

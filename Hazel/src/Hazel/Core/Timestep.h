@@ -7,7 +7,7 @@ namespace Hazel
 	class Timestep
 	{
 	public:
-		Timestep(float time = 0.0f)
+		explicit Timestep(float time = 0.0f)
 			: m_Time(time)
 		{ }
 

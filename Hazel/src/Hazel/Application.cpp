@@ -32,7 +32,7 @@ namespace Hazel
 		while (m_Running)
 		{
 			float time = static_cast<float>(glfwGetTime());
-			Timestep timestep = time - m_LastFrameTime;
+			Timestep timestep(time - m_LastFrameTime);
 			m_LastFrameTime = time;
 
 			for (auto* layer : m_LayerStack)

@@ -7,8 +7,13 @@ namespace Hazel
 	class OpenGLVertexBuffer : public VertexBuffer 
 	{
 	public:
-		OpenGLVertexBuffer(float* vertices, uint32_t size);
+		OpenGLVertexBuffer(float* vertices, int32_t size);
 		virtual ~OpenGLVertexBuffer();
+		OpenGLVertexBuffer(const OpenGLVertexBuffer&) = delete;
+		OpenGLVertexBuffer(OpenGLVertexBuffer&& other) noexcept;
+		OpenGLVertexBuffer& operator=(const OpenGLVertexBuffer&) = delete;
+		OpenGLVertexBuffer& operator=(OpenGLVertexBuffer&& other) noexcept;
+		friend void swap(OpenGLVertexBuffer& a, OpenGLVertexBuffer& b) noexcept;
 
 		void Bind() const override;
 		void Unbind() const override;
@@ -17,22 +22,27 @@ namespace Hazel
 		inline void SetLayout(const BufferLayout& buffer) override { m_Layout = buffer; }
 
 	private:
-		BufferLayout m_Layout;
-		uint32_t m_RendererID;
+		BufferLayout m_Layout{};
+		uint32_t m_RendererID = 0;
 	};
 
 	class OpenGLIndexBuffer : public IndexBuffer
 	{
 	public:
-		OpenGLIndexBuffer(uint32_t* indices, uint32_t count);
+		OpenGLIndexBuffer(int32_t* indices, int32_t count);
 		virtual ~OpenGLIndexBuffer();
+		OpenGLIndexBuffer(const OpenGLIndexBuffer&) = delete;
+		OpenGLIndexBuffer(OpenGLIndexBuffer&& other) noexcept;
+		OpenGLIndexBuffer& operator=(const OpenGLIndexBuffer&) = delete;
+		OpenGLIndexBuffer& operator=(OpenGLIndexBuffer&& other) noexcept;
+		friend void swap(OpenGLIndexBuffer& a, OpenGLIndexBuffer& b) noexcept;
 
 		void Bind() const override;
 		void Unbind() const override;
 		inline uint32_t GetCount() const override { return m_Count; }
 
 	private:
-		uint32_t m_RendererID;
-		uint32_t m_Count;
+		uint32_t m_RendererID = 0;
+		int32_t m_Count{};
 	};
 }

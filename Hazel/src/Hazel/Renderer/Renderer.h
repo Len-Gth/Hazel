@@ -33,8 +33,8 @@ namespace Hazel
 		static void Submit(const std::shared_ptr<Shader>& shader, const std::shared_ptr<VertexArray>& vertexArray);
 
 		// ResourceFactory
-		[[nodiscard]] static VertexBuffer* CreateVertexBuffer(float* vertices, uint32_t size);
-		[[nodiscard]] static IndexBuffer* CreateIndexBuffer(uint32_t* indices, uint32_t count);
+		[[nodiscard]] static VertexBuffer* CreateVertexBuffer(float* vertices, int32_t size);
+		[[nodiscard]] static IndexBuffer* CreateIndexBuffer(int32_t* indices, int32_t count);
 		[[nodiscard]] static Shader* CreateShader(const std::string& vertexSrc, const std::string& fragmentSrc);
 		[[nodiscard]] static VertexArray* CreateVertexArray();
 
@@ -45,8 +45,8 @@ namespace Hazel
 		virtual void DrawIndexedImpl(const std::shared_ptr<VertexArray>& vertexArray) = 0;
 
 		// ResourceFactory Implementation
-		virtual VertexBuffer* CreateVertexBufferImpl(float* vertices, uint32_t size) = 0;
-		virtual IndexBuffer* CreateIndexBufferImpl(uint32_t* indices, uint32_t count) = 0;
+		virtual VertexBuffer* CreateVertexBufferImpl(float* vertices, int32_t size) = 0;
+		virtual IndexBuffer* CreateIndexBufferImpl(int32_t* indices, int32_t count) = 0;
 		virtual Shader* CreateShaderImpl(const std::string& vertexSrc, const std::string& fragmentSrc) = 0;
 		virtual VertexArray* CreateVertexArrayImpl() = 0;
 	private:

@@ -26,7 +26,7 @@ namespace Hazel
 		EventCategoryMouseButton = BIT(4)
 	};
 
-#define EVENT_CLASS_TYPE(type) static EventType GetStaticType() { return EventType::##type; } \
+#define EVENT_CLASS_TYPE(type) static EventType GetStaticType() { return EventType::type; } \
 								virtual EventType GetEventType() const override { return GetStaticType(); } \
 								virtual const char* GetName() const override { return #type; }
 
@@ -42,11 +42,11 @@ namespace Hazel
 		virtual int GetCategoryFlags() const = 0;
 		virtual std::string ToString() const { return GetName(); }
 
-		inline bool IsInCategory(EventCategory category) 
+		inline bool IsInCategory(EventCategory category) const
 		{
 			return GetCategoryFlags() & category;
 		}
-		inline bool Handled() { return m_Handled; }
+		inline bool Handled() const { return m_Handled; }
 
 	protected:
 		bool m_Handled = false;
@@ -54,6 +54,7 @@ namespace Hazel
 
 	template <typename T, typename F>
 	concept is_EventCallback = 
+		std::derived_from<T, Event> &&
 		std::invocable<F, T&> &&
 		std::same_as<std::invoke_result_t<F, T&>, bool>;
 
@@ -80,8 +81,11 @@ namespace Hazel
 		Event& m_Event;
 	};
 
-	inline std::ostream& operator<<(std::ostream& os, const Event& e) 
+	inline std::ostream& operator<<(std::ostream& os, const Event& e)
 	{
 		return os << e.ToString();
 	}
 }
+
+template <>
+struct fmt::formatter<Hazel::Event> : fmt::ostream_formatter {};
