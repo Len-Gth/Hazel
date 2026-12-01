@@ -2,6 +2,7 @@
 
 #include <imgui/imgui.h>
 #include <glm/glm.hpp>
+#include <glm/gtc/matrix_transform.hpp>
 
 class ExampleLayer : public Hazel::Layer
 {
@@ -59,6 +60,7 @@ public:
 				layout(location = 1) in vec4 a_Color;
 
 				uniform mat4 u_ViewProjection;
+				uniform mat4 u_Transform;
 
 				out vec3 v_Position;
 				out vec4 v_Color;
@@ -67,7 +69,7 @@ public:
 				{
 					v_Position = a_Position;
 					v_Color = a_Color;
-					gl_Position = u_ViewProjection * vec4(a_Position, 1.0);
+					gl_Position = u_ViewProjection * u_Transform * vec4(a_Position, 1.0);
 				}
 			)";
 
@@ -142,10 +144,11 @@ public:
 				layout(location = 0) in vec3 a_Position;
 
 				uniform mat4 u_ViewProjection;
+				uniform mat4 u_Transform;
 
 				void main()
 				{
-					gl_Position = u_ViewProjection * vec4(a_Position, 1.0);
+					gl_Position = u_ViewProjection * u_Transform * vec4(a_Position, 1.0);
 				}
 			)";
 
@@ -173,6 +176,7 @@ public:
 		// INPUT CHECK TIME //////
 		//////////////////////////
 
+		// Camera Position
 		if (Hazel::Input::IsKeyPressed(Hazel::HZ_KEY_A))
 			m_CameraPosition.x -= m_CameraMoveSpeed * timestep;
 		if (Hazel::Input::IsKeyPressed(Hazel::HZ_KEY_D))
@@ -181,11 +185,20 @@ public:
 			m_CameraPosition.y -= m_CameraMoveSpeed * timestep;
 		if (Hazel::Input::IsKeyPressed(Hazel::HZ_KEY_W))
 			m_CameraPosition.y += m_CameraMoveSpeed * timestep;
-
+		// Camera Rotation
 		if (Hazel::Input::IsKeyPressed(Hazel::HZ_KEY_Q))
 			m_CameraRotation += m_CameraRotationSpeed * timestep;
 		if (Hazel::Input::IsKeyPressed(Hazel::HZ_KEY_E))
 			m_CameraRotation -= m_CameraRotationSpeed * timestep;
+		// Square Position
+		if (Hazel::Input::IsKeyPressed(Hazel::HZ_KEY_LEFT))
+			m_SquarePosition.x -= m_SquareMovementSpeed* timestep;
+		if (Hazel::Input::IsKeyPressed(Hazel::HZ_KEY_RIGHT))
+			m_SquarePosition.x += m_SquareMovementSpeed* timestep;
+		if (Hazel::Input::IsKeyPressed(Hazel::HZ_KEY_DOWN))
+			m_SquarePosition.y -= m_SquareMovementSpeed* timestep;
+		if (Hazel::Input::IsKeyPressed(Hazel::HZ_KEY_UP))
+			m_SquarePosition.y += m_SquareMovementSpeed* timestep;
 
 		//////////////////////////
 		// RENDERER TIME /////////
@@ -200,7 +213,8 @@ public:
 		Hazel::Renderer::BeginScene(m_Camera);
 
 		// Draw Square
-		Hazel::Renderer::Submit(m_SquareShader, m_SquareVertexArray);
+		glm::mat4 transform = glm::translate(glm::mat4(1.0f), m_SquarePosition);
+		Hazel::Renderer::Submit(m_SquareShader, m_SquareVertexArray, transform);
 		//Draw Triangle
 		Hazel::Renderer::Submit(m_TriangleShader, m_TriangleVertexArray);
 
@@ -228,6 +242,8 @@ private:
 	float m_CameraMoveSpeed = 5.0f;
 	float m_CameraRotation = 0.0f;
 	float m_CameraRotationSpeed = 180.0f;
+	glm::vec3 m_SquarePosition{0.0f};
+	float m_SquareMovementSpeed = 2.0f;
 };
 
 class Sandbox : public Hazel::Application 

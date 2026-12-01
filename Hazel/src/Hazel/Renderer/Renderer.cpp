@@ -33,7 +33,7 @@ namespace Hazel
 
 	void Renderer::EndScene()
 	{
-
+		// To be implemented
 	}
 
 	void Renderer::SetClearColor(const glm::vec4& color)
@@ -46,11 +46,12 @@ namespace Hazel
 		s_Instance->ClearImpl();
 	}
 
-	void Renderer::Submit(const std::shared_ptr<Shader>& shader, const std::shared_ptr<VertexArray>& vertexArray)
+	void Renderer::Submit(const std::shared_ptr<Shader>& shader, const std::shared_ptr<VertexArray>& vertexArray, const glm::mat4& transform)
 	{
 		HZ_CORE_ASSERT(shader && vertexArray);
 		shader->Bind();
 		shader->UploadUniformMat4("u_ViewProjection", s_SceneData->ViewProjectionMatrix);
+		shader->UploadUniformMat4("u_Transform", transform);
 
 		vertexArray->Bind();
 		s_Instance->DrawIndexedImpl(vertexArray);
