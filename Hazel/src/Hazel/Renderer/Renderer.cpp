@@ -50,8 +50,8 @@ namespace Hazel
 	{
 		HZ_CORE_ASSERT(shader && vertexArray);
 		shader->Bind();
-		shader->UploadUniformMat4("u_ViewProjection", s_SceneData->ViewProjectionMatrix);
-		shader->UploadUniformMat4("u_Transform", transform);
+		shader->UploadUniform<ShaderDataType::Mat4>("u_ViewProjection", s_SceneData->ViewProjectionMatrix);
+		shader->UploadUniform<ShaderDataType::Mat4>("u_Transform", transform);
 
 		vertexArray->Bind();
 		s_Instance->DrawIndexedImpl(vertexArray);

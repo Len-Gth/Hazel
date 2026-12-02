@@ -3,6 +3,7 @@
 #include <imgui/imgui.h>
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
+#include <glm/gtc/type_ptr.hpp>
 
 class ExampleLayer : public Hazel::Layer
 {
@@ -104,10 +105,10 @@ public:
 		{
 			// Create Square VertexBuffer + BufferLayout
 			auto vertices = std::to_array<float>({
-				-0.75f, -0.75f, 0.0f,
-				 0.75f, -0.75f, 0.0f,
-				 0.75f,  0.75f, 0.0f,
-				-0.75f,  0.75f, 0.0f
+				-0.5f, -0.5f, 0.0f,
+				 0.5f, -0.5f, 0.0f,
+				 0.5f,  0.5f, 0.0f,
+				-0.5f,  0.5f, 0.0f
 				});
 			std::shared_ptr<Hazel::VertexBuffer> SquareVertexBuffer(Hazel::Renderer::CreateVertexBuffer(
 				vertices.data(),
@@ -157,9 +158,11 @@ public:
 
 				layout(location = 0) out vec4 color;
 
+				uniform vec3 u_Color;
+
 				void main()
 				{
-					color = vec4(0.3, 0.3, 0.3, 1.0);
+					color = vec4(u_Color, 1.0);
 				}
 			)";
 
@@ -213,8 +216,18 @@ public:
 		Hazel::Renderer::BeginScene(m_Camera);
 
 		// Draw Square
-		glm::mat4 transform = glm::translate(glm::mat4(1.0f), m_SquarePosition);
-		Hazel::Renderer::Submit(m_SquareShader, m_SquareVertexArray, transform);
+		m_SquareShader->Bind();
+		m_SquareShader->UploadUniform<Hazel::ShaderDataType::Float3>("u_Color", m_SquareColor);
+		glm::mat4 scale = glm::scale(glm::mat4(1.0f), glm::vec3(0.1f));
+		for (int x = 0; x < 20; ++x)
+		{
+			for (int y = 0; y < 20; ++y)
+			{
+				glm::vec3 position(0.11f * x, 0.11f * y, 0.0f);
+				glm::mat4 transform = glm::translate(glm::mat4(1.0f), position + m_SquarePosition) * scale;
+				Hazel::Renderer::Submit(m_SquareShader, m_SquareVertexArray, transform);
+			}
+		}		
 		//Draw Triangle
 		Hazel::Renderer::Submit(m_TriangleShader, m_TriangleVertexArray);
 
@@ -223,7 +236,9 @@ public:
 
 	void OnImGuiRender() override
 	{
-
+		ImGui::Begin("Settings");
+		ImGui::ColorEdit3("Square Color", glm::value_ptr(m_SquareColor));
+		ImGui::End();
 	}
 
 	void OnEvent(Hazel::Event& event) override
@@ -244,6 +259,7 @@ private:
 	float m_CameraRotationSpeed = 180.0f;
 	glm::vec3 m_SquarePosition{0.0f};
 	float m_SquareMovementSpeed = 2.0f;
+	glm::vec3 m_SquareColor{ 0.2f, 0.2f, 0.2f };
 };
 
 class Sandbox : public Hazel::Application 

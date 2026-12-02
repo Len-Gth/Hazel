@@ -43,5 +43,5 @@ namespace Hazel
 		static Application* s_Instance;
 	};
 
-	Application* CreateApplication();
+	[[nodiscard]] Application* CreateApplication();
 }

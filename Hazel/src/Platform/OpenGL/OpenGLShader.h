@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Hazel/Renderer/Shader.h"
+#include "Hazel/Renderer/Buffer.h"
 
 namespace Hazel
 {
@@ -18,7 +19,14 @@ namespace Hazel
 		void Bind() const override;
 		void Unbind() const override;
 
-		void UploadUniformMat4(const std::string& name, const glm::mat4& matrix) override;
+	private:
+		void UploadUniformInt1_Impl(const std::string& name, const ShaderDataType_Type<ShaderDataType::Int>& value) override;
+		void UploadUniformFloat1_Impl(const std::string& name, const ShaderDataType_Type<ShaderDataType::Float>& value) override;
+		void UploadUniformFloat2_Impl(const std::string& name, const ShaderDataType_Type<ShaderDataType::Float2>& value) override;
+		void UploadUniformFloat3_Impl(const std::string& name, const ShaderDataType_Type<ShaderDataType::Float3>& value) override;
+		void UploadUniformFloat4_Impl(const std::string& name, const ShaderDataType_Type<ShaderDataType::Float4>& value) override;
+		void UploadUniformMat3_Impl(const std::string& name, const ShaderDataType_Type<ShaderDataType::Mat3>& value) override;
+		void UploadUniformMat4_Impl(const std::string& name, const ShaderDataType_Type<ShaderDataType::Mat4>& value) override;
 
 	private:
 		uint32_t m_RendererID = 0;
