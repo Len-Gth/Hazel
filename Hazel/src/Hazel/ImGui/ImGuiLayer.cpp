@@ -41,7 +41,7 @@ namespace Hazel
 		}
 
 		auto& app = Application::Get();
-		auto* window = static_cast<GLFWwindow*>(app.GetWindow().GetNativeWindow());
+		auto window = static_cast<RawRef<GLFWwindow>>(app.GetWindow().GetNativeWindow());
 
 		// Setup Platform/Render bindings
 		ImGui_ImplGlfw_InitForOpenGL(window, true);
@@ -83,7 +83,7 @@ namespace Hazel
 
 		if (io.ConfigFlags & ImGuiConfigFlags_ViewportsEnable)
 		{
-			GLFWwindow* backup_current_context = glfwGetCurrentContext();
+			RawRef<GLFWwindow> backup_current_context = glfwGetCurrentContext();
 			ImGui::UpdatePlatformWindows();
 			ImGui::RenderPlatformWindowsDefault();
 			glfwMakeContextCurrent(backup_current_context);

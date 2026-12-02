@@ -57,13 +57,13 @@ namespace Hazel
 		s_Instance->DrawIndexedImpl(vertexArray);
 	}
 
-	VertexBuffer* Renderer::CreateVertexBuffer(float* vertices, int32_t size)
+	RawRef<VertexBuffer> Renderer::CreateVertexBuffer(float* vertices, int32_t size)
 	{
 		HZ_CORE_ASSERT(size >= 0);
 		return s_Instance->CreateVertexBufferImpl(vertices, size); 
 	}
 
-	IndexBuffer* Renderer::CreateIndexBuffer(int32_t* indices, int32_t count)
+	RawRef<IndexBuffer> Renderer::CreateIndexBuffer(int32_t* indices, int32_t count)
 	{
 		HZ_CORE_ASSERT(count >= 0 && [&]() -> bool
 			{
@@ -75,13 +75,13 @@ namespace Hazel
 		return s_Instance->CreateIndexBufferImpl(indices, count);
 	}
 
-	Shader* Renderer::CreateShader(const std::string& vertexSrc, const std::string& fragmentSrc)
+	RawRef<Shader> Renderer::CreateShader(const std::string& vertexSrc, const std::string& fragmentSrc)
 	{
 		HZ_CORE_ASSERT(vertexSrc.size() && fragmentSrc.size());
 		return s_Instance->CreateShaderImpl(vertexSrc, fragmentSrc);
 	}
 
-	VertexArray* Renderer::CreateVertexArray()
+	RawRef<VertexArray> Renderer::CreateVertexArray()
 	{
 		return s_Instance->CreateVertexArrayImpl();
 	}

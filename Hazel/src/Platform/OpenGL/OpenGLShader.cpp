@@ -13,7 +13,7 @@ namespace Hazel
 
 		// Send the vertex shader source code to GL
 		// Note that std::string::c_str() is NULL character terminated
-		const GLchar* source = vertexSrc.c_str();
+		RawArrRef<const GLchar> source = vertexSrc.c_str();
 		glShaderSource(vertexShader, 1, &source, 0);
 
 		// Compile the vertex shader

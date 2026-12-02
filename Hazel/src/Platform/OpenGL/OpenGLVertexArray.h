@@ -9,7 +9,7 @@ namespace Hazel
 	{
 	public:
 		OpenGLVertexArray();
-		virtual ~OpenGLVertexArray();
+		~OpenGLVertexArray() override;
 		OpenGLVertexArray(const OpenGLVertexArray&) = delete;
 		OpenGLVertexArray(OpenGLVertexArray&& other) noexcept;
 		OpenGLVertexArray& operator=(const OpenGLVertexArray&) = delete;
@@ -20,15 +20,15 @@ namespace Hazel
 		void Bind() const override;
 		void Unbind() const override;
 
-		void AddVertexBuffer(std::shared_ptr<VertexBuffer>& vertexBuffer) override;
-		void SetIndexBuffer(std::shared_ptr<IndexBuffer>& indexBuffer) override;
+		void AddVertexBuffer(Ref<VertexBuffer>& vertexBuffer) override;
+		void SetIndexBuffer(Ref<IndexBuffer>& indexBuffer) override;
 
-		const std::vector<std::shared_ptr<VertexBuffer>>& GetVertexBuffer() const override;
-		const std::shared_ptr<IndexBuffer>& GetIndexBuffer() const override;
+		const std::vector<Hazel::Ref<VertexBuffer>>& GetVertexBuffer() const override;
+		const Hazel::Ref<IndexBuffer>& GetIndexBuffer() const override;
 
 	private:
 		uint32_t m_RendererID = 0;
-		std::vector<std::shared_ptr<VertexBuffer>> m_VertexBuffers{};
-		std::shared_ptr<IndexBuffer> m_IndexBuffer{};
+		std::vector<Hazel::Ref<VertexBuffer>> m_VertexBuffers{};
+		Hazel::Ref<IndexBuffer> m_IndexBuffer{};
 	};
 }

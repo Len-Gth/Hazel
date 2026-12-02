@@ -10,26 +10,34 @@ namespace Hazel
 	class HAZEL_API LayerStack
 	{
 	public:
-		using layers_type = std::vector<Layer*>;
-		using iterator = layers_type::iterator;
-		using const_iterator = layers_type::const_iterator;
+		// [NOTE]: Tried this implementation with unique_ptr for curiosity. Might have to change them to shared_ptr eventaully.
+		using LayerPtr = Scope<Layer>;
+		using LayersType = std::vector<LayerPtr>;
+		using Iterator = LayersType::iterator;
+		using ConstIterator = LayersType::const_iterator;
+
+		template <typename Derived, typename... ArgsType>
+		inline static constexpr auto MakeLayerPtr(ArgsType&&... args)
+		{
+			return MakeScope<Derived>(std::forward<ArgsType>(args)...);
+		}
 
 	public:
 		LayerStack();
 		~LayerStack();
 
-		void PushLayer(Layer* layer);
-		void PushOverlay(Layer* overlay);
-		void PopLayer(Layer* layer);
-		void PopOverlay(Layer* overlay);
+		void PushLayer(LayerPtr layer);
+		void PushOverlay(LayerPtr overlay);
+		void PopLayer(LayerPtr& layer);
+		void PopOverlay(LayerPtr& overlay);
 
-		inline iterator begin() { return m_Layers.begin(); }
-		inline iterator end() { return m_Layers.end(); }
-		inline const_iterator begin() const { return m_Layers.begin(); }
-		inline const_iterator end() const { return m_Layers.end(); }
+		inline Iterator begin() { return m_Layers.begin(); }
+		inline Iterator end() { return m_Layers.end(); }
+		inline ConstIterator begin() const { return m_Layers.begin(); }
+		inline ConstIterator end() const { return m_Layers.end(); }
 
 	private:
-		layers_type m_Layers{};
+		LayersType m_Layers{};
 		int32_t m_LayerInsertIndex = 0;
 	};
 }

@@ -9,22 +9,22 @@
 
 namespace Hazel
 {
-	VertexBuffer* OpenGLRenderer::CreateVertexBufferImpl(float* vertices, int32_t size)
+	RawRef<VertexBuffer> OpenGLRenderer::CreateVertexBufferImpl(RawArrRef<float> vertices, int32_t size)
 	{
 		return new OpenGLVertexBuffer(vertices, size);
 	}
 
-	IndexBuffer* OpenGLRenderer::CreateIndexBufferImpl(int32_t* indices, int32_t count)
+	RawRef<IndexBuffer> OpenGLRenderer::CreateIndexBufferImpl(RawArrRef<int32_t> indices, int32_t count)
 	{
 		return new OpenGLIndexBuffer(indices, count);
 	}
 
-	Shader* OpenGLRenderer::CreateShaderImpl(const std::string& vertexSrc, const std::string& fragmentSrc)
+	RawRef<Shader> OpenGLRenderer::CreateShaderImpl(const std::string& vertexSrc, const std::string& fragmentSrc)
 	{
 		return new OpenGLShader(vertexSrc, fragmentSrc);
 	}
 
-	VertexArray* OpenGLRenderer::CreateVertexArrayImpl()
+	RawRef<VertexArray> OpenGLRenderer::CreateVertexArrayImpl()
 	{
 		return new OpenGLVertexArray();
 	}
@@ -39,7 +39,7 @@ namespace Hazel
 		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 	}
 
-	void OpenGLRenderer::DrawIndexedImpl(const std::shared_ptr<VertexArray>& vertexArray)
+	void OpenGLRenderer::DrawIndexedImpl(const Ref<VertexArray>& vertexArray)
 	{
 		glDrawElements(GL_TRIANGLES, vertexArray->GetIndexBuffer()->GetCount(), GL_UNSIGNED_INT, nullptr);
 	}

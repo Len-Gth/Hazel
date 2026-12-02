@@ -7,7 +7,7 @@
 
 namespace Hazel
 {
-	OpenGLContext::OpenGLContext(GLFWwindow* windowHandle)
+	OpenGLContext::OpenGLContext(RawRef<GLFWwindow> windowHandle)
 		: m_WindowHandle(windowHandle)
 	{
 		HZ_CORE_ASSERT(windowHandle, "Window handle is null!");
@@ -20,9 +20,9 @@ namespace Hazel
 		HZ_CORE_ASSERT(status, "Failed to initialize Glad!");
 
 		{
-			const auto* vendor = reinterpret_cast<const char*>(glGetString(GL_VENDOR));
-			const auto* renderer = reinterpret_cast<const char*>(glGetString(GL_RENDERER));
-			const auto* version = reinterpret_cast<const char*>(glGetString(GL_VERSION));
+			const auto vendor = reinterpret_cast<const char*>(glGetString(GL_VENDOR));
+			const auto renderer = reinterpret_cast<const char*>(glGetString(GL_RENDERER));
+			const auto version = reinterpret_cast<const char*>(glGetString(GL_VERSION));
 
 			HZ_CORE_INFO("OpenGL Info:\n"
 				"\tVendor:   {0}\n"

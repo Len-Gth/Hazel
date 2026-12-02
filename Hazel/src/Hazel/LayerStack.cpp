@@ -5,44 +5,38 @@ namespace Hazel
 {
 	LayerStack::LayerStack() = default;
 
-	LayerStack::~LayerStack()
-	{
-		for (Layer* layer : m_Layers)
-			delete layer;
-	}
+	LayerStack::~LayerStack() = default;
 
-	void LayerStack::PushLayer(Layer* layer)
+	void LayerStack::PushLayer(LayerPtr layer)
 	{
-		m_Layers.emplace(m_Layers.begin() + m_LayerInsertIndex, layer);
+		auto it = m_Layers.emplace(m_Layers.begin() + m_LayerInsertIndex, std::move(layer));
 		m_LayerInsertIndex++;
-		layer->OnAttach();
+		(*it)->OnAttach();
 	}
 
-	void LayerStack::PushOverlay(Layer* overlay)
+	void LayerStack::PushOverlay(LayerPtr overlay)
 	{
-		m_Layers.emplace_back(overlay);
-		overlay->OnAttach();
+		m_Layers.emplace_back(std::move(overlay));
+		m_Layers.back()->OnAttach();
 	}
 
-	void LayerStack::PopLayer(Layer* layer)
+	void LayerStack::PopLayer(LayerPtr& layer)
 	{
 		auto it = std::find(m_Layers.begin(), m_Layers.begin() + m_LayerInsertIndex, layer);
 		if (it != m_Layers.end())
 		{
-			layer->OnDetach();
-			delete *it; // Warning memory leak
+			(*it)->OnDetach();
 			m_Layers.erase(it); 
 			m_LayerInsertIndex--;
 		}
 	}
 
-	void LayerStack::PopOverlay(Layer* overlay)
+	void LayerStack::PopOverlay(LayerPtr& overlay)
 	{
 		auto it = std::find(m_Layers.begin() + m_LayerInsertIndex, m_Layers.end(), overlay);
 		if (it != m_Layers.end())
 		{
-			overlay->OnDetach();
-			delete* it; // Warning memory leak
+			(*it)->OnDetach();
 			m_Layers.erase(it);
 		}
 	}

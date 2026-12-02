@@ -1,5 +1,7 @@
 #pragma once
 
+#include <memory>
+
 #ifdef HZ_PLATFORM_WINDOWS
 	#if HZ_DYNAMIC_LINK
 		#ifdef HZ_BUILD_DLL
@@ -46,3 +48,36 @@
 }
 
 #define BIT(x) (1 << x)
+
+namespace Hazel
+{
+	template <typename T>
+	using Scope = std::unique_ptr<T>;
+
+	template <typename T>
+	using Ref = std::shared_ptr<T>;
+
+	template <typename T>
+	using RawRef = T*;
+
+	template <typename T>
+	using RawArrRef = T*;
+
+	template <typename T, typename... ArgsType>
+	[[nodiscard]] auto MakeScope(ArgsType&&... args)
+	{
+		return std::make_unique<T>(std::forward<ArgsType>(args)...);
+	}
+
+	template <typename T, typename... ArgsType>
+	[[nodiscard]] auto MakeRef(ArgsType&&... args)
+	{
+		return std::make_shared<T>(std::forward<ArgsType>(args)...);
+	}
+
+	template <typename T, typename... ArgsType>
+	[[nodiscard]] auto MakeRawref(ArgsType&& ... args)
+	{
+		return new T(std::forward<ArgsType>(args)...);
+	}
+}

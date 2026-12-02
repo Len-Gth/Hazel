@@ -11,18 +11,18 @@
 
 namespace Hazel 
 {
-	Application* Application::s_Instance = nullptr;
+	RawRef<Application> Application::s_Instance = nullptr;
 
 	Application::Application() 
 	{
 		HZ_CORE_ASSERT(!s_Instance, "Application already exists!");
 		s_Instance = this;
 
-		m_Window = std::unique_ptr<Window>(Window::Create());
+		m_Window = Scope<Window>(Window::Create());
 		m_Window->SetEventCallBack(BIND_EVENT_FN(OnEvent));
 
-		m_ImGuiLayer = new ImGuiLayer();
-		PushOverlay(m_ImGuiLayer);
+		m_ImGuiLayer = MakeRawref<ImGuiLayer>();
+		PushOverlay(LayerStack::LayerPtr(m_ImGuiLayer));
 	}
 
 	Application::~Application() 
@@ -35,11 +35,11 @@ namespace Hazel
 			Timestep timestep(time - m_LastFrameTime);
 			m_LastFrameTime = time;
 
-			for (auto* layer : m_LayerStack)
+			for (auto& layer : m_LayerStack)
 				layer->OnUpdate(timestep);
 
 			m_ImGuiLayer->Begin();
-			for (auto* layer : m_LayerStack)
+			for (auto& layer : m_LayerStack)
 				layer->OnImGuiRender();
 			m_ImGuiLayer->End();
 
@@ -61,14 +61,14 @@ namespace Hazel
 		}
 	}
 
-	void Application::PushLayer(Layer* layer)
+	void Application::PushLayer(LayerStack::LayerPtr layer)
 	{
-		m_LayerStack.PushLayer(layer);
+		m_LayerStack.PushLayer(std::move(layer));
 	}
 
-	void Application::PushOverlay(Layer* overlay)
+	void Application::PushOverlay(LayerStack::LayerPtr overlay)
 	{
-		m_LayerStack.PushOverlay(overlay);
+		m_LayerStack.PushOverlay(std::move(overlay));
 	}
 
 	bool Application::OnWindowClose(WindowCloseEvent& e)

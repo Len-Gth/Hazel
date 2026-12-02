@@ -9,7 +9,7 @@ namespace Hazel
 	// OpenGLVertexBuffer ////////
 	//////////////////////////////
 
-	Hazel::OpenGLVertexBuffer::OpenGLVertexBuffer(float* vertices, int32_t size)
+	Hazel::OpenGLVertexBuffer::OpenGLVertexBuffer(RawArrRef<float> vertices, int32_t size)
 	{
 		glCreateBuffers(1, &m_RendererID);
 		glBindBuffer(GL_ARRAY_BUFFER, m_RendererID);
@@ -31,7 +31,7 @@ namespace Hazel
 	{
 		if (this != &other)
 		{
-			OpenGLVertexBuffer tmp(std::move(other)); // Not required with trivial destructor
+			OpenGLVertexBuffer tmp(std::move(other));
 			swap(*this, tmp);
 		}
 		return *this;
@@ -51,7 +51,7 @@ namespace Hazel
 	// OpenGLIndexBuffer /////////
 	//////////////////////////////
 
-	Hazel::OpenGLIndexBuffer::OpenGLIndexBuffer(int32_t* indices, int32_t count)
+	Hazel::OpenGLIndexBuffer::OpenGLIndexBuffer(RawArrRef<int32_t> indices, int32_t count)
 		: m_Count(count)
 	{
 		glCreateBuffers(1, &m_RendererID);

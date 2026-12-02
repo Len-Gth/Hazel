@@ -21,24 +21,24 @@ namespace Hazel
 		void SetVSync(bool enabled) override;
 		inline bool IsVSync() const override { return m_Data.VSync; }
 
-		inline void* GetNativeWindow() const override { return m_Window; }
+		inline RawRef<void> GetNativeWindow() const override { return m_Window; }
 
 	private:
 		virtual void Init(const WindowProps& props);
 		virtual void Shutdown();
 
 	private:
-		GLFWwindow* m_Window;
-		GraphicsContext* m_Context;
+		RawRef<GLFWwindow> m_Window;
+		RawRef<GraphicsContext> m_Context;
 
 		struct WindowData
 		{
-			std::string Title;
-			int Width;
-			int Height;
-			bool VSync;
+			std::string Title{};
+			int Width{};
+			int Height{};
+			bool VSync{};
 
-			EventCallBackFn EventCallback;
+			EventCallBackFn EventCallback{};
 		};
 
 		WindowData m_Data;

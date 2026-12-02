@@ -23,8 +23,8 @@ namespace Hazel
 		void Run();
 		void OnEvent(Event& e);
 
-		void PushLayer(Layer* layer);
-		void PushOverlay(Layer* overlay);
+		void PushLayer(LayerStack::LayerPtr layer);
+		void PushOverlay(LayerStack::LayerPtr overlay);
 
 		inline Window& GetWindow() { return *m_Window; }
 		inline static Application& Get() { return *s_Instance; }
@@ -34,14 +34,14 @@ namespace Hazel
 
 	private:
 		LayerStack m_LayerStack{};
-		std::unique_ptr<Window> m_Window{};
-		ImGuiLayer* m_ImGuiLayer;
+		Scope<Window> m_Window{};
+		RawRef<ImGuiLayer> m_ImGuiLayer; // [FIX]: Possible memory access violation
 		bool m_Running = true;
 
 		float m_LastFrameTime = 0.0f;
 	private:
-		static Application* s_Instance;
+		static RawRef<Application> s_Instance;
 	};
 
-	[[nodiscard]] Application* CreateApplication();
+	[[nodiscard]] RawRef<Application> CreateApplication();
 }

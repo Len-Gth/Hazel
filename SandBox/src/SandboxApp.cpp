@@ -27,7 +27,7 @@ public:
 				 0.5f, -0.5f, 0.0f, 0.2f, 0.3f, 0.8f, 1.0f,
 				 0.0f,  0.5f, 0.0f, 0.8f, 0.8f, 0.2f, 1.0f
 				});
-			std::shared_ptr<Hazel::VertexBuffer> TriangleVertexBuffer(Hazel::Renderer::CreateVertexBuffer(
+			Hazel::Ref<Hazel::VertexBuffer> TriangleVertexBuffer(Hazel::Renderer::CreateVertexBuffer(
 				vertices.data(),
 				static_cast<int32_t>(sizeof(vertices))
 			));
@@ -44,7 +44,7 @@ public:
 		{
 			// Create Triangle IndexBuffer
 			auto indices = std::to_array<int32_t>({ 0, 1, 2 });
-			std::shared_ptr<Hazel::IndexBuffer> TriangleIndexBuffer(Hazel::Renderer::CreateIndexBuffer(
+			Hazel::Ref<Hazel::IndexBuffer> TriangleIndexBuffer(Hazel::Renderer::CreateIndexBuffer(
 				indices.data(),
 				static_cast<int32_t>(indices.size())
 			));
@@ -110,7 +110,7 @@ public:
 				 0.5f,  0.5f, 0.0f,
 				-0.5f,  0.5f, 0.0f
 				});
-			std::shared_ptr<Hazel::VertexBuffer> SquareVertexBuffer(Hazel::Renderer::CreateVertexBuffer(
+			Hazel::Ref<Hazel::VertexBuffer> SquareVertexBuffer(Hazel::Renderer::CreateVertexBuffer(
 				vertices.data(),
 				static_cast<int32_t>(sizeof(vertices))
 			));
@@ -129,7 +129,7 @@ public:
 				0, 1, 2,
 				2, 3, 0
 				});
-			std::shared_ptr<Hazel::IndexBuffer> SquareIndexBuffer(Hazel::Renderer::CreateIndexBuffer(
+			Hazel::Ref<Hazel::IndexBuffer> SquareIndexBuffer(Hazel::Renderer::CreateIndexBuffer(
 				indices.data(),
 				static_cast<int32_t>(indices.size())
 			));
@@ -247,10 +247,10 @@ public:
 	}
 
 private:
-	std::shared_ptr<Hazel::VertexArray> m_TriangleVertexArray = nullptr;
-	std::shared_ptr<Hazel::Shader> m_TriangleShader = nullptr;
-	std::shared_ptr<Hazel::VertexArray> m_SquareVertexArray = nullptr;
-	std::shared_ptr<Hazel::Shader> m_SquareShader = nullptr;
+	Hazel::Ref<Hazel::VertexArray> m_TriangleVertexArray = nullptr;
+	Hazel::Ref<Hazel::Shader> m_TriangleShader = nullptr;
+	Hazel::Ref<Hazel::VertexArray> m_SquareVertexArray = nullptr;
+	Hazel::Ref<Hazel::Shader> m_SquareShader = nullptr;
 
 	Hazel::OrtographicCamera m_Camera{-1.6f, 1.6f, -0.9f, 0.9f};
 	glm::vec3 m_CameraPosition{0.0f};
@@ -267,13 +267,13 @@ class Sandbox : public Hazel::Application
 public:
 	Sandbox() 
 	{
-		PushLayer(new ExampleLayer());
+		PushLayer(Hazel::LayerStack::MakeLayerPtr<ExampleLayer>());
 	}
 
 	~Sandbox() = default;
 };
 
-Hazel::Application* Hazel::CreateApplication() 
+Hazel::RawRef<Hazel::Application> Hazel::CreateApplication() 
 {
 	return new Sandbox();
 }

@@ -12,12 +12,12 @@ namespace Hazel
 {
 	static bool s_GLFWInitialized = false;
 
-	static void GLFWErrorCallback(int error, const char* description)
+	static void GLFWErrorCallback(int error, RawArrRef<const char> description)
 	{
 		HZ_CORE_ERROR("GLFW Error [{0}]: {1}", error, description);
 	}
 
-	Window* Window::Create(const WindowProps& props)
+	RawRef<Window> Window::Create(const WindowProps& props)
 	{
 		return new WindowsWindow(props);
 	}
@@ -57,9 +57,9 @@ namespace Hazel
 		SetVSync(true);
 
 		// Set GLFW callbacks
-		glfwSetWindowSizeCallback(m_Window, [](GLFWwindow* window, int width, int height)
+		glfwSetWindowSizeCallback(m_Window, [](RawRef<GLFWwindow> window, int width, int height)
 			{
-				WindowData& data = *static_cast<WindowData*>(glfwGetWindowUserPointer(window));
+				WindowData& data = *static_cast<RawRef<WindowData>>(glfwGetWindowUserPointer(window));
 
 				data.Width = width;
 				data.Height = height;
@@ -69,17 +69,17 @@ namespace Hazel
 			}
 		);
 
-		glfwSetWindowCloseCallback(m_Window, [](GLFWwindow* window)
+		glfwSetWindowCloseCallback(m_Window, [](RawRef<GLFWwindow> window)
 			{
-				WindowData& data = *static_cast<WindowData*>(glfwGetWindowUserPointer(window));
+				WindowData& data = *static_cast<RawRef<WindowData>>(glfwGetWindowUserPointer(window));
 				WindowCloseEvent event;
 				data.EventCallback(event);
 			}
 		);
 
-		glfwSetKeyCallback(m_Window, [](GLFWwindow* window, int key, int scancode, int action, int mod)
+		glfwSetKeyCallback(m_Window, [](RawRef<GLFWwindow> window, int key, int scancode, int action, int mod)
 			{
-				WindowData& data = *static_cast<WindowData*>(glfwGetWindowUserPointer(window));
+				WindowData& data = *static_cast<RawRef<WindowData>>(glfwGetWindowUserPointer(window));
 
 				switch (action)
 				{
@@ -105,18 +105,18 @@ namespace Hazel
 			}
 		);
 
-		glfwSetCharCallback(m_Window, [](GLFWwindow* window, unsigned int keycode)
+		glfwSetCharCallback(m_Window, [](RawRef<GLFWwindow> window, unsigned int keycode)
 			{
-				WindowData& data = *static_cast<WindowData*>(glfwGetWindowUserPointer(window));
+				WindowData& data = *static_cast<RawRef<WindowData>>(glfwGetWindowUserPointer(window));
 
 				KeyTypedEvent event(FromGLFWKeycode(keycode));
 				data.EventCallback(event);
 			}
 		);
 
-		glfwSetMouseButtonCallback(m_Window, [](GLFWwindow* window, int button, int action, int mods)
+		glfwSetMouseButtonCallback(m_Window, [](RawRef<GLFWwindow> window, int button, int action, int mods)
 			{
-				WindowData& data = *static_cast<WindowData*>(glfwGetWindowUserPointer(window));
+				WindowData& data = *static_cast<RawRef<WindowData>>(glfwGetWindowUserPointer(window));
 
 				switch (action)
 				{
@@ -136,18 +136,18 @@ namespace Hazel
 			}
 		);
 
-		glfwSetScrollCallback(m_Window, [](GLFWwindow* window, double xOffset, double yOffset)
+		glfwSetScrollCallback(m_Window, [](RawRef<GLFWwindow> window, double xOffset, double yOffset)
 			{
-				WindowData& data = *static_cast<WindowData*>(glfwGetWindowUserPointer(window));
+				WindowData& data = *static_cast<RawRef<WindowData>>(glfwGetWindowUserPointer(window));
 				
 				MouseScrolledEvent event(static_cast<float>(xOffset), static_cast<float>(yOffset));
 				data.EventCallback(event);	
 			}
 		);
 
-		glfwSetCursorPosCallback(m_Window, [](GLFWwindow* window, double xPos, double yPos)
+		glfwSetCursorPosCallback(m_Window, [](RawRef<GLFWwindow> window, double xPos, double yPos)
 			{
-				WindowData& data = *static_cast<WindowData*>(glfwGetWindowUserPointer(window));
+				WindowData& data = *static_cast<RawRef<WindowData>>(glfwGetWindowUserPointer(window));
 
 				MouseMovedEvent event(static_cast<float>(xPos), static_cast<float>(yPos));
 				data.EventCallback(event);

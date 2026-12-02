@@ -9,7 +9,7 @@ namespace Hazel
 	{
 	public:
 		OpenGLShader(const std::string& vertexSrc, const std::string& fragmentSrc);
-		virtual ~OpenGLShader();
+		~OpenGLShader() override;
 		OpenGLShader(const OpenGLShader&) = delete;
 		OpenGLShader(OpenGLShader&& other) noexcept;
 		OpenGLShader& operator=(const OpenGLShader&) = delete;
