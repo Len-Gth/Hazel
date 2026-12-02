@@ -29,7 +29,7 @@ project "Hazel"
 	location "Hazel"
 	kind "StaticLib"
 	language "C++"
-	cppdialect "C++20" 
+	cppdialect "C++23" 
 	staticruntime "on"
 	buildoptions { "/utf-8", "/Zc:preprocessor" }
 
@@ -100,7 +100,7 @@ project "Sandbox"
 	location "Sandbox"
 	kind "ConsoleApp"
 	language "C++"
-	cppdialect "C++20"
+	cppdialect "C++23"
 	staticruntime "on"
 	buildoptions { "/utf-8", "/Zc:preprocessor" }
 
