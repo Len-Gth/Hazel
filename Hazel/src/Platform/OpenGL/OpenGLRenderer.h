@@ -11,14 +11,15 @@ namespace Hazel
 
 	private:
 		// RenderCommand
-		void SetClearColorImpl(const glm::vec4& color) override;
-		void ClearImpl() override;
-		void DrawIndexedImpl(const Ref<VertexArray>& vertexArray) override;
+		void SetClearColor_Impl(const glm::vec4& color) override;
+		void Clear_Impl() override;
+		void DrawIndexed_Impl(const Ref<VertexArray>& vertexArray) override;
 
 		// ResourceFactory
-		RawRef<VertexBuffer> CreateVertexBufferImpl(RawArrRef<float> vertices, int32_t size) override;
-		RawRef<IndexBuffer> CreateIndexBufferImpl(RawArrRef<int32_t> indices, int32_t count) override;
-		RawRef<Shader> CreateShaderImpl(const std::string& vertexSrc, const std::string& fragmentSrc) override;
-		RawRef<VertexArray> CreateVertexArrayImpl() override;
+		RawRef<VertexBuffer> CreateVertexBuffer_Impl(RawArrRef<float> vertices, int32_t size) override;
+		RawRef<IndexBuffer> CreateIndexBuffer_Impl(RawArrRef<int32_t> indices, int32_t count) override;
+		RawRef<Shader> CreateShader_Impl(const std::string& vertexSrc, const std::string& fragmentSrc) override;
+		RawRef<VertexArray> CreateVertexArray_Impl() override;
+		RawRef<Texture2D> CreateTexture2D_Impl(const std::string& path) override;
 	};
 }

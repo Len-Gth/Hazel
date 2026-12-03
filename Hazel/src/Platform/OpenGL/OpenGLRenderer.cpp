@@ -4,42 +4,48 @@
 #include "OpenGLBuffer.h"
 #include "OpenGLShader.h"
 #include "OpenGLVertexArray.h"
+#include "OpenGLTexture.h"
 
 #include <glad/glad.h>
 
 namespace Hazel
 {
-	RawRef<VertexBuffer> OpenGLRenderer::CreateVertexBufferImpl(RawArrRef<float> vertices, int32_t size)
+	RawRef<VertexBuffer> OpenGLRenderer::CreateVertexBuffer_Impl(RawArrRef<float> vertices, int32_t size)
 	{
-		return new OpenGLVertexBuffer(vertices, size);
+		return MakeRawRef<OpenGLVertexBuffer>(vertices, size);
 	}
 
-	RawRef<IndexBuffer> OpenGLRenderer::CreateIndexBufferImpl(RawArrRef<int32_t> indices, int32_t count)
+	RawRef<IndexBuffer> OpenGLRenderer::CreateIndexBuffer_Impl(RawArrRef<int32_t> indices, int32_t count)
 	{
-		return new OpenGLIndexBuffer(indices, count);
+		return MakeRawRef<OpenGLIndexBuffer>(indices, count);
 	}
 
-	RawRef<Shader> OpenGLRenderer::CreateShaderImpl(const std::string& vertexSrc, const std::string& fragmentSrc)
+	RawRef<Shader> OpenGLRenderer::CreateShader_Impl(const std::string& vertexSrc, const std::string& fragmentSrc)
 	{
-		return new OpenGLShader(vertexSrc, fragmentSrc);
+		return MakeRawRef<OpenGLShader>(vertexSrc, fragmentSrc);
 	}
 
-	RawRef<VertexArray> OpenGLRenderer::CreateVertexArrayImpl()
+	RawRef<VertexArray> OpenGLRenderer::CreateVertexArray_Impl()
 	{
-		return new OpenGLVertexArray();
+		return MakeRawRef<OpenGLVertexArray>();
 	}
 
-	void OpenGLRenderer::SetClearColorImpl(const glm::vec4& color)
+	RawRef<Texture2D> OpenGLRenderer::CreateTexture2D_Impl(const std::string& path)
+	{
+		return MakeRawRef<OpenGLTexture2D>(path);
+	}
+
+	void OpenGLRenderer::SetClearColor_Impl(const glm::vec4& color)
 	{
 		glClearColor(color.r, color.g, color.b, color.a);
 	}
 
-	void OpenGLRenderer::ClearImpl()
+	void OpenGLRenderer::Clear_Impl()
 	{
 		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 	}
 
-	void OpenGLRenderer::DrawIndexedImpl(const Ref<VertexArray>& vertexArray)
+	void OpenGLRenderer::DrawIndexed_Impl(const Ref<VertexArray>& vertexArray)
 	{
 		glDrawElements(GL_TRIANGLES, vertexArray->GetIndexBuffer()->GetCount(), GL_UNSIGNED_INT, nullptr);
 	}

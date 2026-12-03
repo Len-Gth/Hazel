@@ -38,12 +38,12 @@ namespace Hazel
 
 	void Renderer::SetClearColor(const glm::vec4& color)
 	{
-		s_Instance->SetClearColorImpl(color);
+		s_Instance->SetClearColor_Impl(color);
 	}
 
 	void Renderer::Clear()
 	{
-		s_Instance->ClearImpl();
+		s_Instance->Clear_Impl();
 	}
 
 	void Renderer::Submit(const std::shared_ptr<Shader>& shader, const std::shared_ptr<VertexArray>& vertexArray, const glm::mat4& transform)
@@ -54,13 +54,13 @@ namespace Hazel
 		shader->UploadUniform<ShaderDataType::Mat4>("u_Transform", transform);
 
 		vertexArray->Bind();
-		s_Instance->DrawIndexedImpl(vertexArray);
+		s_Instance->DrawIndexed_Impl(vertexArray);
 	}
 
 	RawRef<VertexBuffer> Renderer::CreateVertexBuffer(float* vertices, int32_t size)
 	{
 		HZ_CORE_ASSERT(size >= 0);
-		return s_Instance->CreateVertexBufferImpl(vertices, size); 
+		return s_Instance->CreateVertexBuffer_Impl(vertices, size); 
 	}
 
 	RawRef<IndexBuffer> Renderer::CreateIndexBuffer(int32_t* indices, int32_t count)
@@ -72,17 +72,23 @@ namespace Hazel
 						return false;
 				return true;
 			}());
-		return s_Instance->CreateIndexBufferImpl(indices, count);
+		return s_Instance->CreateIndexBuffer_Impl(indices, count);
 	}
 
 	RawRef<Shader> Renderer::CreateShader(const std::string& vertexSrc, const std::string& fragmentSrc)
 	{
 		HZ_CORE_ASSERT(vertexSrc.size() && fragmentSrc.size());
-		return s_Instance->CreateShaderImpl(vertexSrc, fragmentSrc);
+		return s_Instance->CreateShader_Impl(vertexSrc, fragmentSrc);
 	}
 
 	RawRef<VertexArray> Renderer::CreateVertexArray()
 	{
-		return s_Instance->CreateVertexArrayImpl();
+		return s_Instance->CreateVertexArray_Impl();
+	}
+
+	RawRef<Texture2D> Renderer::CreateTexture2D(const std::string& path)
+	{
+		HZ_CORE_ASSERT(path.size());
+		return s_Instance->CreateTexture2D_Impl(path);
 	}
 }

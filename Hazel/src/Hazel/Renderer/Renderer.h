@@ -1,9 +1,12 @@
 #pragma once
 
+#include "Hazel/Core.h"
+
 #include "Buffer.h"
 #include "Shader.h"
 #include "VertexArray.h"
 #include "OrtographicCamera.h"
+#include "Texture.h"
 
 #include <memory>
 #include <glm/glm.hpp>
@@ -37,18 +40,20 @@ namespace Hazel
 		[[nodiscard]] static RawRef<IndexBuffer> CreateIndexBuffer(int32_t* indices, int32_t count);
 		[[nodiscard]] static RawRef<Shader> CreateShader(const std::string& vertexSrc, const std::string& fragmentSrc);
 		[[nodiscard]] static RawRef<VertexArray> CreateVertexArray();
+		[[nodiscard]] static RawRef<Texture2D> CreateTexture2D(const std::string& path);
 
 	private:
 		// RenderCommand Implementation
-		virtual void SetClearColorImpl(const glm::vec4& color) = 0;
-		virtual void ClearImpl() = 0;
-		virtual void DrawIndexedImpl(const std::shared_ptr<VertexArray>& vertexArray) = 0;
+		virtual void SetClearColor_Impl(const glm::vec4& color) = 0;
+		virtual void Clear_Impl() = 0;
+		virtual void DrawIndexed_Impl(const std::shared_ptr<VertexArray>& vertexArray) = 0;
 
 		// ResourceFactory Implementation
-		[[nodiscard]] virtual RawRef<VertexBuffer> CreateVertexBufferImpl(float* vertices, int32_t size) = 0;
-		[[nodiscard]] virtual RawRef<IndexBuffer> CreateIndexBufferImpl(int32_t* indices, int32_t count) = 0;
-		[[nodiscard]] virtual RawRef<Shader> CreateShaderImpl(const std::string& vertexSrc, const std::string& fragmentSrc) = 0;
-		[[nodiscard]] virtual RawRef<VertexArray> CreateVertexArrayImpl() = 0;
+		[[nodiscard]] virtual RawRef<VertexBuffer> CreateVertexBuffer_Impl(float* vertices, int32_t size) = 0;
+		[[nodiscard]] virtual RawRef<IndexBuffer> CreateIndexBuffer_Impl(int32_t* indices, int32_t count) = 0;
+		[[nodiscard]] virtual RawRef<Shader> CreateShader_Impl(const std::string& vertexSrc, const std::string& fragmentSrc) = 0;
+		[[nodiscard]] virtual RawRef<VertexArray> CreateVertexArray_Impl() = 0;
+		[[nodiscard]] virtual RawRef<Texture2D> CreateTexture2D_Impl(const std::string& path) = 0;
 	private:
 		struct SceneData
 		{

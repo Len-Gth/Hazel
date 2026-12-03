@@ -21,7 +21,7 @@ namespace Hazel
 		m_Window = Scope<Window>(Window::Create());
 		m_Window->SetEventCallBack(BIND_EVENT_FN(OnEvent));
 
-		m_ImGuiLayer = MakeRawref<ImGuiLayer>();
+		m_ImGuiLayer = MakeRawRef<ImGuiLayer>();
 		PushOverlay(LayerStack::LayerPtr(m_ImGuiLayer));
 	}
 

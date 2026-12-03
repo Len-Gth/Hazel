@@ -11,7 +11,7 @@ namespace Hazel
 	{
 	public:
 		ImGuiLayer();
-		~ImGuiLayer();
+		~ImGuiLayer() override;
 
 		void OnAttach() override;
 		void OnDetach() override;

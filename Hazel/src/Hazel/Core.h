@@ -76,7 +76,7 @@ namespace Hazel
 	}
 
 	template <typename T, typename... ArgsType>
-	[[nodiscard]] auto MakeRawref(ArgsType&& ... args)
+	[[nodiscard]] auto MakeRawRef(ArgsType&& ... args)
 	{
 		return new T(std::forward<ArgsType>(args)...);
 	}

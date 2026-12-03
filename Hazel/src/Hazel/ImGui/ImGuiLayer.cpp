@@ -4,11 +4,11 @@
 #include "Hazel/Application.h"
 #include "Hazel/Adapters/ImGuiKeyCodesAdapter.h"
 
-#include "imgui.h"
-#include "backends/imgui_impl_opengl3.h"
-#include "backends/imgui_impl_glfw.h"
+#include <imgui.h>
+#include <backends/imgui_impl_opengl3.h>
+#include <backends/imgui_impl_glfw.h>
 
-// TEMPORARY
+// [TEMP]:
 #include <GLFW/glfw3.h>
 #include <glad/glad.h>
 
