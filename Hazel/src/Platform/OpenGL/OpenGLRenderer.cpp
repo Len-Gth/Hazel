@@ -39,28 +39,28 @@ namespace Hazel
 	// ResourceFactory ///////
 	//////////////////////////
 
-	RawRef<VertexBuffer> OpenGLRenderer::CreateVertexBuffer_Impl(RawArrRef<float> vertices, int32_t size)
+	RawPtr<VertexBuffer> OpenGLRenderer::CreateVertexBuffer_Impl(RawArrRef<float> vertices, int32_t size)
 	{
-		return MakeRawRef<OpenGLVertexBuffer>(vertices, size);
+		return MakeRawPtr<OpenGLVertexBuffer>(vertices, size);
 	}
 
-	RawRef<IndexBuffer> OpenGLRenderer::CreateIndexBuffer_Impl(RawArrRef<int32_t> indices, int32_t count)
+	RawPtr<IndexBuffer> OpenGLRenderer::CreateIndexBuffer_Impl(RawArrRef<int32_t> indices, int32_t count)
 	{
-		return MakeRawRef<OpenGLIndexBuffer>(indices, count);
+		return MakeRawPtr<OpenGLIndexBuffer>(indices, count);
 	}
 
-	RawRef<Shader> OpenGLRenderer::CreateShader_Impl(const std::string& vertexSrc, const std::string& fragmentSrc)
+	RawPtr<Shader> OpenGLRenderer::CreateShader_Impl(const std::string& vertexSrc, const std::string& fragmentSrc)
 	{
-		return MakeRawRef<OpenGLShader>(vertexSrc, fragmentSrc);
+		return MakeRawPtr<OpenGLShader>(vertexSrc, fragmentSrc);
 	}
 
-	RawRef<VertexArray> OpenGLRenderer::CreateVertexArray_Impl()
+	RawPtr<VertexArray> OpenGLRenderer::CreateVertexArray_Impl()
 	{
-		return MakeRawRef<OpenGLVertexArray>();
+		return MakeRawPtr<OpenGLVertexArray>();
 	}
 
-	RawRef<Texture2D> OpenGLRenderer::CreateTexture2D_Impl(const std::string& path)
+	RawPtr<Texture2D> OpenGLRenderer::CreateTexture2D_Impl(const std::string& path)
 	{
-		return MakeRawRef<OpenGLTexture2D>(path);
+		return MakeRawPtr<OpenGLTexture2D>(path);
 	}
 }

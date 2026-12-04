@@ -7,7 +7,7 @@
 
 namespace Hazel
 {
-	OpenGLContext::OpenGLContext(RawRef<GLFWwindow> windowHandle)
+	OpenGLContext::OpenGLContext(RawPtr<GLFWwindow> windowHandle)
 		: m_WindowHandle(windowHandle)
 	{
 		HZ_CORE_ASSERT(windowHandle, "Window handle is null!");

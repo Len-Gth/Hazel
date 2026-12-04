@@ -9,12 +9,12 @@ namespace Hazel
 	class OpenGLContext : public GraphicsContext
 	{
 	public:
-		OpenGLContext(RawRef<GLFWwindow> windowHandle);
+		OpenGLContext(RawPtr<GLFWwindow> windowHandle);
 		~OpenGLContext() override = default;
 
 		void Init() override;
 		void SwapBuffers() override;
 	private:
-		RawRef<GLFWwindow> m_WindowHandle;
+		RawPtr<GLFWwindow> m_WindowHandle;
 	};
 }

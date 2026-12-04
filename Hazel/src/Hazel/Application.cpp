@@ -11,7 +11,7 @@
 
 namespace Hazel 
 {
-	RawRef<Application> Application::s_Instance = nullptr;
+	RawPtr<Application> Application::s_Instance = nullptr;
 
 	Application::Application() 
 	{
@@ -21,7 +21,7 @@ namespace Hazel
 		m_Window = Scope<Window>(Window::Create());
 		m_Window->SetEventCallBack(BIND_EVENT_FN(OnEvent));
 
-		m_ImGuiLayer = MakeRawRef<ImGuiLayer>();
+		m_ImGuiLayer = MakeRawPtr<ImGuiLayer>();
 		PushOverlay(LayerStack::LayerPtr(m_ImGuiLayer));
 	}
 

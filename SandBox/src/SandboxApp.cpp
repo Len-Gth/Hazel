@@ -365,7 +365,7 @@ public:
 	~Sandbox() = default;
 };
 
-Hazel::RawRef<Hazel::Application> Hazel::CreateApplication() 
+Hazel::RawPtr<Hazel::Application> Hazel::CreateApplication() 
 {
-	return Hazel::MakeRawRef<Sandbox>();
+	return Hazel::MakeRawPtr<Sandbox>();
 }

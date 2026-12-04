@@ -35,13 +35,13 @@ namespace Hazel
 	private:
 		LayerStack m_LayerStack{};
 		Scope<Window> m_Window{};
-		RawRef<ImGuiLayer> m_ImGuiLayer; // [TODO]: Make this smart pointer or &reference.
+		RawPtr<ImGuiLayer> m_ImGuiLayer; // [TODO]: Make this smart pointer or &reference.
 		bool m_Running = true;
 
 		float m_LastFrameTime = 0.0f;
 	private:
-		static RawRef<Application> s_Instance;
+		static RawPtr<Application> s_Instance;
 	};
 
-	[[nodiscard]] RawRef<Application> CreateApplication();
+	[[nodiscard]] RawPtr<Application> CreateApplication();
 }

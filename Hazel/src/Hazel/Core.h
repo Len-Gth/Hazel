@@ -58,7 +58,7 @@ namespace Hazel
 	using Ref = std::shared_ptr<T>;
 
 	template <typename T>
-	using RawRef = T*;
+	using RawPtr = T*;
 
 	template <typename T>
 	using RawArrRef = T*;
@@ -76,7 +76,7 @@ namespace Hazel
 	}
 
 	template <typename T, typename... ArgsType>
-	[[nodiscard]] auto MakeRawRef(ArgsType&& ... args)
+	[[nodiscard]] auto MakeRawPtr(ArgsType&& ... args)
 	{
 		return new T(std::forward<ArgsType>(args)...);
 	}

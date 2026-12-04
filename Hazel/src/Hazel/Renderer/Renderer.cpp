@@ -19,7 +19,7 @@ namespace Hazel
 			HZ_CORE_ASSERT(false, "Renderer::API::None is currently not supported!");
 			break;
 		case API::OpenGL:
-			s_Instance.reset(MakeRawRef<OpenGLRenderer>());
+			s_Instance.reset(MakeRawPtr<OpenGLRenderer>());
 			break;
 		default:
 			HZ_CORE_ASSERT(false, "Unknown Renderer::API!");
@@ -58,13 +58,13 @@ namespace Hazel
 		s_Instance->DrawIndexed_Impl(vertexArray);
 	}
 
-	RawRef<VertexBuffer> Renderer::CreateVertexBuffer(float* vertices, int32_t size)
+	RawPtr<VertexBuffer> Renderer::CreateVertexBuffer(float* vertices, int32_t size)
 	{
 		HZ_CORE_ASSERT(size >= 0);
 		return s_Instance->CreateVertexBuffer_Impl(vertices, size); 
 	}
 
-	RawRef<IndexBuffer> Renderer::CreateIndexBuffer(int32_t* indices, int32_t count)
+	RawPtr<IndexBuffer> Renderer::CreateIndexBuffer(int32_t* indices, int32_t count)
 	{
 		HZ_CORE_ASSERT(count >= 0 && [&]() -> bool
 			{
@@ -76,18 +76,18 @@ namespace Hazel
 		return s_Instance->CreateIndexBuffer_Impl(indices, count);
 	}
 
-	RawRef<Shader> Renderer::CreateShader(const std::string& vertexSrc, const std::string& fragmentSrc)
+	RawPtr<Shader> Renderer::CreateShader(const std::string& vertexSrc, const std::string& fragmentSrc)
 	{
 		HZ_CORE_ASSERT(vertexSrc.size() && fragmentSrc.size());
 		return s_Instance->CreateShader_Impl(vertexSrc, fragmentSrc);
 	}
 
-	RawRef<VertexArray> Renderer::CreateVertexArray()
+	RawPtr<VertexArray> Renderer::CreateVertexArray()
 	{
 		return s_Instance->CreateVertexArray_Impl();
 	}
 
-	RawRef<Texture2D> Renderer::CreateTexture2D(const std::string& path)
+	RawPtr<Texture2D> Renderer::CreateTexture2D(const std::string& path)
 	{
 		HZ_CORE_ASSERT(path.size());
 		return s_Instance->CreateTexture2D_Impl(path);

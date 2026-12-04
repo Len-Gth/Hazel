@@ -24,6 +24,6 @@ namespace Hazel
 		virtual float GetMouseXImpl() = 0;
 		virtual float GetMouseYImpl() = 0;
 	private:
-		static RawRef<Input> s_Instance;
+		static RawPtr<Input> s_Instance;
 	};
 }

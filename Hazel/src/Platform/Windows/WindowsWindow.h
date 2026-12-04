@@ -21,15 +21,15 @@ namespace Hazel
 		void SetVSync(bool enabled) override;
 		inline bool IsVSync() const override { return m_Data.VSync; }
 
-		inline RawRef<void> GetNativeWindow() const override { return m_Window; }
+		inline RawPtr<void> GetNativeWindow() const override { return m_Window; }
 
 	private:
 		virtual void Init(const WindowProps& props);
 		virtual void Shutdown();
 
 	private:
-		RawRef<GLFWwindow> m_Window;
-		RawRef<GraphicsContext> m_Context;
+		RawPtr<GLFWwindow> m_Window;
+		RawPtr<GraphicsContext> m_Context;
 
 		struct WindowData
 		{
