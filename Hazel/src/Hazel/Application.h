@@ -35,7 +35,7 @@ namespace Hazel
 	private:
 		LayerStack m_LayerStack{};
 		Scope<Window> m_Window{};
-		RawRef<ImGuiLayer> m_ImGuiLayer; // [FIX]: Possible memory access violation
+		RawRef<ImGuiLayer> m_ImGuiLayer; // [TODO]: Make this smart pointer or &reference.
 		bool m_Running = true;
 
 		float m_LastFrameTime = 0.0f;

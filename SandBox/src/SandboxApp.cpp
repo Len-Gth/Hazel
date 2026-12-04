@@ -243,7 +243,8 @@ public:
 				Texture2DFragmentSrc
 			));
 
-			m_Texture2D.reset(Hazel::Renderer::CreateTexture2D("assets/textures/Checkerboard.png"));
+			m_CheckerBoardTexture.reset(Hazel::Renderer::CreateTexture2D("assets/textures/Checkerboard.png"));
+			m_ChernoLogoTexture.reset(Hazel::Renderer::CreateTexture2D("assets/textures/ChernoLogo.png"));
 
 			m_Texture2DShader->Bind();
 			m_Texture2DShader->UploadUniform<Hazel::ShaderDataType::Int>("u_Texture", 0);
@@ -307,9 +308,16 @@ public:
 		}		
 		//Draw Triangle
 		Hazel::Renderer::Submit(m_TriangleShader, m_TriangleVertexArray);
-		// Draw Texture2D
-		m_Texture2D->Bind();
-		Hazel::Renderer::Submit(m_Texture2DShader, m_Texture2DVertexArray, glm::scale(glm::translate(glm::mat4(1.0f), glm::vec3(-1.0, -1.0, 0)), glm::vec3(1.5f)));
+		// Draw Texture2D (CheckerBoard.png)
+		m_CheckerBoardTexture->Bind();
+		Hazel::Renderer::Submit(m_Texture2DShader, m_Texture2DVertexArray, 
+			glm::scale(glm::translate(glm::mat4(1.0f), glm::vec3(-1.0, -1.0, 0)), glm::vec3(1.5f))
+		);
+		// Draw Texture2D (ChernoLogo.png)
+		m_ChernoLogoTexture->Bind();
+		Hazel::Renderer::Submit(m_Texture2DShader, m_Texture2DVertexArray, 
+			glm::scale(glm::translate(glm::mat4(1.0f), glm::vec3(-1.0, -1.0, 0)), glm::vec3(1.5f))
+		);
 
 		Hazel::Renderer::EndScene();
 	}
@@ -333,7 +341,8 @@ private:
 	Hazel::Ref<Hazel::Shader> m_SquareShader = nullptr;
 	Hazel::Ref<Hazel::VertexArray> m_Texture2DVertexArray = nullptr;
 	Hazel::Ref<Hazel::Shader> m_Texture2DShader = nullptr;
-	Hazel::Ref<Hazel::Texture2D> m_Texture2D = nullptr;
+	Hazel::Ref<Hazel::Texture2D> m_CheckerBoardTexture = nullptr;
+	Hazel::Ref<Hazel::Texture2D> m_ChernoLogoTexture = nullptr;
 
 	Hazel::OrtographicCamera m_Camera{-1.6f, 1.6f, -0.9f, 0.9f};
 	glm::vec3 m_CameraPosition{0.0f};
@@ -358,5 +367,5 @@ public:
 
 Hazel::RawRef<Hazel::Application> Hazel::CreateApplication() 
 {
-	return new Sandbox();
+	return Hazel::MakeRawRef<Sandbox>();
 }

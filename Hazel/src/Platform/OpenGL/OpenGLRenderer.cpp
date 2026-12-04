@@ -10,6 +10,35 @@
 
 namespace Hazel
 {
+	//////////////////////////
+	// RenderCommands ////////
+	//////////////////////////
+
+	void OpenGLRenderer::Init_Impl()
+	{
+		glEnable(GL_BLEND);
+		glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+	}
+
+	void OpenGLRenderer::SetClearColor_Impl(const glm::vec4& color)
+	{
+		glClearColor(color.r, color.g, color.b, color.a);
+	}
+
+	void OpenGLRenderer::Clear_Impl()
+	{
+		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+	}
+
+	void OpenGLRenderer::DrawIndexed_Impl(const Ref<VertexArray>& vertexArray)
+	{
+		glDrawElements(GL_TRIANGLES, vertexArray->GetIndexBuffer()->GetCount(), GL_UNSIGNED_INT, nullptr);
+	}
+
+	//////////////////////////
+	// ResourceFactory ///////
+	//////////////////////////
+
 	RawRef<VertexBuffer> OpenGLRenderer::CreateVertexBuffer_Impl(RawArrRef<float> vertices, int32_t size)
 	{
 		return MakeRawRef<OpenGLVertexBuffer>(vertices, size);
@@ -33,20 +62,5 @@ namespace Hazel
 	RawRef<Texture2D> OpenGLRenderer::CreateTexture2D_Impl(const std::string& path)
 	{
 		return MakeRawRef<OpenGLTexture2D>(path);
-	}
-
-	void OpenGLRenderer::SetClearColor_Impl(const glm::vec4& color)
-	{
-		glClearColor(color.r, color.g, color.b, color.a);
-	}
-
-	void OpenGLRenderer::Clear_Impl()
-	{
-		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
-	}
-
-	void OpenGLRenderer::DrawIndexed_Impl(const Ref<VertexArray>& vertexArray)
-	{
-		glDrawElements(GL_TRIANGLES, vertexArray->GetIndexBuffer()->GetCount(), GL_UNSIGNED_INT, nullptr);
 	}
 }

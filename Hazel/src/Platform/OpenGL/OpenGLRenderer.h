@@ -11,6 +11,7 @@ namespace Hazel
 
 	private:
 		// RenderCommand
+		void Init_Impl() override;
 		void SetClearColor_Impl(const glm::vec4& color) override;
 		void Clear_Impl() override;
 		void DrawIndexed_Impl(const Ref<VertexArray>& vertexArray) override;

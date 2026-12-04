@@ -31,6 +31,7 @@ namespace Hazel
 		static void EndScene();
 
 		// RenderCommand
+		static void Init();
 		static void SetClearColor(const glm::vec4& color);
 		static void Clear();
 		static void Submit(const std::shared_ptr<Shader>& shader, const std::shared_ptr<VertexArray>& vertexArray, const glm::mat4& transform = glm::mat4(1.0f));
@@ -44,6 +45,7 @@ namespace Hazel
 
 	private:
 		// RenderCommand Implementation
+		virtual void Init_Impl() = 0;
 		virtual void SetClearColor_Impl(const glm::vec4& color) = 0;
 		virtual void Clear_Impl() = 0;
 		virtual void DrawIndexed_Impl(const std::shared_ptr<VertexArray>& vertexArray) = 0;
@@ -60,8 +62,8 @@ namespace Hazel
 			glm::mat4 ViewProjectionMatrix{};
 		};
 		
-		static SceneData* s_SceneData;
-		static std::unique_ptr<Renderer> s_Instance;
+		static Scope<SceneData> s_SceneData;
+		static Scope<Renderer> s_Instance;
 		static API s_API;
 	};
 }

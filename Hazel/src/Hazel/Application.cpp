@@ -25,8 +25,7 @@ namespace Hazel
 		PushOverlay(LayerStack::LayerPtr(m_ImGuiLayer));
 	}
 
-	Application::~Application() 
-	{ }
+	Application::~Application() = default;
 
 	void Application::Run() {
 		while (m_Running)

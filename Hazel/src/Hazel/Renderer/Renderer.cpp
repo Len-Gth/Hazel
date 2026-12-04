@@ -5,9 +5,9 @@
 
 namespace Hazel
 {
-	std::unique_ptr<Renderer> Renderer::s_Instance = nullptr;
+	Scope<Renderer> Renderer::s_Instance = nullptr;
 	API Renderer::s_API = API::None;
-	Renderer::SceneData* Renderer::s_SceneData = new Renderer::SceneData;
+	Scope<Renderer::SceneData> Renderer::s_SceneData = MakeScope<Renderer::SceneData>();
 
 	void Renderer::SetAPI(API api)
 	{
@@ -19,11 +19,12 @@ namespace Hazel
 			HZ_CORE_ASSERT(false, "Renderer::API::None is currently not supported!");
 			break;
 		case API::OpenGL:
-			s_Instance.reset(new OpenGLRenderer());
+			s_Instance.reset(MakeRawRef<OpenGLRenderer>());
 			break;
 		default:
 			HZ_CORE_ASSERT(false, "Unknown Renderer::API!");
 		}
+		s_Instance->Init_Impl(); // [NOTE]: This might be moved after calling Renderer::SetAPI in Sandbox
 	}
 
 	void Renderer::BeginScene(OrtographicCamera& camera)
@@ -33,7 +34,7 @@ namespace Hazel
 
 	void Renderer::EndScene()
 	{
-		// To be implemented
+		// [TODO]:
 	}
 
 	void Renderer::SetClearColor(const glm::vec4& color)
