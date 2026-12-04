@@ -28,6 +28,7 @@ namespace Hazel
 
 	private:
 		uint32_t m_RendererID = 0;
+		uint32_t m_VertexBufferIndex = 0;
 		std::vector<Hazel::Ref<VertexBuffer>> m_VertexBuffers{};
 		Hazel::Ref<IndexBuffer> m_IndexBuffer{};
 	};
