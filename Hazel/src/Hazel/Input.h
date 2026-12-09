@@ -8,21 +8,26 @@ namespace Hazel
 {
 	class HAZEL_API Input
 	{
+	protected:
+		Input() = default;
 	public:
-		inline static auto IsKeyPressed(int keycode) { return s_Instance->IsKeyPressedImpl(keycode); }
+		Input(const Input&) = delete;
+		Input& operator=(const Input&) = delete;
 
-		inline static auto IsMouseButtonPressed(int button) { return s_Instance->IsMouseButtonPressedImpl(button); }
-		inline static auto GetMousePos() { return s_Instance->GetMousePosImpl(); }
-		inline static auto GetMouseX() { return s_Instance->GetMouseXImpl(); }
-		inline static auto GetMouseY() { return s_Instance->GetMouseYImpl(); }
+		inline static auto IsKeyPressed(int keycode) { return s_Instance->IsKeyPressed_Impl(keycode); }
+
+		inline static auto IsMouseButtonPressed(int button) { return s_Instance->IsMouseButtonPressed_Impl(button); }
+		inline static auto GetMousePos() { return s_Instance->GetMousePos_Impl(); }
+		inline static auto GetMouseX() { return s_Instance->GetMouseX_Impl(); }
+		inline static auto GetMouseY() { return s_Instance->GetMouseY_Impl(); }
 
 	protected:
-		virtual bool IsKeyPressedImpl(int keycode) = 0;
+		virtual bool IsKeyPressed_Impl(int keycode) = 0;
 
-		virtual bool IsMouseButtonPressedImpl(int button) = 0;
-		virtual std::pair<float, float> GetMousePosImpl() = 0;
-		virtual float GetMouseXImpl() = 0;
-		virtual float GetMouseYImpl() = 0;
+		virtual bool IsMouseButtonPressed_Impl(int button) = 0;
+		virtual std::pair<float, float> GetMousePos_Impl() = 0;
+		virtual float GetMouseX_Impl() = 0;
+		virtual float GetMouseY_Impl() = 0;
 	private:
 		static RawPtr<Input> s_Instance;
 	};

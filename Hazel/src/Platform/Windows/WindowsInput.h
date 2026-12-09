@@ -7,11 +7,11 @@ namespace Hazel
 	class WindowsInput : public Input
 	{
 	protected:
-		virtual bool IsKeyPressedImpl(int keycode) override;
+		virtual bool IsKeyPressed_Impl(int keycode) override;
 
-		virtual bool IsMouseButtonPressedImpl(int button) override;
-		virtual std::pair<float, float> GetMousePosImpl() override;
-		virtual float GetMouseXImpl() override;
-		virtual float GetMouseYImpl() override;
+		virtual bool IsMouseButtonPressed_Impl(int button) override;
+		virtual std::pair<float, float> GetMousePos_Impl() override;
+		virtual float GetMouseX_Impl() override;
+		virtual float GetMouseY_Impl() override;
 	};
 }

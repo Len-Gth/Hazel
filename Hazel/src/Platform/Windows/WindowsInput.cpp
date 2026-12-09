@@ -8,21 +8,21 @@ namespace Hazel
 {
 	Input* Input::s_Instance = new WindowsInput();
 
-	bool WindowsInput::IsKeyPressedImpl(int keycode)
+	bool WindowsInput::IsKeyPressed_Impl(int keycode)
 	{
 		auto window = static_cast<RawPtr<GLFWwindow>>(Application::Get().GetWindow().GetNativeWindow());
 		auto state = glfwGetKey(window, keycode);
 		return state == GLFW_PRESS || state == GLFW_REPEAT;
 	}
 
-	bool WindowsInput::IsMouseButtonPressedImpl(int button)
+	bool WindowsInput::IsMouseButtonPressed_Impl(int button)
 	{
 		auto window = static_cast<RawPtr<GLFWwindow>>(Application::Get().GetWindow().GetNativeWindow());
 		auto state = glfwGetMouseButton(window, button);
 		return state == GLFW_PRESS;
 	}
 
-	std::pair<float, float> WindowsInput::GetMousePosImpl()
+	std::pair<float, float> WindowsInput::GetMousePos_Impl()
 	{
 		auto window = static_cast<RawPtr<GLFWwindow>>(Application::Get().GetWindow().GetNativeWindow());
 		double xpos, ypos;
@@ -31,15 +31,15 @@ namespace Hazel
 		return { static_cast<float>(xpos), static_cast<float>(ypos) };
 	}
 
-	float WindowsInput::GetMouseXImpl()
+	float WindowsInput::GetMouseX_Impl()
 	{
-		auto [x, y] = GetMousePosImpl();
+		auto [x, y] = GetMousePos_Impl();
 		return x;
 	}
 
-	float WindowsInput::GetMouseYImpl()
+	float WindowsInput::GetMouseY_Impl()
 	{
-		auto [x, y] = GetMousePosImpl();
+		auto [x, y] = GetMousePos_Impl();
 		return y;
 	}
 }
