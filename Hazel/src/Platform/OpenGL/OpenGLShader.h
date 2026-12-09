@@ -3,12 +3,15 @@
 #include "Hazel/Renderer/Shader.h"
 #include "Hazel/Renderer/Buffer.h"
 
+#include <glad/glad.h>
+
 namespace Hazel
 {
 	class OpenGLShader : public Shader
 	{
 	public:
 		OpenGLShader(const std::string& vertexSrc, const std::string& fragmentSrc);
+		OpenGLShader(const std::string& filepath);
 		~OpenGLShader() override;
 		OpenGLShader(const OpenGLShader&) = delete;
 		OpenGLShader(OpenGLShader&& other) noexcept;
@@ -27,7 +30,8 @@ namespace Hazel
 		void UploadUniformFloat4_Impl(const std::string& name, const ShaderDataType_Type<ShaderDataType::Float4>& value) override;
 		void UploadUniformMat3_Impl(const std::string& name, const ShaderDataType_Type<ShaderDataType::Mat3>& value) override;
 		void UploadUniformMat4_Impl(const std::string& name, const ShaderDataType_Type<ShaderDataType::Mat4>& value) override;
-
+	private:
+		void Compile(const std::unordered_map<GLenum, std::string_view>& shaderSources);
 	private:
 		uint32_t m_RendererID = 0;
 	};

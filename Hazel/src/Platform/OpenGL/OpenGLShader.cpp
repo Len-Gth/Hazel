@@ -6,110 +6,97 @@
 
 namespace Hazel
 {
+	static GLenum FromStringView(std::string_view type)
+	{
+		if (type == "vertex")
+			return GL_VERTEX_SHADER;
+		if (type == "fragment" || type == "pixel")
+			return GL_FRAGMENT_SHADER;
+
+		HZ_CORE_ASSERT(false, "Unknown shader type!");
+		return 0;
+	}
+
+	static std::string ReadFile(const std::string& filepath)
+	{
+		std::string result;
+		std::ifstream in(filepath, std::ios::in, std::ios::binary);
+		if (in)
+		{
+			in.seekg(0, std::ios::end);
+			result.resize(in.tellg());
+			in.seekg(0, std::ios::beg);
+			in.read(&result[0], result.size());
+			in.close();
+		}
+		else
+		{
+			HZ_CORE_ERROR("Could not open file '{0}'", filepath);
+		}
+
+		return result;
+	}
+
+	std::unordered_map<GLenum, std::string_view> Preprocess(const std::string& source)
+	{
+		static const std::regex r(
+			"#type (.*)(?:\\n|\\r)((?:(?!#type )(?:.|\\n|\\r))*)"
+		);
+
+		std::unordered_map<GLenum, std::string_view> shaderSources;
+		std::string_view sourceView = source;
+		size_t lineOffset = 1;
+
+		while (not sourceView.empty())
+		{
+			std::match_results<std::string_view::const_iterator> match;
+
+			if (not std::regex_search(sourceView.begin(), sourceView.end(), match, r))
+			{
+				size_t line = lineOffset + std::count(sourceView.begin(), sourceView.end(), '\n');
+
+				HZ_CORE_ASSERT(false, "Invalid shader at line" + std::to_string(line) + ".");
+				break;
+			}
+
+			std::string_view shaderType = sourceView.substr(
+				match.position(1), match.length(1)
+			);
+
+			std::string_view shaderSource = sourceView.substr(
+				match.position(2), match.length(2)
+			);
+
+			shaderSources[FromStringView(shaderType)] = shaderSource;
+
+			// Update line offset before advancing
+			lineOffset += std::count(
+				sourceView.begin(),
+				sourceView.begin() + match.position() + match.length(),
+				'\n'
+			);
+
+			sourceView.remove_prefix(match.position() + match.length());
+		}
+
+		return shaderSources;
+	}
+}
+
+namespace Hazel
+{
 	OpenGLShader::OpenGLShader(const std::string& vertexSrc, const std::string& fragmentSrc)
 	{
-		// Create an empty vertex shader handle
-		GLuint vertexShader = glCreateShader(GL_VERTEX_SHADER);
+		std::unordered_map<GLenum, std::string_view> shaderSources;
+		shaderSources[GL_VERTEX_SHADER] = vertexSrc;
+		shaderSources[GL_FRAGMENT_SHADER] = fragmentSrc;
+		Compile(shaderSources);
+	}
 
-		// Send the vertex shader source code to GL
-		// Note that std::string::c_str() is NULL character terminated
-		RawArrRef<const GLchar> source = vertexSrc.c_str();
-		glShaderSource(vertexShader, 1, &source, 0);
-
-		// Compile the vertex shader
-		glCompileShader(vertexShader);
-
-		GLint isCompiled = 0;
-		glGetShaderiv(vertexShader, GL_COMPILE_STATUS, &isCompiled);
-		if (isCompiled == GL_FALSE)
-		{
-			GLint maxLength = 0;
-			glGetShaderiv(vertexShader, GL_INFO_LOG_LENGTH, &maxLength);
-
-			// The maxLength includes the NULL character
-			std::vector<GLchar> infoLog(maxLength);
-			glGetShaderInfoLog(vertexShader, maxLength, &maxLength, &infoLog[0]);
-
-			// We don't need the shader anymore
-			glDeleteShader(vertexShader);
-
-			HZ_CORE_ERROR("Vertex shader compilation failure:\n"
-				"\t{0}",
-				infoLog.data());
-			return;
-		}
-
-		// create an empty fragment shader handle
-		GLuint fragmentShader = glCreateShader(GL_FRAGMENT_SHADER);
-
-		// Send the fragment shader source code to GL
-		// Note that std::string::c_str() is NULL character terminated
-		source = fragmentSrc.c_str();
-		glShaderSource(fragmentShader, 1, &source, 0);
-
-		// Compile the fragment shader
-		glCompileShader(fragmentShader);
-
-		glGetShaderiv(fragmentShader, GL_COMPILE_STATUS, &isCompiled);
-		if (isCompiled == GL_FALSE)
-		{
-			GLint maxLength = 0;
-			glGetShaderiv(fragmentShader, GL_INFO_LOG_LENGTH, &maxLength);
-
-			// The maxLength includes the NULL character
-			std::vector<GLchar> infoLog(maxLength);
-			glGetShaderInfoLog(fragmentShader, maxLength, &maxLength, &infoLog[0]);
-
-			// We don't need the shader anymore
-			glDeleteShader(fragmentShader);
-			// Either of them. Don't leak shaders!
-			glDeleteShader(vertexShader);
-
-			HZ_CORE_ERROR("Fragment shader compilation failure: \n"
-				"\t{0}",
-				infoLog.data());
-			return;
-		}
-
-		// Vertex and fragment shaders are successfully compiled
-		// Now time to link them together into a program.
-		// Get a program object.
-		m_RendererID = glCreateProgram();
-
-		// Attach our shader to our program
-		glAttachShader(m_RendererID, vertexShader);
-		glAttachShader(m_RendererID, fragmentShader);
-
-		// Link our program
-		glLinkProgram(m_RendererID);
-
-		// Note the different functions here: glGetProgram* instead of glGetShader*
-		GLint isLinked = 0;
-		glGetProgramiv(m_RendererID, GL_LINK_STATUS, (int*)&isLinked);
-		if (isLinked == GL_FALSE)
-		{
-			GLint maxLength = 0;
-			glGetProgramiv(m_RendererID, GL_INFO_LOG_LENGTH, &maxLength);
-
-			// The maxLength includes the NULL character 
-			std::vector<GLchar> infoLog(maxLength);
-			glGetProgramInfoLog(m_RendererID, maxLength, &maxLength, &infoLog[0]);
-
-			// We don't need the program anymore
-			glDeleteProgram(m_RendererID);
-			// Don't leak shaders!
-			glDeleteShader(fragmentShader);
-			glDeleteShader(vertexShader);
-
-			HZ_CORE_ERROR("Shader link failure:\n"
-				"\t{0}",
-				infoLog.data());
-			return;
-		}
-
-		// Always detach shaders after a successful link.
-		glDetachShader(m_RendererID, vertexShader);
-		glDetachShader(m_RendererID, fragmentShader);
+	OpenGLShader::OpenGLShader(const std::string& filepath)
+	{
+		std::string source = ReadFile(filepath);
+		Compile(Preprocess(source));
 	}
 
 	OpenGLShader::~OpenGLShader()
@@ -182,6 +169,68 @@ namespace Hazel
 	{
 		GLint location = glGetUniformLocation(m_RendererID, name.c_str());
 		glUniformMatrix4fv(location, 1, GL_FALSE, glm::value_ptr(value));
+	}
+
+	void Hazel::OpenGLShader::Compile(const std::unordered_map<GLenum, std::string_view>& shaderSources)
+	{
+		GLuint program = glCreateProgram();
+		std::vector<GLuint> glShaderIDs(shaderSources.size());
+		for (auto [type, source] : shaderSources)
+		{
+			GLuint shader = glCreateShader(type);
+
+			RawArrRef<const GLchar> sourceCStr = source.data();
+			GLint sourceLength = static_cast<GLint>(source.size());
+
+			glShaderSource(shader, 1, &sourceCStr, &sourceLength);
+
+			glCompileShader(shader);
+
+			GLint isCompiled = 0;
+			glGetShaderiv(shader, GL_COMPILE_STATUS, &isCompiled);
+			if (isCompiled == GL_FALSE)
+			{
+				GLint maxLength = 0;
+				glGetShaderiv(shader, GL_INFO_LOG_LENGTH, &maxLength);
+
+				std::vector<GLchar> infoLog(maxLength);
+				glGetShaderInfoLog(shader, maxLength, &maxLength, &infoLog[0]);
+
+				glDeleteShader(0);
+
+				HZ_CORE_ERROR("{0}", infoLog.data());
+				HZ_CORE_ASSERT(false, "Shader compilation failure!");
+				break;
+			}
+
+			glAttachShader(program, shader);
+			glShaderIDs.push_back(shader);
+		}
+
+		m_RendererID = program;
+		glLinkProgram(program);
+
+		GLint isLinked = 0;
+		glGetProgramiv(program, GL_LINK_STATUS, static_cast<RawPtr<int>>(&isLinked));
+		if (isLinked == GL_FALSE)
+		{
+			GLint maxLength = 0;
+			glGetProgramiv(program, GL_INFO_LOG_LENGTH, &maxLength);
+
+			std::vector<GLchar> infoLog(maxLength);
+			glGetProgramInfoLog(program, maxLength, &maxLength, &infoLog[0]);
+
+			glDeleteProgram(program);
+			for (auto id : glShaderIDs)
+				glDeleteShader(id);
+
+			HZ_CORE_ERROR("{0}", infoLog.data());
+			HZ_CORE_ASSERT(false, "Shader link failure!");
+			return;
+		}
+		
+		for (auto id : glShaderIDs)
+			glDetachShader(program, id);
 	}
 
 	void swap(OpenGLShader& a, OpenGLShader& b) noexcept

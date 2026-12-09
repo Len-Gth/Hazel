@@ -9,6 +9,7 @@
 #include <cassert>
 
 #include <string>
+#include <regex>
 #include <sstream>
 #include <vector>
 #include <array>

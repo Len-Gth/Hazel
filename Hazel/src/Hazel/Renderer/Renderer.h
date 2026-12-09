@@ -40,6 +40,7 @@ namespace Hazel
 		[[nodiscard]] static RawPtr<VertexBuffer> CreateVertexBuffer(float* vertices, int32_t size);
 		[[nodiscard]] static RawPtr<IndexBuffer> CreateIndexBuffer(int32_t* indices, int32_t count);
 		[[nodiscard]] static RawPtr<Shader> CreateShader(const std::string& vertexSrc, const std::string& fragmentSrc);
+		[[nodiscard]] static RawPtr<Shader> CreateShader(const std::string& filepath);
 		[[nodiscard]] static RawPtr<VertexArray> CreateVertexArray();
 		[[nodiscard]] static RawPtr<Texture2D> CreateTexture2D(const std::string& path);
 
@@ -54,6 +55,7 @@ namespace Hazel
 		[[nodiscard]] virtual RawPtr<VertexBuffer> CreateVertexBuffer_Impl(float* vertices, int32_t size) = 0;
 		[[nodiscard]] virtual RawPtr<IndexBuffer> CreateIndexBuffer_Impl(int32_t* indices, int32_t count) = 0;
 		[[nodiscard]] virtual RawPtr<Shader> CreateShader_Impl(const std::string& vertexSrc, const std::string& fragmentSrc) = 0;
+		[[nodiscard]] virtual RawPtr<Shader> CreateShader_Impl(const std::string& filepath) = 0;
 		[[nodiscard]] virtual RawPtr<VertexArray> CreateVertexArray_Impl() = 0;
 		[[nodiscard]] virtual RawPtr<Texture2D> CreateTexture2D_Impl(const std::string& path) = 0;
 	private:

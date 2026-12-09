@@ -82,6 +82,12 @@ namespace Hazel
 		return s_Instance->CreateShader_Impl(vertexSrc, fragmentSrc);
 	}
 
+	RawPtr<Shader> Renderer::CreateShader(const std::string& filepath)
+	{
+		HZ_CORE_ASSERT(filepath.size());
+		return s_Instance->CreateShader_Impl(filepath);
+	}
+
 	RawPtr<VertexArray> Renderer::CreateVertexArray()
 	{
 		return s_Instance->CreateVertexArray_Impl();

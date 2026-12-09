@@ -54,6 +54,11 @@ namespace Hazel
 		return MakeRawPtr<OpenGLShader>(vertexSrc, fragmentSrc);
 	}
 
+	RawPtr<Shader> OpenGLRenderer::CreateShader_Impl(const std::string& filepath)
+	{
+		return MakeRawPtr<OpenGLShader>(filepath);
+	}
+
 	RawPtr<VertexArray> OpenGLRenderer::CreateVertexArray_Impl()
 	{
 		return MakeRawPtr<OpenGLVertexArray>();

@@ -20,6 +20,7 @@ namespace Hazel
 		RawPtr<VertexBuffer> CreateVertexBuffer_Impl(RawArrRef<float> vertices, int32_t size) override;
 		RawPtr<IndexBuffer> CreateIndexBuffer_Impl(RawArrRef<int32_t> indices, int32_t count) override;
 		RawPtr<Shader> CreateShader_Impl(const std::string& vertexSrc, const std::string& fragmentSrc) override;
+		RawPtr<Shader> CreateShader_Impl(const std::string& filepath) override;
 		RawPtr<VertexArray> CreateVertexArray_Impl() override;
 		RawPtr<Texture2D> CreateTexture2D_Impl(const std::string& path) override;
 	};
