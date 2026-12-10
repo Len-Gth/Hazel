@@ -19,7 +19,7 @@ namespace Hazel
 		s_Instance = this;
 
 		m_Window = Scope<Window>(Window::Create());
-		m_Window->SetEventCallBack(BIND_EVENT_FN(OnEvent));
+		m_Window->SetEventCallBack(HZ_BIND_EVENT_FN(OnEvent));
 
 		m_ImGuiLayer = MakeRawPtr<ImGuiLayer>();
 		PushOverlay(LayerStack::LayerPtr(m_ImGuiLayer));
@@ -49,7 +49,7 @@ namespace Hazel
 	void Application::OnEvent(Event& e)
 	{
 		EventDispatcher dispatcher(e);
-		dispatcher.Dispatch<WindowCloseEvent>(BIND_EVENT_FN(OnWindowClose));
+		dispatcher.Dispatch<WindowCloseEvent>(HZ_BIND_EVENT_FN(OnWindowClose));
 
 		for (auto it = m_LayerStack.end(); it != m_LayerStack.begin(); )
 		{

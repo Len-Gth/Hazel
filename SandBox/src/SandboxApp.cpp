@@ -85,10 +85,12 @@ public:
 				}
 			)";
 
-			m_TriangleShader.reset(Hazel::Renderer::CreateShader(
+			auto triangleShader = Hazel::Ref<Hazel::Shader>(Hazel::Renderer::CreateShader(
+				"Triangle",
 				TriangleVertexSrc,
 				TriangleFragmentSrc
 			));
+			m_ShaderLibrary.Add(triangleShader);
 		}
 
 		//////////////////////////
@@ -158,10 +160,12 @@ public:
 				}
 			)";
 
-			m_SquareShader.reset(Hazel::Renderer::CreateShader(
+			auto squareShader = Hazel::Ref<Hazel::Shader>(Hazel::Renderer::CreateShader(
+				"Square",
 				SquareVertexSrc,
 				SquareFragmentSrc
 			));
+			m_ShaderLibrary.Add(squareShader);
 		}
 		
 		//////////////////////////
@@ -204,36 +208,25 @@ public:
 			// Link Texture2D IndexBuffer to the VertexArray
 			m_Texture2DVertexArray->SetIndexBuffer(Texture2DIndexBuffer);
 	
-			m_Texture2DShader.reset(Hazel::Renderer::CreateShader("assets/shaders/Texture.glsl"));
+			auto texture2DShader = Hazel::Ref<Hazel::Shader>(Hazel::Renderer::CreateShader("assets/shaders/Texture.glsl"));
 
 			m_CheckerBoardTexture.reset(Hazel::Renderer::CreateTexture2D("assets/textures/Checkerboard.png"));
 			m_ChernoLogoTexture.reset(Hazel::Renderer::CreateTexture2D("assets/textures/ChernoLogo.png"));
 
-			m_Texture2DShader->Bind();
-			m_Texture2DShader->UploadUniform<Hazel::ShaderDataType::Int>("u_Texture", 0);
+			texture2DShader->Bind();
+			texture2DShader->UploadUniform<Hazel::ShaderDataType::Int>("u_Texture", 0);
+			m_ShaderLibrary.Add(texture2DShader);
 		}
 	}
 
 	void OnUpdate(Hazel::Timestep timestep) override
 	{
 		//////////////////////////
-		// INPUT CHECK TIME //////
+		// ONUPDATE //////////////
 		//////////////////////////
 
-		// Camera Position
-		if (Hazel::Input::IsKeyPressed(Hazel::HZ_KEY_A))
-			m_CameraPosition.x -= m_CameraMoveSpeed * timestep;
-		if (Hazel::Input::IsKeyPressed(Hazel::HZ_KEY_D))
-			m_CameraPosition.x += m_CameraMoveSpeed * timestep;
-		if (Hazel::Input::IsKeyPressed(Hazel::HZ_KEY_S))
-			m_CameraPosition.y -= m_CameraMoveSpeed * timestep;
-		if (Hazel::Input::IsKeyPressed(Hazel::HZ_KEY_W))
-			m_CameraPosition.y += m_CameraMoveSpeed * timestep;
-		// Camera Rotation
-		if (Hazel::Input::IsKeyPressed(Hazel::HZ_KEY_Q))
-			m_CameraRotation += m_CameraRotationSpeed * timestep;
-		if (Hazel::Input::IsKeyPressed(Hazel::HZ_KEY_E))
-			m_CameraRotation -= m_CameraRotationSpeed * timestep;
+		m_CameraController.OnUpdate(timestep);
+
 		// Square Position
 		if (Hazel::Input::IsKeyPressed(Hazel::HZ_KEY_LEFT))
 			m_SquarePosition.x -= m_SquareMovementSpeed* timestep;
@@ -245,20 +238,18 @@ public:
 			m_SquarePosition.y += m_SquareMovementSpeed* timestep;
 
 		//////////////////////////
-		// RENDERER TIME /////////
+		// ONRENDER //////////////
 		//////////////////////////
 
 		Hazel::Renderer::SetClearColor({ 0.1f, 0.1f, 0.1f, 1 });
 		Hazel::Renderer::Clear();
 
-		m_Camera.SetPosition(m_CameraPosition);
-		m_Camera.SetRotation(m_CameraRotation);
-
-		Hazel::Renderer::BeginScene(m_Camera);
+		Hazel::Renderer::BeginScene(m_CameraController.GetCamera());
 
 		// Draw Square
-		m_SquareShader->Bind();
-		m_SquareShader->UploadUniform<Hazel::ShaderDataType::Float3>("u_Color", m_SquareColor);
+		auto squareShader = m_ShaderLibrary.Get("Square");
+		squareShader->Bind();
+		squareShader->UploadUniform<Hazel::ShaderDataType::Float3>("u_Color", m_SquareColor);
 		glm::mat4 scale = glm::scale(glm::mat4(1.0f), glm::vec3(0.1f));
 		for (int x = 0; x < 20; ++x)
 		{
@@ -266,19 +257,21 @@ public:
 			{
 				glm::vec3 position(0.11f * x, 0.11f * y, 0.0f);
 				glm::mat4 transform = glm::translate(glm::mat4(1.0f), position + m_SquarePosition) * scale;
-				Hazel::Renderer::Submit(m_SquareShader, m_SquareVertexArray, transform);
+				Hazel::Renderer::Submit(squareShader, m_SquareVertexArray, transform);
 			}
 		}		
 		//Draw Triangle
-		Hazel::Renderer::Submit(m_TriangleShader, m_TriangleVertexArray);
+		auto triangleShader = m_ShaderLibrary.Get("Triangle");
+		Hazel::Renderer::Submit(triangleShader, m_TriangleVertexArray);
 		// Draw Texture2D (CheckerBoard.png)
+		auto texture2DShader = m_ShaderLibrary.Get("Texture");
 		m_CheckerBoardTexture->Bind();
-		Hazel::Renderer::Submit(m_Texture2DShader, m_Texture2DVertexArray, 
+		Hazel::Renderer::Submit(texture2DShader, m_Texture2DVertexArray, 
 			glm::scale(glm::translate(glm::mat4(1.0f), glm::vec3(-1.0, -1.0, 0)), glm::vec3(1.5f))
 		);
 		// Draw Texture2D (ChernoLogo.png)
 		m_ChernoLogoTexture->Bind();
-		Hazel::Renderer::Submit(m_Texture2DShader, m_Texture2DVertexArray, 
+		Hazel::Renderer::Submit(texture2DShader, m_Texture2DVertexArray, 
 			glm::scale(glm::translate(glm::mat4(1.0f), glm::vec3(-1.0, -1.0, 0)), glm::vec3(1.5f))
 		);
 
@@ -294,24 +287,23 @@ public:
 
 	void OnEvent(Hazel::Event& event) override
 	{
-
+		m_CameraController.OnEvent(event);
 	}
 
 private:
 	Hazel::Ref<Hazel::VertexArray> m_TriangleVertexArray = nullptr;
-	Hazel::Ref<Hazel::Shader> m_TriangleShader = nullptr;
+	//Hazel::Ref<Hazel::Shader> triangleShader = nullptr;
 	Hazel::Ref<Hazel::VertexArray> m_SquareVertexArray = nullptr;
-	Hazel::Ref<Hazel::Shader> m_SquareShader = nullptr;
+	//Hazel::Ref<Hazel::Shader> squareShader = nullptr;
 	Hazel::Ref<Hazel::VertexArray> m_Texture2DVertexArray = nullptr;
-	Hazel::Ref<Hazel::Shader> m_Texture2DShader = nullptr;
+	//Hazel::Ref<Hazel::Shader> texture2DShader = nullptr;
 	Hazel::Ref<Hazel::Texture2D> m_CheckerBoardTexture = nullptr;
 	Hazel::Ref<Hazel::Texture2D> m_ChernoLogoTexture = nullptr;
 
-	Hazel::OrtographicCamera m_Camera{-1.6f, 1.6f, -0.9f, 0.9f};
-	glm::vec3 m_CameraPosition{0.0f};
-	float m_CameraMoveSpeed = 5.0f;
-	float m_CameraRotation = 0.0f;
-	float m_CameraRotationSpeed = 180.0f;
+	Hazel::ShaderLibrary m_ShaderLibrary{};
+
+	Hazel::OrtographicCameraController m_CameraController{1280.0f / 720.0f, true};
+
 	glm::vec3 m_SquarePosition{0.0f};
 	float m_SquareMovementSpeed = 2.0f;
 	glm::vec3 m_SquareColor{ 0.2f, 0.2f, 0.2f };

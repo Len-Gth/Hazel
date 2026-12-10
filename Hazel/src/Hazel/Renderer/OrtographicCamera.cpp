@@ -5,30 +5,36 @@
 
 namespace Hazel
 {
-	OrtographicCamera::OrtographicCamera(float left, float right, float bottom, float top)
+	OrthographicCamera::OrthographicCamera(float left, float right, float bottom, float top)
 		: m_ProjectionMatrix(glm::ortho(left, right, bottom, top, -1.0f, 1.0f))
 		, m_ViewMatrix(1.0f)
 	{
 		m_ViewProjectionMatrix = m_ProjectionMatrix * m_ViewMatrix;
 	}
 
-	void OrtographicCamera::SetPosition(const glm::vec3& position)
+	void OrthographicCamera::SetPosition(const glm::vec3& position)
 	{
 		m_Position = position;
 		RecalculateViewMatrix();
 	}
 
-	void OrtographicCamera::SetRotation(float rotation)
+	void OrthographicCamera::SetRotation(float rotation)
 	{
-		m_Rotation = rotation;
+		m_RotationEnabled = rotation;
 		RecalculateViewMatrix();
 	}
 
-	void OrtographicCamera::RecalculateViewMatrix()
+	void OrthographicCamera::SetProjection(float left, float right, float bottom, float top)
+	{
+		m_ProjectionMatrix = glm::ortho(left, right, bottom, top, -1.0f, 1.0f);
+		m_ViewProjectionMatrix = m_ProjectionMatrix * m_ViewMatrix;
+	}
+
+	void OrthographicCamera::RecalculateViewMatrix()
 	{
 		glm::mat4 transform(1.0f);
 		transform = glm::translate(transform, m_Position);
-		transform = glm::rotate(transform, glm::radians(m_Rotation), glm::vec3(0.0f, 0.0f, 1.0f));
+		transform = glm::rotate(transform, glm::radians(m_RotationEnabled), glm::vec3(0.0f, 0.0f, 1.0f));
 
 		m_ViewMatrix = glm::inverse(transform);
 		m_ViewProjectionMatrix = m_ProjectionMatrix * m_ViewMatrix;

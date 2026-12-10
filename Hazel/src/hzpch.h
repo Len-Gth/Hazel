@@ -7,6 +7,7 @@
 #include <functional>
 #include <concepts>
 #include <cassert>
+#include <filesystem>
 
 #include <string>
 #include <regex>

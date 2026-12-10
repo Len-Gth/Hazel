@@ -10,8 +10,8 @@ namespace Hazel
 	class OpenGLShader : public Shader
 	{
 	public:
-		OpenGLShader(const std::string& vertexSrc, const std::string& fragmentSrc);
-		OpenGLShader(const std::string& filepath);
+		OpenGLShader(const std::string& name, const std::string& vertexSrc, const std::string& fragmentSrc);
+		OpenGLShader(const std::string& name, const std::filesystem::path& filepath);
 		~OpenGLShader() override;
 		OpenGLShader(const OpenGLShader&) = delete;
 		OpenGLShader(OpenGLShader&& other) noexcept;
@@ -21,6 +21,8 @@ namespace Hazel
 
 		void Bind() const override;
 		void Unbind() const override;
+
+		const std::string& GetName() const override;
 
 	private:
 		void UploadUniformInt1_Impl(const std::string& name, const ShaderDataType_Type<ShaderDataType::Int>& value) override;
@@ -34,5 +36,6 @@ namespace Hazel
 		void Compile(const std::unordered_map<GLenum, std::string_view>& shaderSources);
 	private:
 		uint32_t m_RendererID = 0;
+		std::string m_Name;
 	};
 }

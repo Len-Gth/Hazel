@@ -27,7 +27,7 @@ namespace Hazel
 		s_Instance->Init_Impl(); // [NOTE]: This might be moved after calling Renderer::SetAPI in Sandbox
 	}
 
-	void Renderer::BeginScene(OrtographicCamera& camera)
+	void Renderer::BeginScene(OrthographicCamera& camera)
 	{
 		s_SceneData->ViewProjectionMatrix = camera.GetViewProjectionMatrix();
 	}
@@ -76,16 +76,22 @@ namespace Hazel
 		return s_Instance->CreateIndexBuffer_Impl(indices, count);
 	}
 
-	RawPtr<Shader> Renderer::CreateShader(const std::string& vertexSrc, const std::string& fragmentSrc)
+	RawPtr<Shader> Renderer::CreateShader(const std::string& name, const std::string& vertexSrc, const std::string& fragmentSrc)
 	{
 		HZ_CORE_ASSERT(vertexSrc.size() && fragmentSrc.size());
-		return s_Instance->CreateShader_Impl(vertexSrc, fragmentSrc);
+		return s_Instance->CreateShader_Impl(name, vertexSrc, fragmentSrc);
 	}
 
-	RawPtr<Shader> Renderer::CreateShader(const std::string& filepath)
+	RawPtr<Shader> Hazel::Renderer::CreateShader(const std::string& name, const std::filesystem::path& filepath)
 	{
-		HZ_CORE_ASSERT(filepath.size());
-		return s_Instance->CreateShader_Impl(filepath);
+		HZ_CORE_ASSERT(name.size() && not filepath.empty());
+		return s_Instance->CreateShader_Impl(name, filepath);
+	}
+
+	RawPtr<Shader> Hazel::Renderer::CreateShader(const std::filesystem::path& filepath)
+	{
+		HZ_CORE_ASSERT(not filepath.empty());
+		return s_Instance->CreateShader_Impl(filepath.stem().string(), filepath);
 	}
 
 	RawPtr<VertexArray> Renderer::CreateVertexArray()

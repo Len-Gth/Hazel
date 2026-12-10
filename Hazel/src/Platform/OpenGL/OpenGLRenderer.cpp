@@ -49,14 +49,14 @@ namespace Hazel
 		return MakeRawPtr<OpenGLIndexBuffer>(indices, count);
 	}
 
-	RawPtr<Shader> OpenGLRenderer::CreateShader_Impl(const std::string& vertexSrc, const std::string& fragmentSrc)
+	RawPtr<Shader> OpenGLRenderer::CreateShader_Impl(const std::string& name, const std::string& vertexSrc, const std::string& fragmentSrc)
 	{
-		return MakeRawPtr<OpenGLShader>(vertexSrc, fragmentSrc);
+		return MakeRawPtr<OpenGLShader>(name, vertexSrc, fragmentSrc);
 	}
 
-	RawPtr<Shader> OpenGLRenderer::CreateShader_Impl(const std::string& filepath)
+	RawPtr<Shader> Hazel::OpenGLRenderer::CreateShader_Impl(const std::string& name, const std::filesystem::path& filepath)
 	{
-		return MakeRawPtr<OpenGLShader>(filepath);
+		return MakeRawPtr<OpenGLShader>(name, filepath);
 	}
 
 	RawPtr<VertexArray> OpenGLRenderer::CreateVertexArray_Impl()

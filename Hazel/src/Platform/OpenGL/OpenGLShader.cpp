@@ -17,10 +17,10 @@ namespace Hazel
 		return 0;
 	}
 
-	static std::string ReadFile(const std::string& filepath)
+	static std::string ReadFile(const std::filesystem::path& filepath)
 	{
 		std::string result;
-		std::ifstream in(filepath, std::ios::in, std::ios::binary);
+		std::ifstream in(filepath, std::ios::in | std::ios::binary);
 		if (in)
 		{
 			in.seekg(0, std::ios::end);
@@ -31,7 +31,7 @@ namespace Hazel
 		}
 		else
 		{
-			HZ_CORE_ERROR("Could not open file '{0}'", filepath);
+			HZ_CORE_ERROR("Could not open file \"{0}\"", filepath.string());
 		}
 
 		return result;
@@ -85,7 +85,8 @@ namespace Hazel
 
 namespace Hazel
 {
-	OpenGLShader::OpenGLShader(const std::string& vertexSrc, const std::string& fragmentSrc)
+	Hazel::OpenGLShader::OpenGLShader(const std::string& name, const std::string& vertexSrc, const std::string& fragmentSrc)
+		: m_Name(name)
 	{
 		std::unordered_map<GLenum, std::string_view> shaderSources;
 		shaderSources[GL_VERTEX_SHADER] = vertexSrc;
@@ -93,7 +94,8 @@ namespace Hazel
 		Compile(shaderSources);
 	}
 
-	OpenGLShader::OpenGLShader(const std::string& filepath)
+	Hazel::OpenGLShader::OpenGLShader(const std::string& name, const std::filesystem::path& filepath)
+		: m_Name(name)
 	{
 		std::string source = ReadFile(filepath);
 		Compile(Preprocess(source));
@@ -127,6 +129,11 @@ namespace Hazel
 	void OpenGLShader::Unbind() const
 	{
 		glUseProgram(0);
+	}
+
+	const std::string& OpenGLShader::GetName() const
+	{
+		return m_Name;
 	}
 
 	void OpenGLShader::UploadUniformInt1_Impl(const std::string& name, const ShaderDataType_Type<ShaderDataType::Int>& value)
@@ -174,7 +181,8 @@ namespace Hazel
 	void Hazel::OpenGLShader::Compile(const std::unordered_map<GLenum, std::string_view>& shaderSources)
 	{
 		GLuint program = glCreateProgram();
-		std::vector<GLuint> glShaderIDs(shaderSources.size());
+		std::vector<GLuint> glShaderIDs;
+		glShaderIDs.reserve(shaderSources.size());
 		for (auto [type, source] : shaderSources)
 		{
 			GLuint shader = glCreateShader(type);

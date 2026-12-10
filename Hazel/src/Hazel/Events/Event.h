@@ -58,9 +58,7 @@ namespace Hazel
 
 	template <typename T, typename F>
 	concept is_EventCallback = 
-		std::derived_from<T, Event> &&
-		std::invocable<F, T&> &&
-		std::same_as<std::invoke_result_t<F, T&>, bool>;
+		std::is_invocable_r_v<bool, F, T&>;
 
 	class EventDispatcher 
 	{

@@ -27,7 +27,7 @@ namespace Hazel
 		inline static API GetAPI() { return s_API; }
 		static void SetAPI(API api);
 
-		static void BeginScene(OrtographicCamera& camera);
+		static void BeginScene(OrthographicCamera& camera);
 		static void EndScene();
 
 		// RenderCommand
@@ -39,8 +39,9 @@ namespace Hazel
 		// ResourceFactory
 		[[nodiscard]] static RawPtr<VertexBuffer> CreateVertexBuffer(float* vertices, int32_t size);
 		[[nodiscard]] static RawPtr<IndexBuffer> CreateIndexBuffer(int32_t* indices, int32_t count);
-		[[nodiscard]] static RawPtr<Shader> CreateShader(const std::string& vertexSrc, const std::string& fragmentSrc);
-		[[nodiscard]] static RawPtr<Shader> CreateShader(const std::string& filepath);
+		[[nodiscard]] static RawPtr<Shader> CreateShader(const std::string& name, const std::string& vertexSrc, const std::string& fragmentSrc);
+		[[nodiscard]] static RawPtr<Shader> CreateShader(const std::string& name, const std::filesystem::path& filepath);
+		[[nodiscard]] static RawPtr<Shader> CreateShader(const std::filesystem::path& filepath);
 		[[nodiscard]] static RawPtr<VertexArray> CreateVertexArray();
 		[[nodiscard]] static RawPtr<Texture2D> CreateTexture2D(const std::string& path);
 
@@ -54,8 +55,8 @@ namespace Hazel
 		// ResourceFactory Implementation
 		[[nodiscard]] virtual RawPtr<VertexBuffer> CreateVertexBuffer_Impl(float* vertices, int32_t size) = 0;
 		[[nodiscard]] virtual RawPtr<IndexBuffer> CreateIndexBuffer_Impl(int32_t* indices, int32_t count) = 0;
-		[[nodiscard]] virtual RawPtr<Shader> CreateShader_Impl(const std::string& vertexSrc, const std::string& fragmentSrc) = 0;
-		[[nodiscard]] virtual RawPtr<Shader> CreateShader_Impl(const std::string& filepath) = 0;
+		[[nodiscard]] virtual RawPtr<Shader> CreateShader_Impl(const std::string& name, const std::string& vertexSrc, const std::string& fragmentSrc) = 0;
+		[[nodiscard]] virtual RawPtr<Shader> CreateShader_Impl(const std::string& name, const std::filesystem::path& filepath) = 0;
 		[[nodiscard]] virtual RawPtr<VertexArray> CreateVertexArray_Impl() = 0;
 		[[nodiscard]] virtual RawPtr<Texture2D> CreateTexture2D_Impl(const std::string& path) = 0;
 	private:

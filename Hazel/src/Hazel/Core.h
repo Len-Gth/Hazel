@@ -43,7 +43,7 @@
 	#define HZ_CORE_ASSERT(x, ...)
 #endif // HZ_ENABLE_ASSERT
 
-#define BIND_EVENT_FN(func) [this](auto& event) { \
+#define HZ_BIND_EVENT_FN(func) [this](auto& event) { \
     return this->func(event); \
 }
 

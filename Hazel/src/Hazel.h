@@ -14,6 +14,8 @@
 
 // --- Renderer ------
 #include "Hazel/Renderer/Renderer.h"
+#include "Hazel/Renderer/ShaderLibrary.h"
+#include "Hazel/OrtographicCameraController.h"
 // -------------------
 
 // --- Entry point ---
