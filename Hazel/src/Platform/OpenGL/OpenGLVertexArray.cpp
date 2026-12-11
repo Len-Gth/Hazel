@@ -1,7 +1,7 @@
-#include "hzpch.h"
-#include "OpenGLVertexArray.h"
+#include "hzpch.hpp"
+#include "OpenGLVertexArray.hpp"
 
-#include "Hazel/Adapters/GLShaderDataTypeAdapter.h"
+#include "Hazel/Adapters/GLShaderDataTypeAdapter.hpp"
 
 #include <glad/glad.h>
 

@@ -1,5 +1,5 @@
-#include "hzpch.h"
-#include "OrtographicCamera.h"
+#include "hzpch.hpp"
+#include "OrtographicCamera.hpp"
 
 #include <glm/gtc/matrix_transform.hpp>
 

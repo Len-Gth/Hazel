@@ -1,7 +1,7 @@
-#include "hzpch.h"
-#include "Renderer.h"
+#include "hzpch.hpp"
+#include "Renderer.hpp"
 
-#include "Platform/OpenGL/OpenGLRenderer.h"
+#include "Platform/OpenGL/OpenGLRenderer.hpp"
 
 namespace Hazel
 {
@@ -24,7 +24,7 @@ namespace Hazel
 		default:
 			HZ_CORE_ASSERT(false, "Unknown Renderer::API!");
 		}
-		s_Instance->Init_Impl(); // [NOTE]: This might be moved after calling Renderer::SetAPI in Sandbox
+		Renderer::Init(); // [NOTE]: This might be moved after calling Renderer::SetAPI in Sandbox
 	}
 
 	void Renderer::BeginScene(OrthographicCamera& camera)
@@ -35,6 +35,16 @@ namespace Hazel
 	void Renderer::EndScene()
 	{
 		// [TODO]:
+	}
+
+	void Renderer::Init()
+	{
+		s_Instance->Init_Impl();
+	}
+
+	void Renderer::OnWindowResize(uint32_t width, uint32_t height)
+	{
+		s_Instance->SetViewPort_Impl(0, 0, width, height);
 	}
 
 	void Renderer::SetClearColor(const glm::vec4& color)

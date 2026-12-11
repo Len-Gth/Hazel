@@ -1,8 +1,8 @@
-#include "hzpch.h"
-#include "ImGuiLayer.h"
+#include "hzpch.hpp"
+#include "ImGuiLayer.hpp"
 
-#include "Hazel/Application.h"
-#include "Hazel/Adapters/ImGuiKeyCodesAdapter.h"
+#include "Hazel/Core/Application.hpp"
+#include "Hazel/Adapters/ImGuiKeyCodesAdapter.hpp"
 
 #include <imgui.h>
 #include <backends/imgui_impl_opengl3.h>

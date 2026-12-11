@@ -2,17 +2,15 @@ workspace "Hazel"
 	architecture "x64"
 	startproject "Sandbox"
 	
-	configurations
-	{
+	configurations {
 		"Debug",
 		"Release",
 		"Dist"
 	}
 
-	flags
-	{
-		"MultiProcessorCompile"
-	}
+filter "action:vs*"
+    buildoptions { "/MP" }
+filter {}
 
 outputdir = "%{cfg.buildcfg}-%{cfg.system}-%{cfg.architecture}"
 
@@ -43,26 +41,19 @@ project "Hazel"
 	targetdir ("bin/" .. outputdir .. "/%{prj.name}")
 	objdir ("bin-int/" .. outputdir .. "/%{prj.name}")
 
-	pchheader "hzpch.h"
+	pchheader "hzpch.hpp"
 	pchsource "Hazel/src/hzpch.cpp"
 
-	files
-	{
-		"%{prj.name}/src/**.h",
-		"%{prj.name}/src/**.cpp",
-		"%{prj.name}/src/stb_image/**.h",
-		"%{prj.name}/src/stb_image/**.cpp",
-		"%{prj.name}/src/glm/glm/**.hpp",
-		"%{prj.name}/src/glm/glm/**.inl"
+	files {
+		"%{prj.name}/src/**.hpp",
+		"%{prj.name}/src/**.cpp"
 	}
 
-	defines
-	{
+	defines {
 		"_CRT_SECURE_NO_WARNINGS"
 	}
 
-	includedirs
-	{
+	includedirs {
 		"%{prj.name}/src",
 		"%{prj.name}/vendor/spdlog/include",
 		"%{IncludeDir.GLFW}",
@@ -72,8 +63,7 @@ project "Hazel"
 		"%{IncludeDir.stb_image}"
 	}
 
-	links
-	{
+	links {
 		"GLFW",
 		"Glad",
 		"ImGui",
@@ -83,8 +73,7 @@ project "Hazel"
 	filter "system:windows"
 		systemversion "latest"
 
-		defines
-		{
+		defines {
 			"HZ_PLATFORM_WINDOWS",
 			"HZ_BUILD_DLL",
 			"GLFW_INCLUDE_NONE"
@@ -116,30 +105,26 @@ project "Sandbox"
 	targetdir ("bin/" .. outputdir .. "/%{prj.name}")
 	objdir ("bin-int/" .. outputdir .. "/%{prj.name}")
 
-	files
-	{
+	files {
 		"%{prj.name}/src/**.h",
 		"%{prj.name}/src/**.cpp"
 	}
 
-	includedirs
-	{
+	includedirs {
 		"Hazel/vendor/spdlog/include",
 		"Hazel/src",
 		"Hazel/vendor",
 		"%{IncludeDir.glm}"
 	}
 
-	links
-	{
+	links {
 		"Hazel"
 	}
 
 	filter "system:windows"
 		systemversion "latest"
 
-		defines
-		{
+		defines {
 			"HZ_PLATFORM_WINDOWS",		
 		}
 

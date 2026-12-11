@@ -1,4 +1,4 @@
-#include <Hazel.h>
+#include <Hazel.hpp>
 
 #include <imgui/imgui.h>
 #include <glm/glm.hpp>

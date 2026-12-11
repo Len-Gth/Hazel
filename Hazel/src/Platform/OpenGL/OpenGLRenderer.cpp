@@ -1,10 +1,10 @@
-#include "hzpch.h"
-#include "OpenGLRenderer.h"
+#include "hzpch.hpp"
+#include "OpenGLRenderer.hpp"
 
-#include "OpenGLBuffer.h"
-#include "OpenGLShader.h"
-#include "OpenGLVertexArray.h"
-#include "OpenGLTexture.h"
+#include "Platform/OpenGL/OpenGLBuffer.hpp"
+#include "Platform/OpenGL/OpenGLShader.hpp"
+#include "Platform/OpenGL/OpenGLVertexArray.hpp"
+#include "Platform/OpenGL/OpenGLTexture.hpp"
 
 #include <glad/glad.h>
 
@@ -18,6 +18,11 @@ namespace Hazel
 	{
 		glEnable(GL_BLEND);
 		glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+	}
+
+	void OpenGLRenderer::SetViewPort_Impl(uint32_t x, uint32_t y, uint32_t width, uint32_t height)
+	{
+		glViewport(x, y, width, height);
 	}
 
 	void OpenGLRenderer::SetClearColor_Impl(const glm::vec4& color)

@@ -1,5 +1,5 @@
-#include "hzpch.h"
-#include "ShaderLibrary.h"
+#include "hzpch.hpp"
+#include "ShaderLibrary.hpp"
 
 namespace Hazel
 {

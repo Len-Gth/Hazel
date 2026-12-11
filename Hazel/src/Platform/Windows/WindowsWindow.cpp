@@ -1,12 +1,12 @@
-#include "hzpch.h"
-#include "WindowsWindow.h"
+#include "hzpch.hpp"
+#include "WindowsWindow.hpp"
 
-#include "Hazel/Events/ApplicationEvent.h"
-#include "Hazel/Events/MouseEvent.h"
-#include "Hazel/Events/KeyEvent.h"
-#include "Hazel/Adapters/GLFWKeyCodesAdapter.h"
+#include "Hazel/Adapters/GLFWKeyCodesAdapter.hpp"
+#include "Hazel/Events/ApplicationEvent.hpp"
+#include "Hazel/Events/MouseEvent.hpp"
+#include "Hazel/Events/KeyEvent.hpp"
 
-#include "Platform/OpenGL/OpenGLContext.h"
+#include "Platform/OpenGL/OpenGLContext.hpp"
 
 namespace Hazel
 {
@@ -150,6 +150,15 @@ namespace Hazel
 				WindowData& data = *static_cast<RawPtr<WindowData>>(glfwGetWindowUserPointer(window));
 
 				MouseMovedEvent event(static_cast<float>(xPos), static_cast<float>(yPos));
+				data.EventCallback(event);
+			}
+		);
+
+		glfwSetWindowIconifyCallback(m_Window, [](RawPtr<GLFWwindow> window, int iconified)
+			{
+				WindowData& data = *static_cast<RawPtr<WindowData>>(glfwGetWindowUserPointer(window));
+
+				WindowMinimizedEvent event(static_cast<bool>(iconified));
 				data.EventCallback(event);
 			}
 		);

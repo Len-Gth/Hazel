@@ -1,5 +1,5 @@
-#include "hzpch.h"
-#include "OpenGLTexture.h"
+#include "hzpch.hpp"
+#include "OpenGLTexture.hpp"
 
 #include <stb_image.cpp>
 

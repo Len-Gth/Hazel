@@ -1,7 +1,8 @@
-#include "hzpch.h"
-#include "WindowsInput.h"
+#include "hzpch.hpp"
+#include "WindowsInput.hpp"
 
-#include "Hazel/Application.h"
+#include "Hazel/Core/Application.hpp"
+
 #include <GLFW/glfw3.h>
 
 namespace Hazel

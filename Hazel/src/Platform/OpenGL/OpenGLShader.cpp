@@ -1,5 +1,5 @@
-#include "hzpch.h"
-#include "OpenGLShader.h"
+#include "hzpch.hpp"
+#include "OpenGLShader.hpp"
 
 #include <glad/glad.h>
 #include <glm/gtc/type_ptr.hpp>
