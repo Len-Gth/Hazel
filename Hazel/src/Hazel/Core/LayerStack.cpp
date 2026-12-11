@@ -5,7 +5,14 @@ namespace Hazel
 {
 	LayerStack::LayerStack() = default;
 
-	LayerStack::~LayerStack() = default;
+	LayerStack::~LayerStack()
+	{
+		for (auto& layer : m_Layers)
+		{
+			layer->OnDetach();
+			layer.reset();
+		}
+	}
 
 	void LayerStack::PushLayer(LayerPtr layer)
 	{

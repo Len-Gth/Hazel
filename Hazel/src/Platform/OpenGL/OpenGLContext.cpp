@@ -29,6 +29,17 @@ namespace Hazel
 				"\tRenderer: {1}\n"
 				"\tVersion:  {2}",
 				vendor, renderer, version);
+
+			HZ_CORE_ASSERT([]() -> bool
+				{
+					int versionMajor{};
+					int versionMinor{};
+					glGetIntegerv(GL_MAJOR_VERSION, &versionMajor);
+					glGetIntegerv(GL_MINOR_VERSION, &versionMinor);
+
+					return versionMajor > 4 || (versionMajor == 4 && versionMinor >= 5);
+				}(),
+				"Hazel requires at least OpenGL version 4.5");
 		}
 	}
 

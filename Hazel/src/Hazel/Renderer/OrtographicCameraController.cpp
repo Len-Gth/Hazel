@@ -14,15 +14,24 @@ namespace Hazel
 
 	void OrtographicCameraController::OnUpdate(Timestep ts)
 	{
+		glm::vec2 rotationAmount = {
+			cos(glm::radians(m_CameraRotation)) * m_CameraTranslationSpeed * ts *  m_ZoomLevel,
+			sin(glm::radians(m_CameraRotation)) * m_CameraTranslationSpeed * ts * m_ZoomLevel
+		};
+		glm::vec2 intensity{ 0.0f, 0.0f };
+
 		// Camera Position
 		if (Hazel::Input::IsKeyPressed(Hazel::HZ_KEY_A))
-			m_CameraPosition.x -= m_ZoomLevel * m_CameraTranslationSpeed * ts;
+			intensity.x -= 1;
 		if (Hazel::Input::IsKeyPressed(Hazel::HZ_KEY_D))
-			m_CameraPosition.x += m_ZoomLevel * m_CameraTranslationSpeed * ts;
+			intensity.x += 1;
 		if (Hazel::Input::IsKeyPressed(Hazel::HZ_KEY_S))
-			m_CameraPosition.y -= m_ZoomLevel * m_CameraTranslationSpeed * ts;
+			intensity.y -= 1;
 		if (Hazel::Input::IsKeyPressed(Hazel::HZ_KEY_W))
-			m_CameraPosition.y += m_ZoomLevel * m_CameraTranslationSpeed * ts;
+			intensity.y += 1;
+		m_CameraPosition.x += intensity.x * rotationAmount.x - intensity.y * rotationAmount.y;
+		m_CameraPosition.y += intensity.x * rotationAmount.y + intensity.y * rotationAmount.x;
+
 		// Camera Rotation
 		if (m_RotationEnabled)
 		{
