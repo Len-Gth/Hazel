@@ -68,13 +68,13 @@ namespace Hazel
 		s_Instance->DrawIndexed_Impl(vertexArray);
 	}
 
-	RawPtr<VertexBuffer> Renderer::CreateVertexBuffer(float* vertices, int32_t size)
+	Ref<VertexBuffer> Renderer::CreateVertexBuffer(float* vertices, int32_t size)
 	{
-		HZ_CORE_ASSERT(size >= 0);
-		return s_Instance->CreateVertexBuffer_Impl(vertices, size); 
+		HZ_CORE_ASSERT(size >= 0, "Error creating VertexBuffer!");
+		return Ref<VertexBuffer>(s_Instance->CreateVertexBuffer_Impl(vertices, size)); 
 	}
 
-	RawPtr<IndexBuffer> Renderer::CreateIndexBuffer(int32_t* indices, int32_t count)
+	Ref<IndexBuffer> Renderer::CreateIndexBuffer(int32_t* indices, int32_t count)
 	{
 		HZ_CORE_ASSERT(count >= 0 && [&]() -> bool
 			{
@@ -82,36 +82,36 @@ namespace Hazel
 					if (indices[i] < 0)
 						return false;
 				return true;
-			}());
-		return s_Instance->CreateIndexBuffer_Impl(indices, count);
+			}(), "Error creating IndexBuffer!");
+		return Ref<IndexBuffer>(s_Instance->CreateIndexBuffer_Impl(indices, count));
 	}
 
-	RawPtr<Shader> Renderer::CreateShader(const std::string& name, const std::string& vertexSrc, const std::string& fragmentSrc)
+	Ref<Shader> Renderer::CreateShader(const std::string& name, const std::string& vertexSrc, const std::string& fragmentSrc)
 	{
-		HZ_CORE_ASSERT(vertexSrc.size() && fragmentSrc.size());
-		return s_Instance->CreateShader_Impl(name, vertexSrc, fragmentSrc);
+		HZ_CORE_ASSERT(vertexSrc.size() && fragmentSrc.size(), "Error creating Shader!");
+		return Ref<Shader>(s_Instance->CreateShader_Impl(name, vertexSrc, fragmentSrc));
 	}
 
-	RawPtr<Shader> Hazel::Renderer::CreateShader(const std::string& name, const std::filesystem::path& filepath)
+	Ref<Shader> Hazel::Renderer::CreateShader(const std::string& name, const std::filesystem::path& filepath)
 	{
-		HZ_CORE_ASSERT(name.size() && not filepath.empty());
-		return s_Instance->CreateShader_Impl(name, filepath);
+		HZ_CORE_ASSERT(name.size() && not filepath.empty(), "Error creating Shader!");
+		return Ref<Shader>(s_Instance->CreateShader_Impl(name, filepath));
 	}
 
-	RawPtr<Shader> Hazel::Renderer::CreateShader(const std::filesystem::path& filepath)
+	Ref<Shader> Hazel::Renderer::CreateShader(const std::filesystem::path& filepath)
 	{
-		HZ_CORE_ASSERT(not filepath.empty());
-		return s_Instance->CreateShader_Impl(filepath.stem().string(), filepath);
+		HZ_CORE_ASSERT(not filepath.empty(), "Error creating Shader!");
+		return Ref<Shader>(s_Instance->CreateShader_Impl(filepath.stem().string(), filepath));
 	}
 
-	RawPtr<VertexArray> Renderer::CreateVertexArray()
+	Ref<VertexArray> Renderer::CreateVertexArray()
 	{
-		return s_Instance->CreateVertexArray_Impl();
+		return Ref<VertexArray>(s_Instance->CreateVertexArray_Impl());
 	}
 
-	RawPtr<Texture2D> Renderer::CreateTexture2D(const std::string& path)
+	Ref<Texture2D> Renderer::CreateTexture2D(const std::string& path)
 	{
-		HZ_CORE_ASSERT(path.size());
-		return s_Instance->CreateTexture2D_Impl(path);
+		HZ_CORE_ASSERT(path.size(), "Error creating Texture2D!");
+		return Ref<Texture2D>(s_Instance->CreateTexture2D_Impl(path));
 	}
 }

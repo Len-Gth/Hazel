@@ -1,4 +1,7 @@
 #include <Hazel.hpp>
+#include <Hazel/Core/EntryPoint.hpp>
+
+#include "Sandbox2D.hpp"
 
 #include <imgui/imgui.h>
 #include <glm/glm.hpp>
@@ -11,14 +14,12 @@ public:
 	ExampleLayer()
 		: Layer("Example")
 	{
-		Hazel::Renderer::SetAPI(Hazel::API::OpenGL);
-
 		//////////////////////////
 		// TRIANGLE CREATION /////
 		//////////////////////////
 		{
 			// Create Triangle VertexArray
-			m_TriangleVertexArray.reset(Hazel::Renderer::CreateVertexArray());
+			m_TriangleVertexArray = Hazel::Renderer::CreateVertexArray();
 			// Create Triangle VertexBuffer + BufferLayout
 			auto vertices = std::to_array<float>({
 				-0.5f, -0.5f, 0.0f, 0.8f, 0.2f, 0.8f, 1.0f,
@@ -98,7 +99,7 @@ public:
 		//////////////////////////
 		{
 			// Create Square VertexArray
-			m_SquareVertexArray.reset(Hazel::Renderer::CreateVertexArray());
+			m_SquareVertexArray = Hazel::Renderer::CreateVertexArray();
 			// Create Square VertexBuffer + BufferLayout
 			auto vertices = std::to_array<float>({
 				-0.5f, -0.5f, 0.0f,
@@ -173,7 +174,7 @@ public:
 		//////////////////////////
 		{
 			// Create Texture VertexArray
-			m_Texture2DVertexArray.reset(Hazel::Renderer::CreateVertexArray());
+			m_Texture2DVertexArray = Hazel::Renderer::CreateVertexArray();
 			// Create Texture2D VertexBuffer + BufferLayout
 			auto vertices = std::to_array<float>({
 				-0.5f, -0.5f, 0.0f, 0.0f, 0.0f,
@@ -210,8 +211,8 @@ public:
 	
 			auto texture2DShader = Hazel::Ref<Hazel::Shader>(Hazel::Renderer::CreateShader("assets/shaders/Texture.glsl"));
 
-			m_CheckerBoardTexture.reset(Hazel::Renderer::CreateTexture2D("assets/textures/Checkerboard.png"));
-			m_ChernoLogoTexture.reset(Hazel::Renderer::CreateTexture2D("assets/textures/ChernoLogo.png"));
+			m_CheckerBoardTexture = Hazel::Renderer::CreateTexture2D("assets/textures/Checkerboard.png");
+			m_ChernoLogoTexture = Hazel::Renderer::CreateTexture2D("assets/textures/ChernoLogo.png");
 
 			texture2DShader->Bind();
 			texture2DShader->UploadUniform<Hazel::ShaderDataType::Int>("u_Texture", 0);
@@ -219,23 +220,23 @@ public:
 		}
 	}
 
-	void OnUpdate(Hazel::Timestep timestep) override
+	void OnUpdate(Hazel::Timestep ts) override
 	{
 		//////////////////////////
 		// ONUPDATE //////////////
 		//////////////////////////
 
-		m_CameraController.OnUpdate(timestep);
+		m_CameraController.OnUpdate(ts);
 
 		// Square Position
 		if (Hazel::Input::IsKeyPressed(Hazel::HZ_KEY_LEFT))
-			m_SquarePosition.x -= m_SquareMovementSpeed* timestep;
+			m_SquarePosition.x -= m_SquareMovementSpeed* ts;
 		if (Hazel::Input::IsKeyPressed(Hazel::HZ_KEY_RIGHT))
-			m_SquarePosition.x += m_SquareMovementSpeed* timestep;
+			m_SquarePosition.x += m_SquareMovementSpeed* ts;
 		if (Hazel::Input::IsKeyPressed(Hazel::HZ_KEY_DOWN))
-			m_SquarePosition.y -= m_SquareMovementSpeed* timestep;
+			m_SquarePosition.y -= m_SquareMovementSpeed* ts;
 		if (Hazel::Input::IsKeyPressed(Hazel::HZ_KEY_UP))
-			m_SquarePosition.y += m_SquareMovementSpeed* timestep;
+			m_SquarePosition.y += m_SquareMovementSpeed* ts;
 
 		//////////////////////////
 		// ONRENDER //////////////
@@ -314,7 +315,8 @@ class Sandbox : public Hazel::Application
 public:
 	Sandbox() 
 	{
-		PushLayer(Hazel::LayerStack::MakeLayerPtr<ExampleLayer>());
+		Hazel::Renderer::SetAPI(Hazel::API::OpenGL);
+		PushLayer(Hazel::LayerStack::MakeLayerPtr<Sandbox2D>());
 	}
 
 	~Sandbox() = default;

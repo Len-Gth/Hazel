@@ -17,14 +17,14 @@ namespace Hazel
 
 	Ref<Shader> ShaderLibrary::Load(const std::string& filepath)
 	{
-		auto shader = Ref<Shader>(Renderer::CreateShader(filepath));
+		auto shader = Renderer::CreateShader(filepath);
 		Add(shader);
 		return shader;
 	}
 
 	Ref<Shader> ShaderLibrary::Load(const std::string& name, const std::string& filepath)
 	{
-		auto shader = Ref<Shader>(Renderer::CreateShader(filepath));
+		auto shader = Renderer::CreateShader(filepath);
 		Add(name, shader);
 		return shader;
 	}

@@ -15,7 +15,3 @@
 #include "Hazel/Renderer/ShaderLibrary.hpp"
 #include "Hazel/Renderer/OrtographicCameraController.hpp"
 // -------------------
-
-// --- Entry point ---
-#include "Hazel/Core/EntryPoint.hpp"
-// -------------------

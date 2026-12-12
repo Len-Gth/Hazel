@@ -38,13 +38,13 @@ namespace Hazel
 		static void Submit(const std::shared_ptr<Shader>& shader, const std::shared_ptr<VertexArray>& vertexArray, const glm::mat4& transform = glm::mat4(1.0f));
 
 		// ResourceFactory
-		[[nodiscard]] static RawPtr<VertexBuffer> CreateVertexBuffer(float* vertices, int32_t size);
-		[[nodiscard]] static RawPtr<IndexBuffer> CreateIndexBuffer(int32_t* indices, int32_t count);
-		[[nodiscard]] static RawPtr<Shader> CreateShader(const std::string& name, const std::string& vertexSrc, const std::string& fragmentSrc);
-		[[nodiscard]] static RawPtr<Shader> CreateShader(const std::string& name, const std::filesystem::path& filepath);
-		[[nodiscard]] static RawPtr<Shader> CreateShader(const std::filesystem::path& filepath);
-		[[nodiscard]] static RawPtr<VertexArray> CreateVertexArray();
-		[[nodiscard]] static RawPtr<Texture2D> CreateTexture2D(const std::string& path);
+		[[nodiscard]] static Ref<VertexBuffer> CreateVertexBuffer(float* vertices, int32_t size);
+		[[nodiscard]] static Ref<IndexBuffer> CreateIndexBuffer(int32_t* indices, int32_t count);
+		[[nodiscard]] static Ref<Shader> CreateShader(const std::string& name, const std::string& vertexSrc, const std::string& fragmentSrc);
+		[[nodiscard]] static Ref<Shader> CreateShader(const std::string& name, const std::filesystem::path& filepath);
+		[[nodiscard]] static Ref<Shader> CreateShader(const std::filesystem::path& filepath);
+		[[nodiscard]] static Ref<VertexArray> CreateVertexArray();
+		[[nodiscard]] static Ref<Texture2D> CreateTexture2D(const std::string& path);
 
 	private:
 		// RenderCommand Implementation

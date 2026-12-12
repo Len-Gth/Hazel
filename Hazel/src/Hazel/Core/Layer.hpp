@@ -14,7 +14,7 @@ namespace Hazel
 
 		inline virtual void OnAttach() {}
 		inline virtual void OnDetach() {}
-		inline virtual void OnUpdate(Timestep timestep) {}
+		inline virtual void OnUpdate(Timestep ts) {}
 		inline virtual void OnImGuiRender() {}
 		inline virtual void OnEvent(Event& e) {}
 
