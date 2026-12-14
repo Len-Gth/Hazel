@@ -36,9 +36,9 @@ void Sandbox2D::OnUpdate(Hazel::Timestep ts)
 
 	Hazel::Renderer2D::BeginScene(m_CameraController.GetCamera());
 
-	Hazel::Renderer2D::DrawQuad({ 0.0f, 0.0f, -0.1f }, { 10.0f, 10.0f }, 0.0f, m_CheckerBoardTexture);
-	Hazel::Renderer2D::DrawQuad({ -1.0f, 0.0f }, { 0.8f, 0.8f }, 45.0f, { 0.8f, 0.2f, 0.3f, 1.0f });
-	Hazel::Renderer2D::DrawQuad({ 0.5f, -0.5f }, { 0.5f, 0.75f }, 75.0f, m_SquareColor);
+	Hazel::Renderer2D::DrawQuad({ .position{ 0.0f, 0.0f, -0.1f }, .size{ 10.0f, 10.0f }, .color = { 0.8f, 0.9f, 1.0f, 1.0f }, .texture = m_CheckerBoardTexture, .texTilingFactor = 10.0f });
+	Hazel::Renderer2D::DrawQuad({ .position{ -1.0f, 0.0f, 0.0f }, .size{ 0.8f, 0.8f }, .rotation =  45.0f , .color{ 0.8f, 0.2f, 0.3f, 1.0f } });
+	Hazel::Renderer2D::DrawQuad({ .position{ 0.5f, -0.5f, 0.0f }, .size{ 0.5f, 0.75f }, .rotation = 75.0f, .color = m_SquareColor });
 
 	Hazel::Renderer2D::EndScene();
 }

@@ -83,13 +83,13 @@ namespace Hazel
 
 	Ref<IndexBuffer> Renderer::CreateIndexBuffer(RawArrRef<int32_t> indices, int32_t count)
 	{
-		HZ_CORE_ASSERT(count >= 0 && [&]() -> bool
+		HZ_CORE_ASSERT((count >= 0 && [indices, count]() -> bool
 			{
 				for (int i = 0; i < count; ++i)
 					if (indices[i] < 0)
 						return false;
 				return true;
-			}(), "Error creating IndexBuffer!");
+			}()), "Error creating IndexBuffer!");
 		return Ref<IndexBuffer>(s_Instance->CreateIndexBuffer_Impl(indices, count));
 	}
 
@@ -122,6 +122,11 @@ namespace Hazel
 	Ref<VertexArray> Renderer::CreateVertexArray()
 	{
 		return Ref<VertexArray>(s_Instance->CreateVertexArray_Impl());
+	}
+
+	Ref<Texture2D> Renderer::CreateTexture2D(uint32_t width, uint32_t height)
+	{
+		return Ref<Texture2D>(s_Instance->CreateTexture2D_Impl(width, height));
 	}
 
 	Ref<Texture2D> Hazel::Renderer::CreateTexture2D(const std::filesystem::path& filepath)
