@@ -45,7 +45,7 @@ namespace Hazel
 		[[nodiscard]] static Ref<Shader> CreateShader(const std::string& name, const std::filesystem::path& filepath);
 		[[nodiscard]] static Ref<Shader> CreateShader(const std::filesystem::path& filepath);
 		[[nodiscard]] static Ref<VertexArray> CreateVertexArray();
-		[[nodiscard]] static Ref<Texture2D> CreateTexture2D(const std::string& path);
+		[[nodiscard]] static Ref<Texture2D> CreateTexture2D(const std::filesystem::path& filepath);
 
 	private:
 		// RenderCommand Implementation
@@ -61,7 +61,7 @@ namespace Hazel
 		[[nodiscard]] virtual RawPtr<Shader> CreateShader_Impl(const std::string& name, const std::string& vertexSrc, const std::string& fragmentSrc) = 0;
 		[[nodiscard]] virtual RawPtr<Shader> CreateShader_Impl(const std::string& name, const std::filesystem::path& filepath) = 0;
 		[[nodiscard]] virtual RawPtr<VertexArray> CreateVertexArray_Impl() = 0;
-		[[nodiscard]] virtual RawPtr<Texture2D> CreateTexture2D_Impl(const std::string& path) = 0;
+		[[nodiscard]] virtual RawPtr<Texture2D> CreateTexture2D_Impl(const std::filesystem::path& filepath) = 0;
 	private:
 		struct SceneData
 		{

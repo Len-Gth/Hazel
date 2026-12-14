@@ -23,6 +23,6 @@ namespace Hazel
 		RawPtr<Shader> CreateShader_Impl(const std::string& name, const std::string& vertexSrc, const std::string& fragmentSrc) override;
 		RawPtr<Shader> CreateShader_Impl(const std::string& name, const std::filesystem::path& filepath) override;
 		RawPtr<VertexArray> CreateVertexArray_Impl() override;
-		RawPtr<Texture2D> CreateTexture2D_Impl(const std::string& path) override;
+		RawPtr<Texture2D> CreateTexture2D_Impl(const std::filesystem::path& filepath) override;
 	};
 }

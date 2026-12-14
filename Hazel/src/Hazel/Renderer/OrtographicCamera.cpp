@@ -20,7 +20,7 @@ namespace Hazel
 
 	void OrthographicCamera::SetRotation(float rotation)
 	{
-		m_RotationEnabled = rotation;
+		m_Rotation = rotation;
 		RecalculateViewMatrix();
 	}
 
@@ -34,7 +34,7 @@ namespace Hazel
 	{
 		glm::mat4 transform(1.0f);
 		transform = glm::translate(transform, m_Position);
-		transform = glm::rotate(transform, glm::radians(m_RotationEnabled), glm::vec3(0.0f, 0.0f, 1.0f));
+		transform = glm::rotate(transform, glm::radians(m_Rotation), glm::vec3(0.0f, 0.0f, 1.0f));
 
 		m_ViewMatrix = glm::inverse(transform);
 		m_ViewProjectionMatrix = m_ProjectionMatrix * m_ViewMatrix;

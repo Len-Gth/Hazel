@@ -7,13 +7,14 @@
 
 namespace Hazel
 {
-    OpenGLTexture2D::OpenGLTexture2D(const std::string& path)
-        : m_Path(path)
+    Hazel::OpenGLTexture2D::OpenGLTexture2D(const std::filesystem::path& filepath)
+        : m_Path(filepath)
     {
         int32_t width, height, channels;
         stbi_set_flip_vertically_on_load(1);
-        RawPtr<stbi_uc> data = stbi_load(path.c_str(), &width, &height, &channels, 0);
-        HZ_CORE_ASSERT(data, "Failed to load image with given path: " + path + ".");
+        const std::string pathStr = filepath.string();
+        RawPtr<stbi_uc> data = stbi_load(pathStr.c_str(), &width, &height, &channels, 0);
+        HZ_CORE_ASSERT(data, "Failed to load image with given filepath: " + pathStr + ".");
         m_Width = width;
         m_Height = height;
 
@@ -37,6 +38,9 @@ namespace Hazel
 
         glTextureParameteri(m_RendererID, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
         glTextureParameteri(m_RendererID, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+
+        glTextureParameteri(m_RendererID, GL_TEXTURE_WRAP_S, GL_REPEAT);
+        glTextureParameteri(m_RendererID, GL_TEXTURE_WRAP_T, GL_REPEAT);
 
         glTextureSubImage2D(m_RendererID, 0, 0, 0, m_Width, m_Height, dataFormat, GL_UNSIGNED_BYTE, data);
 

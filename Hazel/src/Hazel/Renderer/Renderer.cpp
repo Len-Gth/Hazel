@@ -101,13 +101,21 @@ namespace Hazel
 
 	Ref<Shader> Hazel::Renderer::CreateShader(const std::string& name, const std::filesystem::path& filepath)
 	{
-		HZ_CORE_ASSERT(name.size() && not filepath.empty(), "Error creating Shader!");
+		HZ_CORE_ASSERT(not name.empty() && [&filepath]() -> bool
+			{
+				std::error_code ec;
+				return std::filesystem::is_regular_file(filepath, ec) && not ec;
+			}(), "Error creating Shader!");
 		return Ref<Shader>(s_Instance->CreateShader_Impl(name, filepath));
 	}
 
 	Ref<Shader> Hazel::Renderer::CreateShader(const std::filesystem::path& filepath)
 	{
-		HZ_CORE_ASSERT(not filepath.empty(), "Error creating Shader!");
+		HZ_CORE_ASSERT([&filepath]() -> bool
+			{
+				std::error_code ec;
+				return std::filesystem::is_regular_file(filepath, ec) && not ec;
+			}(), "Error creating Shader!");
 		return Ref<Shader>(s_Instance->CreateShader_Impl(filepath.stem().string(), filepath));
 	}
 
@@ -116,9 +124,13 @@ namespace Hazel
 		return Ref<VertexArray>(s_Instance->CreateVertexArray_Impl());
 	}
 
-	Ref<Texture2D> Renderer::CreateTexture2D(const std::string& path)
+	Ref<Texture2D> Hazel::Renderer::CreateTexture2D(const std::filesystem::path& filepath)
 	{
-		HZ_CORE_ASSERT(path.size(), "Error creating Texture2D!");
-		return Ref<Texture2D>(s_Instance->CreateTexture2D_Impl(path));
+		HZ_CORE_ASSERT([&filepath]() -> bool 
+			{
+				std::error_code ec;
+				return std::filesystem::is_regular_file(filepath, ec) && not ec;
+			}(), "Error creating Texture2D!");
+		return Ref<Texture2D>(s_Instance->CreateTexture2D_Impl(filepath));
 	}
 }

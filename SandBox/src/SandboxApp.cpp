@@ -267,12 +267,12 @@ public:
 		// Draw Texture2D (CheckerBoard.png)
 		auto texture2DShader = m_ShaderLibrary.Get("Texture");
 		m_CheckerBoardTexture->Bind();
-		Hazel::Renderer::Submit(texture2DShader, m_Texture2DVertexArray, 
+		Hazel::Renderer::Submit(texture2DShader, m_Texture2DVertexArray,
 			glm::scale(glm::translate(glm::mat4(1.0f), glm::vec3(-1.0, -1.0, 0)), glm::vec3(1.5f))
 		);
 		// Draw Texture2D (ChernoLogo.png)
 		m_ChernoLogoTexture->Bind();
-		Hazel::Renderer::Submit(texture2DShader, m_Texture2DVertexArray, 
+		Hazel::Renderer::Submit(texture2DShader, m_Texture2DVertexArray,
 			glm::scale(glm::translate(glm::mat4(1.0f), glm::vec3(-1.0, -1.0, 0)), glm::vec3(1.5f))
 		);
 
@@ -316,7 +316,8 @@ public:
 	Sandbox() 
 	{
 		Hazel::Renderer::SetAPI(Hazel::API::OpenGL);
-		PushLayer(Hazel::LayerStack::MakeLayerPtr<Sandbox2D>());
+		//PushLayer(Hazel::LayerStack::MakeLayer<ExampleLayer>());
+		PushLayer(Hazel::LayerStack::MakeLayer<Sandbox2D>());
 	}
 
 	~Sandbox() = default;

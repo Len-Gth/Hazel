@@ -69,8 +69,8 @@ namespace Hazel
 		return MakeRawPtr<OpenGLVertexArray>();
 	}
 
-	RawPtr<Texture2D> OpenGLRenderer::CreateTexture2D_Impl(const std::string& path)
+	RawPtr<Texture2D> Hazel::OpenGLRenderer::CreateTexture2D_Impl(const std::filesystem::path& filepath)
 	{
-		return MakeRawPtr<OpenGLTexture2D>(path);
+		return MakeRawPtr<OpenGLTexture2D>(filepath);
 	}
 }

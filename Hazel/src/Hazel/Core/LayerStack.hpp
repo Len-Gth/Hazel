@@ -17,7 +17,7 @@ namespace Hazel
 		using ConstIterator = LayersType::const_iterator;
 
 		template <typename Derived, typename... ArgsType>
-		inline static constexpr auto MakeLayerPtr(ArgsType&&... args)
+		inline static constexpr auto MakeLayer(ArgsType&&... args)
 		{
 			return MakeScope<Derived>(std::forward<ArgsType>(args)...);
 		}
