@@ -58,7 +58,7 @@ namespace Hazel
 				ToOpenGLBaseType(element.Type),
 				element.Normalized ? GL_TRUE : GL_FALSE,
 				layout.GetStride(),
-				reinterpret_cast<const void*>(static_cast<uintptr_t>(element.Offset))
+				reinterpret_cast<const void*>(element.Offset)
 			);
 			++m_VertexBufferIndex;
 		}

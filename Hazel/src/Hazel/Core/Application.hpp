@@ -32,8 +32,8 @@ namespace Hazel
 		bool OnWindowMinimized(WindowMinimizedEvent& e);
 
 	private:
-		LayerStack m_LayerStack{};
 		Scope<Window> m_Window{};
+		LayerStack m_LayerStack{};
 		RawPtr<ImGuiLayer> m_ImGuiLayer; // [TODO]: Make this smart pointer or &reference.
 		bool m_Running = true;
 		bool m_Minimized = false;
