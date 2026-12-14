@@ -12,6 +12,7 @@
 
 // --- Renderer ------
 #include "Hazel/Renderer/Renderer.hpp"
+#include "Hazel/Renderer/Renderer2D.hpp"
 #include "Hazel/Renderer/ShaderLibrary.hpp"
 #include "Hazel/Renderer/OrtographicCameraController.hpp"
 // -------------------

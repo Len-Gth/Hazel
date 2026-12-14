@@ -11,32 +11,7 @@ Sandbox2D::Sandbox2D()
 
 void Sandbox2D::OnAttach()
 {
-	m_SquareVA = Hazel::Renderer::CreateVertexArray();
-
-	auto squareVertices = std::to_array<float>({
-		-0.5f, -0.5f, 0.0f,
-		 0.5f, -0.5f, 0.0f,
-		 0.5f,  0.5f, 0.0f,
-		-0.5f,  0.5f, 0.0f
-	});
-
-	Hazel::Ref<Hazel::VertexBuffer> squareVB = Hazel::Renderer::CreateVertexBuffer(
-		squareVertices.data(), 
-		static_cast<int32_t>(sizeof(squareVertices))
-	);
-	squareVB->SetLayout({
-		{ Hazel::ShaderDataType::Float3, "a_Position" }
-	});
-	m_SquareVA->AddVertexBuffer(squareVB);
-
-	auto squareIndices = std::to_array<int32_t>({ 0, 1, 2, 2, 3, 0 });
-	Hazel::Ref<Hazel::IndexBuffer> squareIB = Hazel::Renderer::CreateIndexBuffer(
-		squareIndices.data(),
-		static_cast<int32_t>(squareIndices.size())
-	);
-	m_SquareVA->SetIndexBuffer(squareIB);
-
-	m_FlatColorShader = Hazel::Renderer::CreateShader("assets/shaders/FlatColor.glsl");
+	
 }
 
 void Sandbox2D::OnDetach()
@@ -59,13 +34,12 @@ void Sandbox2D::OnUpdate(Hazel::Timestep ts)
 	Hazel::Renderer::SetClearColor({ 0.1f, 0.1f, 0.1f, 1 });
 	Hazel::Renderer::Clear();
 
-	Hazel::Renderer::BeginScene(m_CameraController.GetCamera());
+	Hazel::Renderer2D::BeginScene(m_CameraController.GetCamera());
 
-	m_FlatColorShader->Bind();
-	m_FlatColorShader->UploadUniform<Hazel::ShaderDataType::Float4>("u_Color", m_SquareColor);
-	Hazel::Renderer::Submit(m_FlatColorShader, m_SquareVA);
+	Hazel::Renderer2D::DrawQuad({ 0.0f, 0.0f }, { 1.0f, 1.0f }, { 0.2f, 0.3f, 0.8f, 1.0f }); // Blue
+	Hazel::Renderer2D::DrawQuad({ -0.5f, -0.5f }, { 1.0f, 1.0f }, m_SquareColor);
 
-	Hazel::Renderer::EndScene();
+	Hazel::Renderer2D::EndScene();
 }
 
 void Sandbox2D::OnImGuiRender()

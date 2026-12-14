@@ -35,11 +35,12 @@ namespace Hazel
 		static void OnWindowResize(uint32_t width, uint32_t height);
 		static void SetClearColor(const glm::vec4& color);
 		static void Clear();
-		static void Submit(const std::shared_ptr<Shader>& shader, const std::shared_ptr<VertexArray>& vertexArray, const glm::mat4& transform = glm::mat4(1.0f));
+		static void Submit(const Ref<Shader>& shader, const Ref<VertexArray>& vertexArray, const glm::mat4& transform = glm::mat4(1.0f));
+		static void DrawIndexed(const Ref<VertexArray>& vertexArray);
 
 		// ResourceFactory
-		[[nodiscard]] static Ref<VertexBuffer> CreateVertexBuffer(float* vertices, int32_t size);
-		[[nodiscard]] static Ref<IndexBuffer> CreateIndexBuffer(int32_t* indices, int32_t count);
+		[[nodiscard]] static Ref<VertexBuffer> CreateVertexBuffer(RawArrRef<float> vertices, int32_t size);
+		[[nodiscard]] static Ref<IndexBuffer> CreateIndexBuffer(RawArrRef<int32_t> indices, int32_t count);
 		[[nodiscard]] static Ref<Shader> CreateShader(const std::string& name, const std::string& vertexSrc, const std::string& fragmentSrc);
 		[[nodiscard]] static Ref<Shader> CreateShader(const std::string& name, const std::filesystem::path& filepath);
 		[[nodiscard]] static Ref<Shader> CreateShader(const std::filesystem::path& filepath);
@@ -52,11 +53,11 @@ namespace Hazel
 		virtual void SetViewPort_Impl(uint32_t x, uint32_t y, uint32_t width, uint32_t height) = 0;
 		virtual void SetClearColor_Impl(const glm::vec4& color) = 0;
 		virtual void Clear_Impl() = 0;
-		virtual void DrawIndexed_Impl(const std::shared_ptr<VertexArray>& vertexArray) = 0;
+		virtual void DrawIndexed_Impl(const Ref<VertexArray>& vertexArray) = 0;
 
 		// ResourceFactory Implementation
-		[[nodiscard]] virtual RawPtr<VertexBuffer> CreateVertexBuffer_Impl(float* vertices, int32_t size) = 0;
-		[[nodiscard]] virtual RawPtr<IndexBuffer> CreateIndexBuffer_Impl(int32_t* indices, int32_t count) = 0;
+		[[nodiscard]] virtual RawPtr<VertexBuffer> CreateVertexBuffer_Impl(RawArrRef<float> vertices, int32_t size) = 0;
+		[[nodiscard]] virtual RawPtr<IndexBuffer> CreateIndexBuffer_Impl(RawArrRef<int32_t> indices, int32_t count) = 0;
 		[[nodiscard]] virtual RawPtr<Shader> CreateShader_Impl(const std::string& name, const std::string& vertexSrc, const std::string& fragmentSrc) = 0;
 		[[nodiscard]] virtual RawPtr<Shader> CreateShader_Impl(const std::string& name, const std::filesystem::path& filepath) = 0;
 		[[nodiscard]] virtual RawPtr<VertexArray> CreateVertexArray_Impl() = 0;
