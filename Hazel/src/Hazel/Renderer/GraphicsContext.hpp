@@ -4,7 +4,7 @@
 
 namespace Hazel
 {
-	class HAZEL_API GraphicsContext
+	class GraphicsContext
 	{
 	public:
 		inline GraphicsContext() = default;

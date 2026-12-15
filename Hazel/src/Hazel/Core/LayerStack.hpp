@@ -7,7 +7,7 @@
 
 namespace Hazel
 {
-	class HAZEL_API LayerStack
+	class LayerStack
 	{
 	public:
 		// [NOTE]: Tried this implementation with unique_ptr for curiosity. Might have to change them to shared_ptr eventaully.

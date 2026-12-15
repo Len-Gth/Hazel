@@ -2,6 +2,7 @@
 
 #include "Hazel/Core/Log.hpp"
 
+#include <ios>
 #include <iostream>
 #include <memory>
 #include <utility>

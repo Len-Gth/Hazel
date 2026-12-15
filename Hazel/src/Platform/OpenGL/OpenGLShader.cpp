@@ -19,21 +19,28 @@ namespace Hazel
 
 	static std::string ReadFile(const std::filesystem::path& filepath)
 	{
-		std::string result;
-		std::ifstream in(filepath, std::ios::in | std::ios::binary);
-		if (in)
+		std::ifstream in(filepath, std::ios::binary);
+		if (not in)
 		{
-			in.seekg(0, std::ios::end);
-			result.resize(in.tellg());
-			in.seekg(0, std::ios::beg);
-			in.read(&result[0], result.size());
-			in.close();
-		}
-		else
-		{
-			HZ_CORE_ERROR("Could not open file \"{0}\"", filepath.string());
+			HZ_CORE_ERROR("Coult not open file \"{0}\"", filepath.generic_string());
+			return {};
 		}
 
+		in.seekg(0, std::ios::end);
+		const std::streamsize size = in.tellg();
+		if (size < 0)
+		{
+			HZ_CORE_ERROR("Could not determine size of file \"{0}\"", filepath.generic_string());
+			return {};
+		}
+
+		std::string result(static_cast<size_t>(size), '\0');
+		in.seekg(0, std::ios::beg);
+		if (not in.read(result.data(), size))
+		{
+			HZ_CORE_ERROR("Could not read from file \"{0}\"", filepath.generic_string());
+			return {};
+		}
 		return result;
 	}
 

@@ -4,7 +4,7 @@
 
 namespace Hazel 
 {
-	class HAZEL_API WindowResizeEvent : public Event 
+	class WindowResizeEvent : public Event 
 	{
 	public:
 		WindowResizeEvent(int width, int height)
@@ -30,7 +30,7 @@ namespace Hazel
 		int m_Height;
 	};
 
-	class HAZEL_API WindowCloseEvent : public Event 
+	class WindowCloseEvent : public Event 
 	{
 	public:
 		WindowCloseEvent() = default; // [TODO]: To be implemented
@@ -40,7 +40,7 @@ namespace Hazel
 		EVENT_CLASS_CATEGORY(EventCategoryApplication)
 	};
 
-	class HAZEL_API WindowMinimizedEvent : public Event
+	class WindowMinimizedEvent : public Event
 	{
 	public:
 		WindowMinimizedEvent(bool minimized)
@@ -64,7 +64,7 @@ namespace Hazel
 		bool m_Minimized;
 	};
 
-	class HAZEL_API AppTickEvent : public Event {
+	class AppTickEvent : public Event {
 	public:
 		AppTickEvent() = default; // [TODO]: To be implemented
 		~AppTickEvent() override = default;
@@ -73,7 +73,7 @@ namespace Hazel
 		EVENT_CLASS_CATEGORY(EventCategoryApplication)
 	};
 
-	class HAZEL_API AppUpdateEvent : public Event {
+	class AppUpdateEvent : public Event {
 	public:
 		AppUpdateEvent() = default; // [TODO]: To be implemented
 		~AppUpdateEvent() override = default; 
@@ -82,7 +82,7 @@ namespace Hazel
 		EVENT_CLASS_CATEGORY(EventCategoryApplication)
 	};
 
-	class HAZEL_API AppRenderEvent : public Event {
+	class AppRenderEvent : public Event {
 	public:
 		AppRenderEvent() = default; // [TODO]: To be implemented
 		~AppRenderEvent() override = default;

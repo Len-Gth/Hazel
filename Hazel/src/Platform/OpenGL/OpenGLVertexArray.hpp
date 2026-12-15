@@ -5,7 +5,7 @@
 
 namespace Hazel
 {
-	class HAZEL_API OpenGLVertexArray : public VertexArray
+	class OpenGLVertexArray : public VertexArray
 	{
 	public:
 		OpenGLVertexArray();

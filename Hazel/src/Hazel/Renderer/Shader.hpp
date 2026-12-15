@@ -8,7 +8,7 @@
 
 namespace Hazel
 {
-	class HAZEL_API Shader
+	class Shader
 	{
 	public:
 		inline virtual ~Shader() = default;

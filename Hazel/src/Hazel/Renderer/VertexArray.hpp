@@ -8,7 +8,7 @@
 
 namespace Hazel
 {
-	class HAZEL_API VertexArray
+	class VertexArray
 	{
 	public:
 		virtual ~VertexArray() = default;

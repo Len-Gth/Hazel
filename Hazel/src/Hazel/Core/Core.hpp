@@ -40,19 +40,6 @@
 	#error "Unknown platform!"
 #endif 
 
-// DLL SUPPORT
-#ifdef HZ_PLATFORM_WINDOWS
-	#if HZ_DYNAMIC_LINK
-		#ifdef HZ_BUILD_DLL
-			#define HAZEL_API __declspec(dllexport)
-		#else
-			#define HAZEL_API __declspec(dllimport)
-		#endif // HZ_BUILD_DLL
-	#else
-		#define HAZEL_API
-	#endif
-#endif // HZ_PLATFORM_WINDOWS
-
 #ifdef HZ_DEBUG
 	#define HZ_ENABLE_ASSERT
 #endif // HZ_DEBUG
