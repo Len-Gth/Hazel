@@ -24,14 +24,14 @@ void Sandbox2D::OnDetach()
 
 void Sandbox2D::OnUpdate(Hazel::Timestep ts)
 {
-	PROFILE_SCOPE("Sandbox2D::OnUpdate");
+	HZ_PROFILE_FUNCTION();
 
 	//////////////////////////
 	// ONUPDATE //////////////
 	//////////////////////////
 
 	{
-		PROFILE_SCOPE("CameraController::OnUpdate");
+		HZ_PROFILE_SCOPE("CameraController::OnUpdate");
 		m_CameraController.OnUpdate(ts);
 	}
 
@@ -40,14 +40,14 @@ void Sandbox2D::OnUpdate(Hazel::Timestep ts)
 	//////////////////////////
 
 	{
-		PROFILE_SCOPE("Renderer Prep");
+		HZ_PROFILE_SCOPE("Renderer Prep");
 
 		Hazel::Renderer::SetClearColor({ 0.1f, 0.1f, 0.1f, 1 });
 		Hazel::Renderer::Clear();
 	}
 
 	{
-		PROFILE_SCOPE("Renderer Draw");
+		HZ_PROFILE_SCOPE("Renderer Draw");
 
 		Hazel::Renderer2D::BeginScene(m_CameraController.GetCamera());
 		Hazel::Renderer2D::DrawQuad({ .position{ -1.0f, 0.0f, 0.0f }, .size{ 0.8f, 0.8f }, .rotation =  45.0f , .color{ 0.8f, 0.2f, 0.3f, 1.0f } });
@@ -61,14 +61,7 @@ void Sandbox2D::OnImGuiRender()
 {
 	ImGui::Begin("Settings");
 	ImGui::ColorEdit4("Rectangle Color", glm::value_ptr(m_RectangleColor));
-
-	for (auto& result : m_ProfileResults | std::views::reverse)
-	{
-		ImGui::TextUnformatted(std::format("{:.3f}ms {}", result.Time, result.Name).c_str());
-	}
 	ImGui::End();
-
-	m_ProfileResults.clear();
 }
 
 void Sandbox2D::OnEvent(Hazel::Event& e)

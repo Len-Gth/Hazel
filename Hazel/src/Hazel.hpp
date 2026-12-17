@@ -10,6 +10,8 @@
 
 #include "Hazel/ImGui/ImGuiLayer.hpp"
 
+#include "Hazel/Debug/Instrumentor.hpp"
+
 // --- Renderer ------
 #include "Hazel/Renderer/Renderer.hpp"
 #include "Hazel/Renderer/Renderer2D.hpp"

@@ -1,7 +1,5 @@
 #pragma once
 
-#include "Hazel/Core/Log.hpp"
-
 #include <ios>
 #include <iostream>
 #include <memory>
@@ -20,6 +18,9 @@
 #include <array>
 #include <unordered_map>
 #include <unordered_set>
+
+#include "Hazel/Core/Log.hpp"
+#include "Hazel/Debug/Instrumentor.hpp"
 
 #ifdef HZ_PLATFORM_WINDOWS
 	#include <Windows.h>

@@ -1,4 +1,5 @@
 #pragma once
+#include "Hazel/Core/CoreConfig.hpp"
 
 #include <memory>
 
@@ -40,12 +41,16 @@
 	#error "Unknown platform!"
 #endif 
 
-#ifdef HZ_DEBUG
-	#define HZ_ENABLE_ASSERT
-#endif // HZ_DEBUG
+#if HZ_ENABLE_ASSERT == 1
+	#ifdef HZ_DEBUG
+		#define HZ_ENABLE_ASSERT 1
+	#else
+		#define HZ_ENABLE_ASSERT 0
+	#endif // HZ_DEBUG
+#endif
 
 
-#ifdef HZ_ENABLE_ASSERT
+#if HZ_ENABLE_ASSERT >= 1
 	#define	HZ_ASSERT(x, ...) \
 	do{\
 		if(not (x))\
@@ -70,6 +75,9 @@
 #define HZ_BIND_EVENT_FN(func) [this](auto& event) { \
     return this->func(event); \
 }
+
+#define HZ_CONCAT_IMPL(a, b) a##b
+#define HZ_CONCAT(a, b) HZ_CONCAT_IMPL(a, b)
 
 #define BIT(x) (1 << x)
 
