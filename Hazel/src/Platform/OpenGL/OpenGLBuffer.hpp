@@ -7,7 +7,7 @@ namespace Hazel
 	class OpenGLVertexBuffer : public VertexBuffer 
 	{
 	public:
-		OpenGLVertexBuffer(RawArrRef<float> vertices, int32_t size);
+		OpenGLVertexBuffer(RawArrPtr<float> vertices, int32_t size);
 		~OpenGLVertexBuffer() override;
 		OpenGLVertexBuffer(const OpenGLVertexBuffer&) = delete;
 		OpenGLVertexBuffer(OpenGLVertexBuffer&& other) noexcept;
@@ -29,7 +29,7 @@ namespace Hazel
 	class OpenGLIndexBuffer : public IndexBuffer
 	{
 	public:
-		OpenGLIndexBuffer(RawArrRef<int32_t> indices, int32_t count);
+		OpenGLIndexBuffer(RawArrPtr<int32_t> indices, int32_t count);
 		~OpenGLIndexBuffer() override;
 		OpenGLIndexBuffer(const OpenGLIndexBuffer&) = delete;
 		OpenGLIndexBuffer(OpenGLIndexBuffer&& other) noexcept;

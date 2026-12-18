@@ -16,6 +16,8 @@ namespace Hazel
 
 	void OpenGLRenderer::Init_Impl()
 	{
+		HZ_PROFILE_FUNCTION();
+
 		glEnable(GL_BLEND);
 		glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 
@@ -46,12 +48,12 @@ namespace Hazel
 	// ResourceFactory ///////
 	//////////////////////////
 
-	RawPtr<VertexBuffer> OpenGLRenderer::CreateVertexBuffer_Impl(RawArrRef<float> vertices, int32_t size)
+	RawPtr<VertexBuffer> OpenGLRenderer::CreateVertexBuffer_Impl(RawArrPtr<float> vertices, int32_t size)
 	{
 		return MakeRawPtr<OpenGLVertexBuffer>(vertices, size);
 	}
 
-	RawPtr<IndexBuffer> OpenGLRenderer::CreateIndexBuffer_Impl(RawArrRef<int32_t> indices, int32_t count)
+	RawPtr<IndexBuffer> OpenGLRenderer::CreateIndexBuffer_Impl(RawArrPtr<int32_t> indices, int32_t count)
 	{
 		return MakeRawPtr<OpenGLIndexBuffer>(indices, count);
 	}

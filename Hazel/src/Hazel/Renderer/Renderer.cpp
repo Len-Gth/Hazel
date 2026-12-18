@@ -2,6 +2,7 @@
 #include "Renderer.hpp"
 
 #include "Hazel/Renderer/Renderer2D.hpp"
+#include "Hazel/Debug/Instrumentor.hpp"
 #include "Platform/OpenGL/OpenGLRenderer.hpp"
 
 namespace Hazel
@@ -40,6 +41,8 @@ namespace Hazel
 
 	void Renderer::Init()
 	{
+		HZ_PROFILE_FUNCTION();
+
 		s_Instance->Init_Impl();
 		Renderer2D::Init();
 	}
@@ -80,13 +83,13 @@ namespace Hazel
 		return s_Instance->DrawIndexed_Impl(vertexArray);
 	}
 
-	Ref<VertexBuffer> Renderer::CreateVertexBuffer(RawArrRef<float> vertices, int32_t size)
+	Ref<VertexBuffer> Renderer::CreateVertexBuffer(RawArrPtr<float> vertices, int32_t size)
 	{
 		HZ_CORE_ASSERT(size >= 0, "Error creating VertexBuffer!");
 		return Ref<VertexBuffer>(s_Instance->CreateVertexBuffer_Impl(vertices, size)); 
 	}
 
-	Ref<IndexBuffer> Renderer::CreateIndexBuffer(RawArrRef<int32_t> indices, int32_t count)
+	Ref<IndexBuffer> Renderer::CreateIndexBuffer(RawArrPtr<int32_t> indices, int32_t count)
 	{
 		HZ_CORE_ASSERT((count >= 0 && [indices, count]() -> bool
 			{

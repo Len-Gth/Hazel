@@ -40,8 +40,8 @@ namespace Hazel
 		static void DrawIndexed(const Ref<VertexArray>& vertexArray);
 
 		// ResourceFactory
-		[[nodiscard]] static Ref<VertexBuffer> CreateVertexBuffer(RawArrRef<float> vertices, int32_t size);
-		[[nodiscard]] static Ref<IndexBuffer> CreateIndexBuffer(RawArrRef<int32_t> indices, int32_t count);
+		[[nodiscard]] static Ref<VertexBuffer> CreateVertexBuffer(RawArrPtr<float> vertices, int32_t size);
+		[[nodiscard]] static Ref<IndexBuffer> CreateIndexBuffer(RawArrPtr<int32_t> indices, int32_t count);
 		[[nodiscard]] static Ref<Shader> CreateShader(const std::string& name, const std::string& vertexSrc, const std::string& fragmentSrc);
 		[[nodiscard]] static Ref<Shader> CreateShader(const std::string& name, const std::filesystem::path& filepath);
 		[[nodiscard]] static Ref<Shader> CreateShader(const std::filesystem::path& filepath);
@@ -58,8 +58,8 @@ namespace Hazel
 		virtual void DrawIndexed_Impl(const Ref<VertexArray>& vertexArray) = 0;
 
 		// ResourceFactory Implementation
-		[[nodiscard]] virtual RawPtr<VertexBuffer> CreateVertexBuffer_Impl(RawArrRef<float> vertices, int32_t size) = 0;
-		[[nodiscard]] virtual RawPtr<IndexBuffer> CreateIndexBuffer_Impl(RawArrRef<int32_t> indices, int32_t count) = 0;
+		[[nodiscard]] virtual RawPtr<VertexBuffer> CreateVertexBuffer_Impl(RawArrPtr<float> vertices, int32_t size) = 0;
+		[[nodiscard]] virtual RawPtr<IndexBuffer> CreateIndexBuffer_Impl(RawArrPtr<int32_t> indices, int32_t count) = 0;
 		[[nodiscard]] virtual RawPtr<Shader> CreateShader_Impl(const std::string& name, const std::string& vertexSrc, const std::string& fragmentSrc) = 0;
 		[[nodiscard]] virtual RawPtr<Shader> CreateShader_Impl(const std::string& name, const std::filesystem::path& filepath) = 0;
 		[[nodiscard]] virtual RawPtr<VertexArray> CreateVertexArray_Impl() = 0;

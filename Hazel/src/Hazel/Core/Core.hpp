@@ -93,7 +93,7 @@ namespace Hazel
 	using RawPtr = T*;
 
 	template <typename T>
-	using RawArrRef = T*;
+	using RawArrPtr = T*;
 
 	template <typename T, typename... ArgsType>
 	[[nodiscard]] auto MakeScope(ArgsType&&... args)

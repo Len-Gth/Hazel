@@ -19,6 +19,8 @@ namespace Hazel
 
 	static std::string ReadFile(const std::filesystem::path& filepath)
 	{
+		HZ_PROFILE_FUNCTION();
+
 		std::ifstream in(filepath, std::ios::binary);
 		if (not in)
 		{
@@ -44,8 +46,10 @@ namespace Hazel
 		return result;
 	}
 
-	std::unordered_map<GLenum, std::string_view> Preprocess(const std::string& source)
+	static std::unordered_map<GLenum, std::string_view> Preprocess(const std::string& source)
 	{
+		HZ_PROFILE_FUNCTION();
+
 		static const std::regex r(
 			"#type (.*)(?:\\n|\\r)((?:(?!#type )(?:.|\\n|\\r))*)"
 		);
@@ -95,6 +99,8 @@ namespace Hazel
 	Hazel::OpenGLShader::OpenGLShader(const std::string& name, const std::string& vertexSrc, const std::string& fragmentSrc)
 		: m_Name(name)
 	{
+		HZ_PROFILE_FUNCTION();
+
 		std::unordered_map<GLenum, std::string_view> shaderSources;
 		shaderSources[GL_VERTEX_SHADER] = vertexSrc;
 		shaderSources[GL_FRAGMENT_SHADER] = fragmentSrc;
@@ -104,12 +110,16 @@ namespace Hazel
 	Hazel::OpenGLShader::OpenGLShader(const std::string& name, const std::filesystem::path& filepath)
 		: m_Name(name)
 	{
+		HZ_PROFILE_FUNCTION();
+
 		std::string source = ReadFile(filepath);
 		Compile(Preprocess(source));
 	}
 
 	OpenGLShader::~OpenGLShader()
 	{
+		HZ_PROFILE_FUNCTION();
+
 		glDeleteProgram(m_RendererID);
 	}
 
@@ -130,11 +140,15 @@ namespace Hazel
 
 	void OpenGLShader::Bind() const
 	{
+		HZ_PROFILE_FUNCTION();
+
 		glUseProgram(m_RendererID);
 	}
 
 	void OpenGLShader::Unbind() const
 	{
+		HZ_PROFILE_FUNCTION();
+
 		glUseProgram(0);
 	}
 
@@ -187,6 +201,8 @@ namespace Hazel
 
 	void Hazel::OpenGLShader::Compile(const std::unordered_map<GLenum, std::string_view>& shaderSources)
 	{
+		HZ_PROFILE_FUNCTION();
+
 		GLuint program = glCreateProgram();
 		std::vector<GLuint> glShaderIDs;
 		glShaderIDs.reserve(shaderSources.size());
@@ -194,7 +210,7 @@ namespace Hazel
 		{
 			GLuint shader = glCreateShader(type);
 
-			RawArrRef<const GLchar> sourceCStr = source.data();
+			RawArrPtr<const GLchar> sourceCStr = source.data();
 			GLint sourceLength = static_cast<GLint>(source.size());
 
 			glShaderSource(shader, 1, &sourceCStr, &sourceLength);

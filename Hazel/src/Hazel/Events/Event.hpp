@@ -29,7 +29,7 @@ namespace Hazel
 	#define EVENT_CLASS_TYPE(type) \
 		inline static constexpr EventType GetStaticType() { return EventType::type; } \
 		virtual EventType GetEventType() const override { return GetStaticType(); } \
-		virtual RawArrRef<const char> GetName() const override { return #type; }
+		virtual RawArrPtr<const char> GetName() const override { return #type; }
 
 	#define EVENT_CLASS_CATEGORY(category) \
 		virtual int GetCategoryFlags() const override { return category; }
@@ -42,7 +42,7 @@ namespace Hazel
 		virtual ~Event() = default;
 
 		virtual EventType GetEventType() const = 0;
-		virtual RawArrRef<const char> GetName() const = 0;
+		virtual RawArrPtr<const char> GetName() const = 0;
 		virtual int GetCategoryFlags() const = 0;
 		virtual std::string ToString() const { return GetName(); }
 

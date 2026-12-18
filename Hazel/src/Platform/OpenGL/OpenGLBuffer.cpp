@@ -9,8 +9,10 @@ namespace Hazel
 	// OpenGLVertexBuffer ////////
 	//////////////////////////////
 
-	Hazel::OpenGLVertexBuffer::OpenGLVertexBuffer(RawArrRef<float> vertices, int32_t size)
+	Hazel::OpenGLVertexBuffer::OpenGLVertexBuffer(RawArrPtr<float> vertices, int32_t size)
 	{
+		HZ_PROFILE_FUNCTION();
+
 		glCreateBuffers(1, &m_RendererID);
 		glBindBuffer(GL_ARRAY_BUFFER, m_RendererID);
 		glBufferData(GL_ARRAY_BUFFER, size, vertices, GL_STATIC_DRAW);
@@ -18,6 +20,8 @@ namespace Hazel
 
 	OpenGLVertexBuffer::~OpenGLVertexBuffer()
 	{
+		HZ_PROFILE_FUNCTION();
+
 		glDeleteBuffers(1, &m_RendererID);
 	}
 
@@ -39,11 +43,15 @@ namespace Hazel
 
 	void OpenGLVertexBuffer::Bind() const
 	{
+		HZ_PROFILE_FUNCTION();
+
 		glBindBuffer(GL_ARRAY_BUFFER, m_RendererID);
 	}
 
 	void OpenGLVertexBuffer::Unbind() const
 	{
+		HZ_PROFILE_FUNCTION();
+
 		glBindBuffer(GL_ARRAY_BUFFER, 0);
 	}
 
@@ -51,9 +59,11 @@ namespace Hazel
 	// OpenGLIndexBuffer /////////
 	//////////////////////////////
 
-	Hazel::OpenGLIndexBuffer::OpenGLIndexBuffer(RawArrRef<int32_t> indices, int32_t count)
+	Hazel::OpenGLIndexBuffer::OpenGLIndexBuffer(RawArrPtr<int32_t> indices, int32_t count)
 		: m_Count(count)
 	{
+		HZ_PROFILE_FUNCTION();
+
 		glCreateBuffers(1, &m_RendererID);
 		glBindBuffer(GL_ARRAY_BUFFER, m_RendererID);
 		glBufferData(GL_ARRAY_BUFFER, count * sizeof(*indices), indices, GL_STATIC_DRAW);
@@ -61,6 +71,8 @@ namespace Hazel
 
 	OpenGLIndexBuffer::~OpenGLIndexBuffer()
 	{
+		HZ_PROFILE_FUNCTION();
+
 		glDeleteBuffers(1, &m_RendererID);
 	}
 
@@ -82,11 +94,15 @@ namespace Hazel
 
 	void OpenGLIndexBuffer::Bind() const
 	{
+		HZ_PROFILE_FUNCTION();
+
 		glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, m_RendererID);
 	}
 
 	void OpenGLIndexBuffer::Unbind() const
 	{
+		HZ_PROFILE_FUNCTION();
+
 		glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, 0);
 	}
 

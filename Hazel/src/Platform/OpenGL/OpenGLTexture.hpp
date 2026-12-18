@@ -12,7 +12,7 @@ namespace Hazel
 	public:
 		OpenGLTexture2D(uint32_t width, uint32_t height);
 		OpenGLTexture2D(const std::filesystem::path& filepath);
-		~OpenGLTexture2D() override = default;
+		~OpenGLTexture2D() override;
 
 
 		inline uint32_t GetWidth() const override { return m_Width; }

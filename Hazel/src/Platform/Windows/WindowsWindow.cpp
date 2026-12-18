@@ -12,7 +12,7 @@ namespace Hazel
 {
 	static int8_t s_GLFWwindowCount = 0;
 
-	static void GLFWErrorCallback(int error, RawArrRef<const char> description)
+	static void GLFWErrorCallback(int error, RawArrPtr<const char> description)
 	{
 		HZ_CORE_ERROR("GLFW Error [{0}]: {1}", error, description);
 	}
@@ -24,16 +24,22 @@ namespace Hazel
 
 	WindowsWindow::WindowsWindow(const WindowProps& props)
 	{
+		HZ_PROFILE_FUNCTION();
+
 		Init(props);
 	}
 
 	WindowsWindow::~WindowsWindow()
 	{
+		HZ_PROFILE_FUNCTION();
+
 		Shutdown();
 	}
 
 	void WindowsWindow::Init(const WindowProps& props)
 	{
+		HZ_PROFILE_FUNCTION();
+
 		m_Data.Title = props.Title;
 		m_Data.Width = props.Width;
 		m_Data.Height = props.Height;
@@ -43,14 +49,20 @@ namespace Hazel
 		if (s_GLFWwindowCount == 0)
 		{
 			HZ_CORE_INFO("Initializing GLFW...");
-			int success = glfwInit();
-			HZ_CORE_ASSERT(success, "Could not initialize GLFW!");
-			glfwSetErrorCallback(GLFWErrorCallback);
+			{
+				HZ_PROFILE_SCOPE("glfwInit");
+				int success = glfwInit();
+				HZ_CORE_ASSERT(success, "Could not initialize GLFW!");
+				glfwSetErrorCallback(GLFWErrorCallback);
+			}
 			HZ_CORE_INFO("GLFW initialized!");
 		}
 
-		m_Window = glfwCreateWindow(props.Width, props.Height, m_Data.Title.c_str(), nullptr, nullptr);
-		s_GLFWwindowCount++;
+		{
+			HZ_PROFILE_SCOPE("glfwCreateWindow");
+			m_Window = glfwCreateWindow(props.Width, props.Height, m_Data.Title.c_str(), nullptr, nullptr);
+			s_GLFWwindowCount++;
+		}
 
 		m_Context = new OpenGLContext(m_Window);
 		m_Context->Init();
@@ -168,23 +180,30 @@ namespace Hazel
 
 	void WindowsWindow::Shutdown()
 	{
+		HZ_PROFILE_FUNCTION();
+
 		glfwDestroyWindow(m_Window);
 
 		if (--s_GLFWwindowCount == 0)
 		{
 			HZ_CORE_INFO("Terminating GLFW");
+			HZ_PROFILE_SCOPE("glfwTerminate");
 			glfwTerminate();
 		}
 	}
 
 	void WindowsWindow::OnUpdate()
 	{
+		HZ_PROFILE_FUNCTION();
+
 		glfwPollEvents();
 		m_Context->SwapBuffers();
 	}
 
 	void WindowsWindow::SetVSync(bool enabled) 
 	{
+		HZ_PROFILE_FUNCTION();
+
 		if (enabled)
 			glfwSwapInterval(1);
 		else

@@ -2,6 +2,7 @@
 #include "Renderer2D.hpp"
 
 #include "Hazel/Renderer/Renderer.hpp"
+#include "Hazel/Debug/Instrumentor.hpp"
 
 #include <glm/gtc/matrix_transform.hpp>
 
@@ -21,6 +22,8 @@ namespace Hazel
 {
 	void Renderer2D::Init()
 	{
+		HZ_PROFILE_FUNCTION();
+
 		s_Data.reset(MakeRawPtr<Renderer2DStorage>());
 
 		// QuadVertexArray
@@ -64,22 +67,29 @@ namespace Hazel
 
 	void Renderer2D::Shutdown()
 	{
+		HZ_PROFILE_FUNCTION();
+
 		s_Data.reset();
 	}
 
 	void Renderer2D::BeginScene(const OrthographicCamera& camera)
 	{
+		HZ_PROFILE_FUNCTION();
+
 		s_Data->TextureShader->Bind();
 		s_Data->TextureShader->UploadUniform<ShaderDataType::Mat4>("u_ViewProjection", camera.GetViewProjectionMatrix());
 	}
 
 	void Renderer2D::EndScene()
 	{
+		HZ_PROFILE_FUNCTION();
 
 	}
 
 	void Renderer2D::DrawQuad(const DrawQuad_Struct& values)
 	{
+		HZ_PROFILE_FUNCTION();
+
 		s_Data->TextureShader->UploadUniform<ShaderDataType::Float4>("u_Color", values.color);
 		s_Data->TextureShader->UploadUniform<ShaderDataType::Float>("u_TilingFactor", values.texTilingFactor);
 		if (values.texture)

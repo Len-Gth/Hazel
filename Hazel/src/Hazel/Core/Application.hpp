@@ -5,10 +5,6 @@
 #include "Hazel/Core/Window.hpp"
 #include "Hazel/Events/ApplicationEvent.hpp"
 #include "Hazel/ImGui/ImGuiLayer.hpp"
-#include "Hazel/Renderer/Shader.hpp"
-#include "Hazel/Renderer/Buffer.hpp"
-#include "Hazel/Renderer/VertexArray.hpp"
-#include "Hazel/Renderer/OrtographicCamera.hpp"
 
 namespace Hazel 
 {

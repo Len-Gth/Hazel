@@ -18,8 +18,8 @@ namespace Hazel
 		void DrawIndexed_Impl(const Ref<VertexArray>& vertexArray) override;
 
 		// ResourceFactory
-		RawPtr<VertexBuffer> CreateVertexBuffer_Impl(RawArrRef<float> vertices, int32_t size) override;
-		RawPtr<IndexBuffer> CreateIndexBuffer_Impl(RawArrRef<int32_t> indices, int32_t count) override;
+		RawPtr<VertexBuffer> CreateVertexBuffer_Impl(RawArrPtr<float> vertices, int32_t size) override;
+		RawPtr<IndexBuffer> CreateIndexBuffer_Impl(RawArrPtr<int32_t> indices, int32_t count) override;
 		RawPtr<Shader> CreateShader_Impl(const std::string& name, const std::string& vertexSrc, const std::string& fragmentSrc) override;
 		RawPtr<Shader> CreateShader_Impl(const std::string& name, const std::filesystem::path& filepath) override;
 		RawPtr<VertexArray> CreateVertexArray_Impl() override;

@@ -13,6 +13,8 @@ namespace Hazel
         , m_InternalFormat(GL_RGBA8)
         , m_DataFormat(GL_RGBA)
     {
+        HZ_PROFILE_FUNCTION();
+
         glCreateTextures(GL_TEXTURE_2D, 1, &m_RendererID);
         glTextureStorage2D(m_RendererID, 1, m_InternalFormat, m_Width, m_Height);
 
@@ -26,6 +28,8 @@ namespace Hazel
     Hazel::OpenGLTexture2D::OpenGLTexture2D(const std::filesystem::path& filepath)
         : m_Path(filepath)
     {
+        HZ_PROFILE_FUNCTION();
+
         int32_t width, height, channels;
         stbi_set_flip_vertically_on_load(1);
         const std::string pathStr = filepath.string();
@@ -64,8 +68,17 @@ namespace Hazel
         stbi_image_free(data);
     }
 
+    OpenGLTexture2D::~OpenGLTexture2D()
+    {
+        HZ_PROFILE_FUNCTION();
+
+        glDeleteTextures(1, &m_RendererID);
+    }
+
     void OpenGLTexture2D::SetData(RawPtr<void> data, uint32_t size)
     {
+        HZ_PROFILE_FUNCTION();
+
         HZ_CORE_ASSERT(([this, data, size]() -> bool {
             uint32_t bpp = m_DataFormat == GL_RGBA ? 4 : 3;
             return size == m_Width * m_Height * bpp;
@@ -75,6 +88,8 @@ namespace Hazel
 
     void OpenGLTexture2D::Bind(uint32_t slot) const
     {
+        HZ_PROFILE_FUNCTION();
+
         glBindTextureUnit(slot, m_RendererID);
     }
 }

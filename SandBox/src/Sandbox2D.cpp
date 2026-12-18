@@ -14,12 +14,15 @@ Sandbox2D::Sandbox2D()
 
 void Sandbox2D::OnAttach()
 {
+	HZ_PROFILE_FUNCTION();
+
 	m_CheckerBoardTexture = Hazel::Renderer::CreateTexture2D("assets/textures/Checkerboard.png");
 }
 
 void Sandbox2D::OnDetach()
 {
-	
+	HZ_PROFILE_FUNCTION();
+
 }
 
 void Sandbox2D::OnUpdate(Hazel::Timestep ts)
@@ -30,10 +33,7 @@ void Sandbox2D::OnUpdate(Hazel::Timestep ts)
 	// ONUPDATE //////////////
 	//////////////////////////
 
-	{
-		HZ_PROFILE_SCOPE("CameraController::OnUpdate");
-		m_CameraController.OnUpdate(ts);
-	}
+	m_CameraController.OnUpdate(ts);
 
 	//////////////////////////
 	// ONRENDER //////////////

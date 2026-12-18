@@ -3,6 +3,7 @@
 
 #include "Hazel/Core/Input.hpp"
 #include "Hazel/Core/KeyCodes.hpp"
+#include "Hazel/Debug/Instrumentor.hpp"
 
 namespace Hazel
 {
@@ -14,6 +15,8 @@ namespace Hazel
 
 	void OrtographicCameraController::OnUpdate(Timestep ts)
 	{
+		HZ_PROFILE_FUNCTION();
+
 		glm::vec2 rotationAmount = {
 			cos(glm::radians(m_CameraRotation)) * m_CameraTranslationSpeed * ts *  m_ZoomLevel,
 			sin(glm::radians(m_CameraRotation)) * m_CameraTranslationSpeed * ts * m_ZoomLevel
@@ -46,6 +49,8 @@ namespace Hazel
 
 	void OrtographicCameraController::OnEvent(Event& e)
 	{
+		HZ_PROFILE_FUNCTION();
+
 		EventDispatcher dispatcher(e);
 		dispatcher.Dispatch<MouseScrolledEvent>(HZ_BIND_EVENT_FN(OnMouseScrolled));
 		dispatcher.Dispatch<WindowResizeEvent>(HZ_BIND_EVENT_FN(OnWindowResize));
@@ -53,6 +58,8 @@ namespace Hazel
 
 	bool OrtographicCameraController::OnMouseScrolled(MouseScrolledEvent& e)
 	{
+		HZ_PROFILE_FUNCTION();
+
 		m_ZoomLevel -= e.GetYOffset() * 0.25f;
 		m_ZoomLevel = std::max(m_ZoomLevel, 0.25f);
 		m_ZoomLevel = std::min(m_ZoomLevel, 10.0f);
@@ -62,6 +69,8 @@ namespace Hazel
 
 	bool OrtographicCameraController::OnWindowResize(WindowResizeEvent& e)
 	{
+		HZ_PROFILE_FUNCTION();
+
 		m_AspectRatio = static_cast<float>(e.GetWidth()) / static_cast<float>(e.GetHeight());
 		m_Camera.SetProjection(-m_AspectRatio * m_ZoomLevel, m_AspectRatio * m_ZoomLevel, -m_ZoomLevel, m_ZoomLevel);
 		return false;
