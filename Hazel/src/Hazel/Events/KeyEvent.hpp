@@ -8,22 +8,22 @@ namespace Hazel
 	class KeyEvent : public Event 
 	{
 	public:
-		inline KeyCodeType GetKeyCode() const { return m_KeyCode; }
+		inline KeyCode GetKeyCode() const { return m_KeyCode; }
 
 		EVENT_CLASS_CATEGORY(EventCategoryKeyboard | EventCategoryInput)
 
 	protected:
-		KeyEvent(KeyCodeType keycode)
+		KeyEvent(KeyCode keycode)
 			: m_KeyCode(keycode) 
 		{ }
 
-		KeyCodeType m_KeyCode;
+		KeyCode m_KeyCode;
 	};
 
 	class KeyPressedEvent : public KeyEvent 
 	{
 	public:
-		KeyPressedEvent(KeyCodeType keycode, int repeatCount)
+		KeyPressedEvent(KeyCode keycode, int repeatCount)
 			: KeyEvent(keycode), m_RepeatCount(repeatCount) 
 		{ }
 
@@ -45,7 +45,7 @@ namespace Hazel
 	class KeyReleasedEvent : public KeyEvent 
 	{
 	public:
-		KeyReleasedEvent(KeyCodeType keycode)
+		KeyReleasedEvent(KeyCode keycode)
 			: KeyEvent(keycode) 
 		{ }
 
@@ -61,7 +61,7 @@ namespace Hazel
 
 	class KeyTypedEvent : public KeyEvent {
 	public:
-		KeyTypedEvent(KeyCodeType keycode)
+		KeyTypedEvent(KeyCode keycode)
 			: KeyEvent(keycode) 
 		{ }
 

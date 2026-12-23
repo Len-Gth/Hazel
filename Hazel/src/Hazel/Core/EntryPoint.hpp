@@ -7,7 +7,7 @@
 
 extern Hazel::Application* Hazel::CreateApplication();
 
-int main(int argc, char** argv) 
+int main(int argc, Hazel::RawArrPtr<Hazel::RawArrPtr<char>> argv)
 {
 	Hazel::Log::Init();
 	HZ_CORE_WARN("Log initialized");

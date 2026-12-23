@@ -86,20 +86,20 @@ namespace Hazel
 
 	}
 
-	void Renderer2D::DrawQuad(const DrawQuad_Struct& values)
+	void Renderer2D::DrawQuad(const DrawQuad_Struct& args)
 	{
 		HZ_PROFILE_FUNCTION();
 
-		s_Data->TextureShader->UploadUniform<ShaderDataType::Float4>("u_Color", values.color);
-		s_Data->TextureShader->UploadUniform<ShaderDataType::Float>("u_TilingFactor", values.texTilingFactor);
-		if (values.texture)
-			values.texture->Bind();
+		s_Data->TextureShader->UploadUniform<ShaderDataType::Float4>("u_Color", args.Color);
+		s_Data->TextureShader->UploadUniform<ShaderDataType::Float>("u_TilingFactor", args.TexTilingFactor);
+		if (args.Texture)
+			args.Texture->Bind();
 		else
 			s_Data->WhiteTexture->Bind();
 
-		glm::mat4 transform = glm::translate(glm::mat4(1.0f), values.position) *
-			glm::rotate(glm::mat4(1.0f), glm::radians(values.rotation), glm::vec3(0.0f, 0.0f, 1.0f)) *
-			glm::scale(glm::mat4(1.0f), { values.size.x, values.size.y, 1.0f });
+		glm::mat4 transform = glm::translate(glm::mat4(1.0f), args.Position) *
+			glm::rotate(glm::mat4(1.0f), glm::radians(args.Rotation), glm::vec3(0.0f, 0.0f, 1.0f)) *
+			glm::scale(glm::mat4(1.0f), { args.Size.x, args.Size.y, 1.0f });
 		s_Data->TextureShader->UploadUniform<ShaderDataType::Mat4>("u_Transform", transform);
 
 		s_Data->QuadVertexArray->Bind();

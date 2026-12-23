@@ -4,20 +4,15 @@
 #include "Hazel/Events/Event.hpp"
 
 #include <functional>
+#include <string_view>
 
 namespace Hazel
 {
 	struct WindowProps
 	{
-		std::string Title;
-		int Width;
-		int Height;
-
-		WindowProps(const std::string& title = "Hazel Engine",
-					int width = 1200,
-					int height = 720)
-			: Title(title), Width(width), Height(height) 
-		{}
+		std::string_view Title = "Hazel Engine";
+		int Width = 1200;
+		int Height = 720;
 	};
 
 	class Window
@@ -39,6 +34,6 @@ namespace Hazel
 
 		virtual RawPtr<void> GetNativeWindow() const = 0;
 
-		static RawPtr<Window> Create(const WindowProps& props = WindowProps{});
+		static Scope<Window> Create(const WindowProps& props = WindowProps{});
 	};
 }

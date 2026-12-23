@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Hazel/Core/MouseButtonCodes.hpp"
+#include "Hazel/Core/MouseCodes.hpp"
 #include "Hazel/Events/Event.hpp"
 
 namespace Hazel {
@@ -45,21 +45,21 @@ namespace Hazel {
 
 	class MouseButtonEvent : public Event {
 	public:
-		inline MouseButtonCodeType GetMouseButton() const { return m_Button; }
+		inline MouseCode GetMouseButton() const { return m_Button; }
 
 		EVENT_CLASS_CATEGORY(EventCategoryMouse | EventCategoryInput)
 
 	protected:
-		MouseButtonEvent(MouseButtonCodeType button)
+		MouseButtonEvent(MouseCode button)
 			: m_Button(button) {
 		}
 
-		MouseButtonCodeType m_Button;
+		MouseCode m_Button;
 	};
 
 	class MouseButtonPressedEvent : public MouseButtonEvent {
 	public:
-		MouseButtonPressedEvent(MouseButtonCodeType button)
+		MouseButtonPressedEvent(MouseCode button)
 			: MouseButtonEvent(button) { }
 
 		std::string ToString() const override {
@@ -73,7 +73,7 @@ namespace Hazel {
 
 	class MouseButtonReleasedEvent : public MouseButtonEvent {
 	public:
-		MouseButtonReleasedEvent(MouseButtonCodeType button)
+		MouseButtonReleasedEvent(MouseCode button)
 			: MouseButtonEvent(button) {
 		}
 

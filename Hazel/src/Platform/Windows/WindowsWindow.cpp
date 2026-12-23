@@ -5,6 +5,7 @@
 #include "Hazel/Events/ApplicationEvent.hpp"
 #include "Hazel/Events/MouseEvent.hpp"
 #include "Hazel/Events/KeyEvent.hpp"
+#include "Hazel/Renderer/Renderer.hpp"
 
 #include "Platform/OpenGL/OpenGLContext.hpp"
 
@@ -15,11 +16,6 @@ namespace Hazel
 	static void GLFWErrorCallback(int error, RawArrPtr<const char> description)
 	{
 		HZ_CORE_ERROR("GLFW Error [{0}]: {1}", error, description);
-	}
-
-	RawPtr<Window> Window::Create(const WindowProps& props)
-	{
-		return new WindowsWindow(props);
 	}
 
 	WindowsWindow::WindowsWindow(const WindowProps& props)
@@ -60,6 +56,12 @@ namespace Hazel
 
 		{
 			HZ_PROFILE_SCOPE("glfwCreateWindow");
+			#if defined(HZ_DEBUG) // [TEMP]: See if this can be moved (for removing dependencies)
+				if (Renderer::GetAPI() == API::None)
+					glfwWindowHint(GLFW_OPENGL_DEBUG_CONTEXT, GLFW_TRUE);
+			#endif // defined(HZ_DEBUG)
+
+
 			m_Window = glfwCreateWindow(props.Width, props.Height, m_Data.Title.c_str(), nullptr, nullptr);
 			s_GLFWwindowCount++;
 		}
@@ -136,13 +138,13 @@ namespace Hazel
 				{
 					case GLFW_PRESS:
 					{
-						MouseButtonPressedEvent event(FromGLFWMBCode(button));
+						MouseButtonPressedEvent event(FromGLFWMouseCode(button));
 						data.EventCallback(event);
 						break;
 					}
 					case GLFW_RELEASE:
 					{
-						MouseButtonReleasedEvent event(FromGLFWMBCode(button));
+						MouseButtonReleasedEvent event(FromGLFWMouseCode(button));
 						data.EventCallback(event);
 						break;
 					}

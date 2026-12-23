@@ -10,6 +10,29 @@
 
 namespace Hazel
 {
+	static void OpenGLMessageCallback(
+		uint32_t source,
+		uint32_t type,
+		uint32_t id,
+		uint32_t severity,
+		int32_t lenght,
+		RawArrPtr<const char> message,
+		RawArrPtr<const void> userParam)
+	{
+		switch (severity)
+		{
+		case GL_DEBUG_SEVERITY_HIGH: HZ_CORE_CRITICAL(message); return;
+		case GL_DEBUG_SEVERITY_MEDIUM: HZ_CORE_ERROR(message); return;
+		case GL_DEBUG_SEVERITY_LOW: HZ_CORE_ERROR(message); return;
+		case GL_DEBUG_SEVERITY_NOTIFICATION: HZ_CORE_TRACE(message); return;
+		}
+		
+		HZ_CORE_ASSERT(false, "Unknown severity level!");
+	}
+}
+
+namespace Hazel
+{
 	//////////////////////////
 	// RenderCommands ////////
 	//////////////////////////
@@ -17,6 +40,15 @@ namespace Hazel
 	void OpenGLRenderer::Init_Impl()
 	{
 		HZ_PROFILE_FUNCTION();
+
+		#ifdef HZ_DEBUG
+			glEnable(GL_DEBUG_OUTPUT);
+			glEnable(GL_DEBUG_OUTPUT_SYNCHRONOUS);
+			glDebugMessageCallback(OpenGLMessageCallback, nullptr);
+
+			glDebugMessageControl(GL_DONT_CARE, GL_DONT_CARE, GL_DEBUG_SEVERITY_NOTIFICATION, 0, NULL, GL_FALSE);
+		#endif // HZ_DEBUG
+
 
 		glEnable(GL_BLEND);
 		glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);

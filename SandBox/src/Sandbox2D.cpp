@@ -50,9 +50,25 @@ void Sandbox2D::OnUpdate(Hazel::Timestep ts)
 		HZ_PROFILE_SCOPE("Renderer Draw");
 
 		Hazel::Renderer2D::BeginScene(m_CameraController.GetCamera());
-		Hazel::Renderer2D::DrawQuad({ .position{ -1.0f, 0.0f, 0.0f }, .size{ 0.8f, 0.8f }, .rotation =  45.0f , .color{ 0.8f, 0.2f, 0.3f, 1.0f } });
-		Hazel::Renderer2D::DrawQuad({ .position{ 0.5f, -0.5f, 0.0f }, .size{ 0.5f, 0.75f }, .rotation = 75.0f, .color = m_RectangleColor });
-		Hazel::Renderer2D::DrawQuad({ .position{ 0.0f, 0.0f, -0.1f }, .size{ 10.0f, 10.0f }, .color = { 0.8f, 0.9f, 1.0f, 1.0f }, .texture = m_CheckerBoardTexture, .texTilingFactor = 10.0f });
+		Hazel::Renderer2D::DrawQuad({ 
+			.Position{ -1.0f, 0.0f, 0.0f },
+			.Size{ 0.8f, 0.8f },
+			.Rotation =  45.0f,
+			.Color{ 0.8f, 0.2f, 0.3f, 1.0f } 
+			});
+		Hazel::Renderer2D::DrawQuad({ 
+			.Position{ 0.5f, -0.5f, 0.0f }, 
+			.Size{ 0.5f, 0.75f }, 
+			.Rotation = 75.0f, 
+			.Color = m_RectangleColor 
+			});
+		Hazel::Renderer2D::DrawQuad({ 
+			.Position{ 0.0f, 0.0f, -0.1f }, 
+			.Size{ 10.0f, 10.0f }, 
+			.Color = { 0.8f, 0.9f, 1.0f, 1.0f }, 
+			.Texture = m_CheckerBoardTexture, 
+			.TexTilingFactor = 10.0f 
+			});
 		Hazel::Renderer2D::EndScene();
 	}
 }

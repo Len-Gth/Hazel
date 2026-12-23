@@ -5,7 +5,7 @@
 #include "Hazel/Core/Log.hpp"
 #include "Hazel/Core/Input.hpp"
 #include "Hazel/Core/KeyCodes.hpp"
-#include "Hazel/Core/MouseButtonCodes.hpp"
+#include "Hazel/Core/MouseCodes.hpp"
 #include "Hazel/Core/Timestep.hpp"
 
 #include "Hazel/ImGui/ImGuiLayer.hpp"

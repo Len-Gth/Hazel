@@ -91,7 +91,7 @@ namespace Hazel
 
 	Ref<IndexBuffer> Renderer::CreateIndexBuffer(RawArrPtr<int32_t> indices, int32_t count)
 	{
-		HZ_CORE_ASSERT((count >= 0 && [indices, count]() -> bool
+		HZ_HEAVY_CORE_ASSERT((count >= 0 && [indices, count]() -> bool
 			{
 				for (int i = 0; i < count; ++i)
 					if (indices[i] < 0)

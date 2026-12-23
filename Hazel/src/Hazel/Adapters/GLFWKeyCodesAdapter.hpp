@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Hazel/Core/KeyCodes.hpp"
-#include "Hazel/Core/MouseButtonCodes.hpp"
+#include "Hazel/Core/MouseCodes.hpp"
 
 #include <GLFW/glfw3.h>
 
@@ -9,23 +9,23 @@ namespace Hazel
 {
 	using GLFWKey = int;
 
-	inline static constexpr GLFWKey ToGLFWKeycode(KeyCodeType keycode)
+	inline static constexpr GLFWKey ToGLFWKeyCode(KeyCode keycode)
 	{
-		return keycode;
+		return static_cast<GLFWKey>(keycode);
 	}
 
-	inline static constexpr KeyCodeType FromGLFWKeycode(GLFWKey keycode)
+	inline static constexpr KeyCode FromGLFWKeycode(GLFWKey keycode)
 	{
-		return static_cast<KeyCodeType>(keycode);
+		return static_cast<KeyCode>(keycode);
 	}
 
-	inline static constexpr GLFWKey ToGLFWMBCode(MouseButtonCodeType button)
+	inline static constexpr GLFWKey ToGLFWMouseCode(MouseCode button)
 	{
-		return button;
+		return static_cast<GLFWKey>(button);
 	}
 
-	inline static constexpr MouseButtonCodeType FromGLFWMBCode(GLFWKey button)
+	inline static constexpr MouseCode FromGLFWMouseCode(GLFWKey button)
 	{
-		return static_cast<MouseButtonCodeType>(button);
+		return static_cast<MouseCode>(button);
 	}
 }

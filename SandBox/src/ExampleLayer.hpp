@@ -1,0 +1,319 @@
+#pragma once
+
+#include <Hazel.hpp>
+#include <imgui/imgui.h>
+
+#include <glm/gtc/matrix_transform.hpp>
+#include <glm/gtc/type_ptr.hpp>
+
+class ExampleLayer : public Hazel::Layer
+{
+public:
+	ExampleLayer()
+		: Layer("Example")
+	{
+		HZ_PROFILE_FUNCTION();
+		//////////////////////////
+		// TRIANGLE CREATION /////
+		//////////////////////////
+		{
+			// Create Triangle VertexArray
+			m_TriangleVertexArray = Hazel::Renderer::CreateVertexArray();
+			// Create Triangle VertexBuffer + BufferLayout
+			auto vertices = std::to_array<float>({
+				-0.5f, -0.5f, 0.0f, 0.8f, 0.2f, 0.8f, 1.0f,
+				 0.5f, -0.5f, 0.0f, 0.2f, 0.3f, 0.8f, 1.0f,
+				 0.0f,  0.5f, 0.0f, 0.8f, 0.8f, 0.2f, 1.0f
+				});
+			Hazel::Ref<Hazel::VertexBuffer> TriangleVertexBuffer(Hazel::Renderer::CreateVertexBuffer(
+				vertices.data(),
+				static_cast<int32_t>(sizeof(vertices))
+			));
+			Hazel::BufferLayout layout = {
+				{ Hazel::ShaderDataType::Float3, "a_Position" },
+				{ Hazel::ShaderDataType::Float4, "a_Color" }
+			};
+			TriangleVertexBuffer->SetLayout(layout);
+
+			// Link Triangle VertexBuffer to the VertexArray
+			m_TriangleVertexArray->AddVertexBuffer(TriangleVertexBuffer);
+
+
+			// Create Triangle IndexBuffer
+			auto indices = std::to_array<int32_t>({ 0, 1, 2 });
+			Hazel::Ref<Hazel::IndexBuffer> TriangleIndexBuffer(Hazel::Renderer::CreateIndexBuffer(
+				indices.data(),
+				static_cast<int32_t>(indices.size())
+			));
+
+			// Link Triangle IndexBuffer to the VertexArray
+			m_TriangleVertexArray->SetIndexBuffer(TriangleIndexBuffer);
+
+
+			std::string TriangleVertexSrc = R"(
+				#version 330 core
+
+				layout(location = 0) in vec3 a_Position;
+				layout(location = 1) in vec4 a_Color;
+
+				uniform mat4 u_ViewProjection;
+				uniform mat4 u_Transform;
+
+				out vec3 v_Position;
+				out vec4 v_Color;
+
+				void main()
+				{
+					v_Position = a_Position;
+					v_Color = a_Color;
+					gl_Position = u_ViewProjection * u_Transform * vec4(a_Position, 1.0);
+				}
+			)";
+
+			std::string TriangleFragmentSrc = R"(
+				#version 330 core
+
+				layout(location = 0) out vec4 color;
+
+				in vec3 v_Position;
+				in vec4 v_Color;
+
+				void main()
+				{
+					color = vec4(v_Position * 0.5 + 0.5, 1.0);
+					color = v_Color;
+				}
+			)";
+
+			auto triangleShader = Hazel::Ref<Hazel::Shader>(Hazel::Renderer::CreateShader(
+				"Triangle",
+				TriangleVertexSrc,
+				TriangleFragmentSrc
+			));
+			m_ShaderLibrary.Add(triangleShader);
+		}
+
+		//////////////////////////
+		// SQUARE CREATION ///////
+		//////////////////////////
+		{
+			// Create Square VertexArray
+			m_SquareVertexArray = Hazel::Renderer::CreateVertexArray();
+			// Create Square VertexBuffer + BufferLayout
+			auto vertices = std::to_array<float>({
+				-0.5f, -0.5f, 0.0f,
+				 0.5f, -0.5f, 0.0f,
+				 0.5f,  0.5f, 0.0f,
+				-0.5f,  0.5f, 0.0f
+				});
+			Hazel::Ref<Hazel::VertexBuffer> SquareVertexBuffer(Hazel::Renderer::CreateVertexBuffer(
+				vertices.data(),
+				static_cast<int32_t>(sizeof(vertices))
+			));
+			Hazel::BufferLayout layout = {
+				{ Hazel::ShaderDataType::Float3, "a_Position" }
+			};
+			SquareVertexBuffer->SetLayout(layout);
+
+			// Link Square VertexBuffer to the VertexArray
+			m_SquareVertexArray->AddVertexBuffer(SquareVertexBuffer);
+
+
+			// Create Square IndexBuffer
+			auto indices = std::to_array<int32_t>({
+				0, 1, 2,
+				2, 3, 0
+				});
+			Hazel::Ref<Hazel::IndexBuffer> SquareIndexBuffer(Hazel::Renderer::CreateIndexBuffer(
+				indices.data(),
+				static_cast<int32_t>(indices.size())
+			));
+
+			// Link Square IndexBuffer to the VertexArray
+			m_SquareVertexArray->SetIndexBuffer(SquareIndexBuffer);
+
+
+			std::string SquareVertexSrc = R"(
+				#version 330 core
+
+				layout(location = 0) in vec3 a_Position;
+
+				uniform mat4 u_ViewProjection;
+				uniform mat4 u_Transform;
+
+				void main()
+				{
+					gl_Position = u_ViewProjection * u_Transform * vec4(a_Position, 1.0);
+				}
+			)";
+
+			std::string SquareFragmentSrc = R"(
+				#version 330 core
+
+				layout(location = 0) out vec4 color;
+
+				uniform vec3 u_Color;
+
+				void main()
+				{
+					color = vec4(u_Color, 1.0);
+				}
+			)";
+
+			auto squareShader = Hazel::Ref<Hazel::Shader>(Hazel::Renderer::CreateShader(
+				"Square",
+				SquareVertexSrc,
+				SquareFragmentSrc
+			));
+			m_ShaderLibrary.Add(squareShader);
+		}
+
+		//////////////////////////
+		// TEXTURE2D CREATION ////
+		//////////////////////////
+		{
+			// Create Texture VertexArray
+			m_Texture2DVertexArray = Hazel::Renderer::CreateVertexArray();
+			// Create Texture2D VertexBuffer + BufferLayout
+			auto vertices = std::to_array<float>({
+				-0.5f, -0.5f, 0.0f, 0.0f, 0.0f,
+				 0.5f, -0.5f, 0.0f, 1.0f, 0.0f,
+				 0.5f,  0.5f, 0.0f, 1.0f, 1.0f,
+				-0.5f,  0.5f, 0.0f, 0.0f, 1.0f
+				});
+			Hazel::Ref<Hazel::VertexBuffer> m_Texture2DVertexBuffer(Hazel::Renderer::CreateVertexBuffer(
+				vertices.data(),
+				static_cast<int32_t>(sizeof(vertices))
+			));
+			Hazel::BufferLayout layout = {
+				{ Hazel::ShaderDataType::Float3, "a_Position" },
+				{ Hazel::ShaderDataType::Float2, "a_TexCoord" }
+			};
+			m_Texture2DVertexBuffer->SetLayout(layout);
+
+			// Link Texture2D VertexBuffer to the VertexArray
+			m_Texture2DVertexArray->AddVertexBuffer(m_Texture2DVertexBuffer);
+
+
+			// Create Texture2D IndexBuffer
+			auto indices = std::to_array<int32_t>({
+				0, 1, 2,
+				2, 3, 0
+				});
+			Hazel::Ref<Hazel::IndexBuffer> Texture2DIndexBuffer(Hazel::Renderer::CreateIndexBuffer(
+				indices.data(),
+				static_cast<int32_t>(indices.size())
+			));
+
+			// Link Texture2D IndexBuffer to the VertexArray
+			m_Texture2DVertexArray->SetIndexBuffer(Texture2DIndexBuffer);
+
+			auto texture2DShader = Hazel::Ref<Hazel::Shader>(Hazel::Renderer::CreateShader("assets/shaders/Texture.glsl"));
+
+			m_CheckerBoardTexture = Hazel::Renderer::CreateTexture2D("assets/textures/Checkerboard.png");
+			m_ChernoLogoTexture = Hazel::Renderer::CreateTexture2D("assets/textures/ChernoLogo.png");
+
+			texture2DShader->Bind();
+			texture2DShader->UploadUniform<Hazel::ShaderDataType::Int>("u_Texture", 0);
+			m_ShaderLibrary.Add(texture2DShader);
+		}
+	}
+
+	void OnUpdate(Hazel::Timestep ts) override
+	{
+		HZ_PROFILE_FUNCTION();
+		//////////////////////////
+		// ONUPDATE //////////////
+		//////////////////////////
+
+		m_CameraController.OnUpdate(ts);
+
+		// Square Position
+		if (Hazel::Input::IsKeyPressed(Hazel::KeyCode::Left))
+			m_SquarePosition.x -= m_SquareMovementSpeed * ts;
+		if (Hazel::Input::IsKeyPressed(Hazel::KeyCode::Right))
+			m_SquarePosition.x += m_SquareMovementSpeed * ts;
+		if (Hazel::Input::IsKeyPressed(Hazel::KeyCode::Down))
+			m_SquarePosition.y -= m_SquareMovementSpeed * ts;
+		if (Hazel::Input::IsKeyPressed(Hazel::KeyCode::Up))
+			m_SquarePosition.y += m_SquareMovementSpeed * ts;
+
+		//////////////////////////
+		// ONRENDER //////////////
+		//////////////////////////
+
+		{
+			HZ_PROFILE_SCOPE("Renderer Prep");
+
+			Hazel::Renderer::SetClearColor({ 0.1f, 0.1f, 0.1f, 1 });
+			Hazel::Renderer::Clear();
+		}
+
+		{
+			HZ_PROFILE_SCOPE("Renderer Draw");
+		
+			Hazel::Renderer::BeginScene(m_CameraController.GetCamera());
+
+			// Draw Square
+			auto squareShader = m_ShaderLibrary.Get("Square");
+			squareShader->Bind();
+			squareShader->UploadUniform<Hazel::ShaderDataType::Float3>("u_Color", m_SquareColor);
+			glm::mat4 scale = glm::scale(glm::mat4(1.0f), glm::vec3(0.1f));
+			for (int x = 0; x < 20; ++x)
+			{
+				for (int y = 0; y < 20; ++y)
+				{
+					glm::vec3 position(0.11f * x, 0.11f * y, 0.0f);
+					glm::mat4 transform = glm::translate(glm::mat4(1.0f), position + m_SquarePosition) * scale;
+					Hazel::Renderer::Submit(squareShader, m_SquareVertexArray, transform);
+				}
+			}
+			//Draw Triangle
+			auto triangleShader = m_ShaderLibrary.Get("Triangle");
+			Hazel::Renderer::Submit(triangleShader, m_TriangleVertexArray);
+			// Draw Texture2D (CheckerBoard.png)
+			auto texture2DShader = m_ShaderLibrary.Get("Texture");
+			m_CheckerBoardTexture->Bind();
+			Hazel::Renderer::Submit(texture2DShader, m_Texture2DVertexArray,
+				glm::scale(glm::translate(glm::mat4(1.0f), glm::vec3(-1.0, -1.0, 0)), glm::vec3(1.5f))
+			);
+			// Draw Texture2D (ChernoLogo.png)
+			m_ChernoLogoTexture->Bind();
+			Hazel::Renderer::Submit(texture2DShader, m_Texture2DVertexArray,
+				glm::scale(glm::translate(glm::mat4(1.0f), glm::vec3(-1.0, -1.0, 0)), glm::vec3(1.5f))
+			);
+
+			Hazel::Renderer::EndScene();
+		}
+	}
+
+	void OnImGuiRender() override
+	{
+		ImGui::Begin("Settings");
+		ImGui::ColorEdit3("Square Color", glm::value_ptr(m_SquareColor));
+		ImGui::End();
+	}
+
+	void OnEvent(Hazel::Event& event) override
+	{
+		m_CameraController.OnEvent(event);
+	}
+
+private:
+	Hazel::Ref<Hazel::VertexArray> m_TriangleVertexArray = nullptr;
+	//Hazel::Ref<Hazel::Shader> triangleShader = nullptr;
+	Hazel::Ref<Hazel::VertexArray> m_SquareVertexArray = nullptr;
+	//Hazel::Ref<Hazel::Shader> squareShader = nullptr;
+	Hazel::Ref<Hazel::VertexArray> m_Texture2DVertexArray = nullptr;
+	//Hazel::Ref<Hazel::Shader> texture2DShader = nullptr;
+	Hazel::Ref<Hazel::Texture2D> m_CheckerBoardTexture = nullptr;
+	Hazel::Ref<Hazel::Texture2D> m_ChernoLogoTexture = nullptr;
+
+	Hazel::ShaderLibrary m_ShaderLibrary{};
+
+	Hazel::OrtographicCameraController m_CameraController{ 1280.0f / 720.0f, true };
+
+	glm::vec3 m_SquarePosition{ 0.0f };
+	float m_SquareMovementSpeed = 2.0f;
+	glm::vec3 m_SquareColor{ 0.2f, 0.2f, 0.2f };
+};

@@ -24,13 +24,13 @@ namespace Hazel
 		glm::vec2 intensity{ 0.0f, 0.0f };
 
 		// Camera Position
-		if (Hazel::Input::IsKeyPressed(Hazel::HZ_KEY_A))
+		if (Hazel::Input::IsKeyPressed(Hazel::KeyCode::A))
 			intensity.x -= 1;
-		if (Hazel::Input::IsKeyPressed(Hazel::HZ_KEY_D))
+		if (Hazel::Input::IsKeyPressed(Hazel::KeyCode::D))
 			intensity.x += 1;
-		if (Hazel::Input::IsKeyPressed(Hazel::HZ_KEY_S))
+		if (Hazel::Input::IsKeyPressed(Hazel::KeyCode::S))
 			intensity.y -= 1;
-		if (Hazel::Input::IsKeyPressed(Hazel::HZ_KEY_W))
+		if (Hazel::Input::IsKeyPressed(Hazel::KeyCode::W))
 			intensity.y += 1;
 		m_CameraPosition.x += intensity.x * rotationAmount.x - intensity.y * rotationAmount.y;
 		m_CameraPosition.y += intensity.x * rotationAmount.y + intensity.y * rotationAmount.x;
@@ -38,9 +38,9 @@ namespace Hazel
 		// Camera Rotation
 		if (m_RotationEnabled)
 		{
-			if (Hazel::Input::IsKeyPressed(Hazel::HZ_KEY_Q))
+			if (Hazel::Input::IsKeyPressed(Hazel::KeyCode::Q))
 				m_CameraRotation += m_CameraRotationSpeed * ts;
-			if (Hazel::Input::IsKeyPressed(Hazel::HZ_KEY_E))
+			if (Hazel::Input::IsKeyPressed(Hazel::KeyCode::E))
 				m_CameraRotation -= m_CameraRotationSpeed * ts;
 			m_Camera.SetRotation(m_CameraRotation);
 		}

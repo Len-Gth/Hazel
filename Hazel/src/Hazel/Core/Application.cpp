@@ -19,7 +19,7 @@ namespace Hazel
 		HZ_CORE_ASSERT(!s_Instance, "Application already exists!");
 		s_Instance = this;
 
-		m_Window = Scope<Window>(Window::Create());
+		m_Window = Scope<Window>(Window::Create(WindowProps{}));
 		m_Window->SetEventCallBack(HZ_BIND_EVENT_FN(OnEvent));
 
 		m_ImGuiLayer = MakeRawPtr<ImGuiLayer>();
@@ -75,9 +75,8 @@ namespace Hazel
 		dispatcher.Dispatch<WindowResizeEvent>(HZ_BIND_EVENT_FN(OnWindowResize));
 		dispatcher.Dispatch<WindowMinimizedEvent>(HZ_BIND_EVENT_FN(OnWindowMinimized));
 
-		for (auto it = m_LayerStack.end(); it != m_LayerStack.begin(); )
+		for (auto it = m_LayerStack.rbegin(); it != m_LayerStack.rend(); it++)
 		{
-			--it;
 			(*it)->OnEvent(e);
 			if (e.Handled())
 				break;

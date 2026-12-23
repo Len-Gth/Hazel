@@ -2,24 +2,23 @@
 #include "WindowsInput.hpp"
 
 #include "Hazel/Core/Application.hpp"
+#include "Hazel/Adapters/GLFWKeyCodesAdapter.hpp"
 
 #include <GLFW/glfw3.h>
 
 namespace Hazel
 {
-	Input* Input::s_Instance = new WindowsInput();
-
-	bool WindowsInput::IsKeyPressed_Impl(int keycode)
+	bool WindowsInput::IsKeyPressed_Impl(KeyCode keycode)
 	{
 		auto window = static_cast<RawPtr<GLFWwindow>>(Application::Get().GetWindow().GetNativeWindow());
-		auto state = glfwGetKey(window, keycode);
+		auto state = glfwGetKey(window, ToGLFWKeyCode(keycode));
 		return state == GLFW_PRESS || state == GLFW_REPEAT;
 	}
 
-	bool WindowsInput::IsMouseButtonPressed_Impl(int button)
+	bool WindowsInput::IsMouseButtonPressed_Impl(MouseCode button)
 	{
 		auto window = static_cast<RawPtr<GLFWwindow>>(Application::Get().GetWindow().GetNativeWindow());
-		auto state = glfwGetMouseButton(window, button);
+		auto state = glfwGetMouseButton(window, ToGLFWMouseCode(button));
 		return state == GLFW_PRESS;
 	}
 

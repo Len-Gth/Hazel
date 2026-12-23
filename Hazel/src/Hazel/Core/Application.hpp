@@ -6,6 +6,8 @@
 #include "Hazel/Events/ApplicationEvent.hpp"
 #include "Hazel/ImGui/ImGuiLayer.hpp"
 
+int main(int argc, Hazel::RawArrPtr<Hazel::RawArrPtr<char>> argv);
+
 namespace Hazel 
 {
 	class Application
@@ -13,7 +15,6 @@ namespace Hazel
 	public:
 		Application();
 		virtual ~Application();
-		void Run();
 		void OnEvent(Event& e);
 
 		void PushLayer(LayerStack::LayerPtr layer);
@@ -23,6 +24,8 @@ namespace Hazel
 		inline static Application& Get() { return *s_Instance; }
 
 	private:
+		void Run();
+
 		bool OnWindowClose(WindowCloseEvent& e);
 		bool OnWindowResize(WindowResizeEvent& e);
 		bool OnWindowMinimized(WindowMinimizedEvent& e);
@@ -37,6 +40,7 @@ namespace Hazel
 		float m_LastFrameTime = 0.0f;
 	private:
 		static RawPtr<Application> s_Instance;
+		friend int ::main(int argc, RawArrPtr<RawArrPtr<char>> argv);
 	};
 
 	[[nodiscard]] RawPtr<Application> CreateApplication();

@@ -20,13 +20,16 @@ namespace Hazel
 
 		struct DrawQuad_Struct
 		{
-			const glm::vec3& position = { 0.0f, 0.0f, 0.0f };
-			const glm::vec2& size = {1.0f, 1.0f};
-			float rotation = 0.0f;
-			const glm::vec4& color = glm::vec4(1.0f);
-			Ref<Texture2D> texture = nullptr;
-			float texTilingFactor = 1.0f;
+			const Required<glm::vec3>& Position;
+			const Required<glm::vec2>& Size;
+			float Rotation = 0.0f; // [NOTE]: in degrees (from 0.0f to 360.0f)
+			const glm::vec4& Color = s_DefColor;
+			Ref<Texture2D> Texture = nullptr;
+			float TexTilingFactor = 1.0f;
+
+		private:
+			inline static constexpr glm::vec4 s_DefColor = glm::vec4(1.0f);
 		};
-		static void DrawQuad(const DrawQuad_Struct& values);
+		static void DrawQuad(const DrawQuad_Struct& args);
 	};
 }
